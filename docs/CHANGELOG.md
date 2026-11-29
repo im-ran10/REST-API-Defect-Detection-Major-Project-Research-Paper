@@ -4,6 +4,14 @@ All notable changes to project documentation, decisions, design and code. Newest
 
 ## [Unreleased]
 
+### 2026-11-29 — D63: nocodb fixture identifiers
+
+**Changed**
+- `scripts/nocodb/nocodb_setup.py`: read-only lookups add `rowId`, `viewId`, `gridId`, `viewName`, `columnName` to the nocodb fixture.
+
+**Added**
+- DECISIONS D63.
+
 ### 2026-11-29 — nocodb inventory re-check; D62 committed
 
 **Added**

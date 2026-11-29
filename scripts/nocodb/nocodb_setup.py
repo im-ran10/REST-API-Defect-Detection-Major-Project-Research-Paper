@@ -3,7 +3,9 @@
 
 Built only from the official spec (D5.1 input) and nocodb's public behaviour:
   1. first user = super admin (sign-up, or sign-in if it already exists);
-  2. project "restdd_fixture" with one table "items" (Title, Qty, Done, Notes) and three rows;
+  2. project "restdd_fixture" with one table "items" (Title, Qty, Done, Notes) and three rows; on a re-run nothing
+     is created again; read-only lookups add the first row's id, the default grid view's id and title and the
+     Title column's name to the fixture (29 Nov 2026);
   3. writes ~/restdd-targets/nocodb.json (base URL, auth by env var name, fixture names and ids, reset commands).
 
 Needs: `source ~/.nocodb_credentials` (NOCODB_EMAIL, NOCODB_PASSWORD). Prints no token or password; prints
@@ -106,12 +108,30 @@ def main():
               {"Title": "gamma", "Qty": 12, "Done": False, "Notes": ""}][have:]:
         call("POST", rows_path, r, token=token)
     rows = call("GET", rows_path, token=token)
-    print("rows in", TABLE + ":", len(rows.get("list", [])) if isinstance(rows, dict) else len(rows))
+    rlist = rows.get("list", []) if isinstance(rows, dict) else rows
+    print("rows in", TABLE + ":", len(rlist))
+
+    # Read-only lookups (E82/E86 follow-up, 29 Nov 2026): identifiers of objects the fixture already has, so path
+    # parameters named rowId, viewId, gridId, viewName and columnName can be filled. Nothing is created here.
+    extra = {}
+    if rlist and rlist[0].get("Id") is not None:
+        extra["rowId"] = str(rlist[0]["Id"])
+    views = call("GET", f"/api/v1/db/meta/tables/{tid}/views", token=token)
+    vlist = views.get("list", views) if isinstance(views, dict) else views
+    grid = next((v for v in vlist if v.get("type") == 3), vlist[0] if vlist else None)  # 3 = grid view
+    if grid:
+        extra.update({"viewId": grid["id"], "gridId": grid["id"], "viewName": grid.get("title", "")})
+    meta = call("GET", f"/api/v1/db/meta/tables/{tid}", token=token)
+    col = next((c for c in meta.get("columns", []) if c.get("title") == "Title"), None)
+    if col:
+        extra["columnName"] = col["title"]
+    print("read-only fixture identifiers found:", sorted(extra))
 
     target = {
         "baseUrl": BASE,
         "auth": {"kind": "header", "name": "xc-auth", "env": "NOCODB_TOKEN"},
-        "fixtures": {"orgs": "noco", "projectId": pid, "projectName": PROJECT, "tableId": tid, "tableName": TABLE},
+        "fixtures": {"orgs": "noco", "projectId": pid, "projectName": PROJECT, "tableId": tid, "tableName": TABLE,
+                     **extra},
         "reset": {
             "kind": "command", "name": "nocodb-sqlite-volume",
             "snapshot": f"bash {REPO}/scripts/reset/nocodb_reset.sh snapshot",

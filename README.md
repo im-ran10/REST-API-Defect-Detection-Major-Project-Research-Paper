@@ -150,7 +150,7 @@ java -jar target/restdd.jar exec --target <target.json> --spec <spec> --suite <s
 **nocodb reference deployment (Day 2, D25; T5).** The reference version 0.90.3 runs from the official image, with no benchmark command and no defect-specific hook (firewall). Scripts in `scripts/nocodb/`:
 ```bash
 bash scripts/nocodb/nocodb_start.sh            # container restdd-nocodb on 127.0.0.1:8090, SQLite in volume restdd-nocodb-data; private ~/.nocodb_credentials and ~/.nocodb_env created once
-source ~/.nocodb_credentials && python3 scripts/nocodb/nocodb_setup.py   # admin user, fixture project/table/3 rows, writes ~/restdd-targets/nocodb.json
+source ~/.nocodb_credentials && python3 scripts/nocodb/nocodb_setup.py   # admin user, fixture project/table/3 rows (+ row, view, column ids, D63), writes ~/restdd-targets/nocodb.json; safe to re-run
 source scripts/nocodb/nocodb_env.sh            # exports NOCODB_TOKEN for the runner (never printed)
 bash scripts/reset/nocodb_reset.sh snapshot|restore|check
 ```

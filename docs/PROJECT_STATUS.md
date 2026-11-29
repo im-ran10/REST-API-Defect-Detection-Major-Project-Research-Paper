@@ -157,7 +157,7 @@ Paper sections (introduction, related work, approach, design, threats) are draft
 
 ## Next task
 
-**29 Nov 2026 15:25 — D62 approved and committed; nocodb inventory verified (E86: 6 defects, unchanged).** Running: RESTCountries end-to-end check. Next: 40-hour projection; nocodb fixture question; §13 checklist; freeze.
+**29 Nov 2026 15:25 — D62 approved and committed; nocodb inventory verified (E86: 6 defects, unchanged).** Running: RESTCountries end-to-end check. Next: nocodb fixture completion and re-exploration (D63); 40-hour projection; §13 checklist; freeze. Owner: minor decisions are delegated to the assistant; only critical ones go to the friend.
 
 *Before:* **29 Nov 2026 15:45 — D62 corrections applied (E85); Podman explored (E84); both held-out projects explored. Awaiting the friend's review of the final diff, tests (22 + 10 pass) and example review sheet before any commit.** Next: RESTCountries end-to-end check, 40-hour projection, §13 checklist.
 
