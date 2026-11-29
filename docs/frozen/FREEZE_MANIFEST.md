@@ -94,6 +94,6 @@ each run's manifest.
 | `system/src/main/java/restdd/prompt/PromptBuilder.java` | `ec8142c7ed4837ddad50e9425396fe1c4c2f6a4dac1810f6c38f728425c0d432` |
 | `system/src/main/java/restdd/llm/ModelDefaults.java` | `8ca363523788f4c74fa4cd516ed105c063d70e1aff0d82b8dc5efa5bc7415788` |
 
-Check files: `sha256sum -c docs/frozen/FREEZE_SHA256SUMS.txt` (repository root) and `cd ~ && sha256sum -c ~/projects/rest-api-defect-detection/docs/frozen/FREEZE_EXTERNAL_SHA256SUMS.txt` (exploration records on the owner's machine).
+Check files: `sha256sum -c docs/frozen/FREEZE_SHA256SUMS.txt` (repository root). The exploration records on the owner's machine are identified, as everywhere in this project and in every generation manifest, by their internal `recordSha256` field (SHA-256 of the record's operations content, printed by `explore`), not by the file bytes: Podman `eb00fb4e08a9439e021eb06bac18d1cf4c7630d994cfedb1c5065455d5562eca`, nocodb `7766a96847909e94c71973d9dc976b53f0e5ec9abbd805a2c6b02c7f8432e38e`. Check: `python3 -c "import json,os;[print(p, json.load(open(os.path.expanduser('~/restdd-features/'+p+'.json')))['recordSha256']) for p in ('podman','nocodb')]"`.
 
 The rest of the system (DSL validator, runner, verdict engine, explorer) is frozen by the tag itself; `git diff freeze-v1` must be empty for every file used by a held-out run, and each run manifest records the commit.

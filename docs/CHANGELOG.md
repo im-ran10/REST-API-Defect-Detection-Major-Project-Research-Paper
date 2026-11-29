@@ -7,7 +7,7 @@ All notable changes to project documentation, decisions, design and code. Newest
 ### 2026-11-29 — Methodology freeze `freeze-v1`
 
 **Added**
-- `docs/frozen/FREEZE_SHA256SUMS.txt`, `FREEZE_EXTERNAL_SHA256SUMS.txt`; RESEARCH_LOG E90.
+- `docs/frozen/FREEZE_SHA256SUMS.txt`; RESEARCH_LOG E90. (A file-byte checksum list for the exploration records was removed before the tag: those records are identified by their internal `recordSha256`.)
 
 **Changed**
 - `FREEZE_MANIFEST.md` final (approval conditions, full hashes); reviewer prompt frozen as `analysis/review/reviewer_prompt.txt` (draft line removed; paths updated in DECISIONS); EXPERIMENT_PROTOCOL §13 complete and §14 opened; DECISIONS history row; PROJECT_STATUS.
