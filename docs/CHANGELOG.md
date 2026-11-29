@@ -4,6 +4,11 @@ All notable changes to project documentation, decisions, design and code. Newest
 
 ## [Unreleased]
 
+### 2026-11-29 — `freeze-v1` pushed; Podman generation started
+
+**Added**
+- RESEARCH_LOG E91 (tag `freeze-v1` → `9ca246e1…`; friend's freeze review; Podman generation start); PROJECT_STATUS.
+
 ### 2026-11-29 — Methodology freeze `freeze-v1`
 
 **Added**
