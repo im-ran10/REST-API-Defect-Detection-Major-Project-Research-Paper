@@ -4,6 +4,15 @@ All notable changes to project documentation, decisions, design and code. Newest
 
 ## [Unreleased]
 
+### 2026-11-29 — Held-out execution tooling (D65)
+
+**Added**
+- `scripts/heldout/run_heldout.py`, `x6_probe.py`, `validator_record.py`, `test_run_heldout.py` (8 tests).
+- DECISIONS D65; EXPERIMENT_PROTOCOL §14 first row; RESEARCH_LOG E92 and a ledger entry.
+
+**Changed**
+- `analysis/stats/build_y.py`: `--outcome primary|secondary` (D62); test added (11 in `test_stats.py`).
+
 ### 2026-11-29 — `freeze-v1` pushed; Podman generation started
 
 **Added**

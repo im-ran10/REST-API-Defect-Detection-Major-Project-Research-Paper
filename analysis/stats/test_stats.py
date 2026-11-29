@@ -73,6 +73,33 @@ class BuildY(unittest.TestCase):
         self.assertEqual(rel[("B", 1)], 1)
 
 
+    def test_primary_and_secondary_outcomes(self):
+        d = tempfile.mkdtemp()
+        with open(os.path.join(d, "candidates-pod_1.jsonl"), "w") as f:
+            for cid, arm, seed in (("K1", "C", 1), ("K2", "A", 1), ("K3", "B", 2)):
+                f.write(json.dumps({"candidateId": cid, "arm": arm, "seed": seed}) + "\n")
+        with open(os.path.join(d, "attribution-pod_1.jsonl"), "w") as f:
+            for cid, out in (("K1", "Attributed"), ("K2", "Not attributed"), ("K3", "Inconclusive")):
+                f.write(json.dumps({"candidateId": cid, "attribution": out}) + "\n")
+        with open(os.path.join(d, "verdicts.jsonl"), "w") as f:
+            for cid, both, rel in (("K1", False, True), ("K2", True, True), ("K3", False, False)):
+                f.write(json.dumps({"candidateId": cid, "confirmedByBoth": both, "confirmedOrRelatedByBoth": rel}) + "\n")
+        csv.writer(open(os.path.join(d, "defects.csv"), "w", newline="")).writerows(
+            [["project", "defect", "work"], ["podman", "pod#1", d]])
+        ys = lambda rows: {(r["arm"], r["seed"]): r["y"] for r in rows}
+        prim = ys(build_y.build(os.path.join(d, "defects.csv"), None, None, ["A", "B", "C"], [1, 2], outcome="primary"))
+        self.assertEqual((prim[("C", 1)], prim[("A", 1)], prim[("B", 2)]), (1, 0, 0))   # only Attributed counts
+        sec = ys(build_y.build(os.path.join(d, "defects.csv"), os.path.join(d, "verdicts.jsonl"), None, ["A", "B", "C"],
+                               [1, 2], outcome="secondary"))
+        self.assertEqual((sec[("C", 1)], sec[("A", 1)], sec[("B", 2)]), (0, 1, 0))     # independent of attribution
+        rel = ys(build_y.build(os.path.join(d, "defects.csv"), os.path.join(d, "verdicts.jsonl"), None, ["C"], [1],
+                               related=True, outcome="secondary"))
+        self.assertEqual(rel[("C", 1)], 1)
+        os.remove(os.path.join(d, "attribution-pod_1.jsonl"))
+        with self.assertRaises(SystemExit):                                            # never silently zero
+            build_y.build(os.path.join(d, "defects.csv"), None, None, ["A"], [1], outcome="primary")
+
+
 class Adherence(unittest.TestCase):
     def test_wilson_and_kappa(self):
         lo, hi = adherence.wilson(30, 60)

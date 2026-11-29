@@ -384,6 +384,10 @@ Benchmark commit (`265db11`), patch indices, Docker image IDs/digests, JDK and t
 
 *Freeze: tag `freeze-v1`, 29 Nov 2026 (approval conditions in `docs/frozen/FREEZE_MANIFEST.md`). Every later change to a frozen item is listed here and forces all arms to be rerun.*
 
+| Date | Change | Frozen item affected? | Rerun |
+|---|---|---|---|
+| 29 Nov 2026 | D65 execution mechanics (deployment adapters, X6 probes, export after X6), written before any held-out execution | No (implements §8; catalogues, predicates, extractor, DSL, prompts, budgets unchanged) | Not needed (no held-out run executed) |
+
 Any change after the freeze is recorded here (date, change, reason) and forces all arms to be rerun.
 
 | Date | Change | Reason | Rerun done |
