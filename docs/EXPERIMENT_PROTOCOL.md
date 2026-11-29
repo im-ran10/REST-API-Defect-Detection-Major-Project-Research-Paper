@@ -365,7 +365,7 @@ Benchmark commit (`265db11`), patch indices, Docker image IDs/digests, JDK and t
 
 ## 13. Freeze checklist (all before the first holdout deployment)
 
-- [ ] Catalogues B and C, the overlap table, predicates, feature extractor, DSL, prompts, budgets (*s*, *k*, tokens, caps) frozen and git-tagged — *29 Nov 2026: all listed with hashes in `docs/frozen/FREEZE_MANIFEST.md`; tag `freeze-v1` after approval*
+- [x] Catalogues B and C, the overlap table, predicates, feature extractor, DSL, prompts, budgets (*s*, *k*, tokens, caps) frozen and git-tagged — *29 Nov 2026: `docs/frozen/FREEZE_MANIFEST.md` (full hashes; `FREEZE_SHA256SUMS.txt`); approved by the friend with six conditions; tag **`freeze-v1`** (E90)*
 - [x] Owner check: no catalogue entry, predicate or prompt mentions holdout resources or endpoints — *29 Nov 2026, done by the assistant (owner cannot review; delegated): keyword scan of the catalogues, overlap table, system prompt, prompt builder, selector, predicates and feature extractor for Podman/nocodb/benchmark words; hits only in code comments, in catalogue `source` fields (kept out of prompts), the HTTP method PATCH, the word "fixture", and C4's generic "views" (E89)*
 - [x] Catalogue divergence computed → three-arm or two-arm design fixed — *Div_C 34.8% → three arms (E68)*
 - [x] Power/precision estimate from dev variance recorded — *no development detection variance exists (E87); planning simulation recorded instead (E89, `analysis/stats/power.py`): low power for realistic effects; results to be read as estimates with intervals*
@@ -373,7 +373,7 @@ Benchmark commit (`265db11`), patch indices, Docker image IDs/digests, JDK and t
 - [x] D16.1 applied and recorded (if Dolibarr was infeasible) — not needed: Dolibarr feasible (D17 met, E34)
 - [x] Generic fixtures per holdout project written from public docs — *Podman image (E46); nocodb project/table/rows (E45) + read-only ids (D63, E88)*
 - [x] Reference-version checks and hook rule applied per holdout project — *E32; nocodb reference defect excluded from the primary analysis (hook), Podman's not (no hook)*
-- [ ] Reviewers named; confirmation sheet and arm-anonymisation script ready — *29 Nov 2026: D62 PROVISIONAL: primary criterion needs no reviewer; secondary AI reviewers named (Sonnet 5.5, Opus 5.5); reviewer prompt drafted; anonymisation export (T10), endpoint extraction, attribution, grouping and verdict tools built and tested (`analysis/review/`); to tick at the tag*
+- [x] Reviewers named; confirmation sheet and arm-anonymisation script ready — *29 Nov 2026: D62 PROVISIONAL: primary criterion needs no reviewer; secondary AI reviewers named (Sonnet 5.5, Opus 5.5); reviewer prompt drafted; anonymisation export (T10), endpoint extraction, attribution, grouping and verdict tools built and tested (`analysis/review/`); to tick at the tag*
 - [x] Focused novelty check completed (R19) — *focused check and seven full-text reviews done 23 Nov 2026 (E38, E39); pre-submission recheck still due (not a freeze item)*
 - [x] *Added 23 Nov 2026:* model digest, quantisation, `num_ctx` (or compaction rule), decoding settings, seed list, *s*, *k*, operation cap and the binding 40-hour check recorded — *FREEZE_MANIFEST; seeds 1–5; 22.2 h (E88)*
 - [x] *Added 23 Nov 2026:* overlap table committed before divergence; Div_C computed; catalogue token parity measured — *T8 (E67, E68); parity 1.080 at T8-2 (E76)*
@@ -381,6 +381,8 @@ Benchmark commit (`265db11`), patch indices, Docker image IDs/digests, JDK and t
 - [x] *Added 23 Nov 2026:* execution projection recorded (D32) — *E88 (exhaustive ≈ 550 h) → D64; with D64 ≈ 11–12 h (E89)*
 
 ## 14. Post-freeze change log
+
+*Freeze: tag `freeze-v1`, 29 Nov 2026 (approval conditions in `docs/frozen/FREEZE_MANIFEST.md`). Every later change to a frozen item is listed here and forces all arms to be rerun.*
 
 Any change after the freeze is recorded here (date, change, reason) and forces all arms to be rerun.
 
