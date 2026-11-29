@@ -131,7 +131,7 @@ java -jar target/restdd.jar run-suites --work runs/RUN --target T --spec S --lab
 ```
 Stages: screening (`-s1`) → full re-runs of suites with a candidate (`-f2`, `-f3`, fresh snapshot each) → isolated re-runs of each candidate (`-i1..i3`) → `candidates-*.jsonl`, `blinded-*.jsonl` (for reviewers), `mapping-*.jsonl` (keep closed).
 
-**Detection decisions (D62).** `analysis/review/review.py`: `endpoints` (triggering endpoints from the replication READMEs; held-out projects only after the freeze), `attribute` (primary: endpoint-attributed differential detection; `--base-path` = the path of the target's `baseUrl`), `group` (evidence groups and the blinded review sheet), `expand` (two AI reviewers' group verdicts → per-candidate rows). Tests: `python3 -m unittest analysis/review/test_review.py`.
+**Detection decisions (D62).** `analysis/review/review.py`: `endpoints` (triggering endpoints from the replication READMEs; held-out projects only after the freeze), `attribute` (primary: endpoint-attributed differential detection; `--base-path` = the path of the target's `baseUrl`), `select` (D64: per-defect suite plans for `run-suites --only`, with a selection log), `group` (evidence groups and the blinded review sheet), `expand` (two AI reviewers' group verdicts → per-candidate rows). Tests: `python3 -m unittest analysis/review/test_review.py`.
 
 **40-hour projection.** `java -jar target/restdd.jar generate ... --arms A,B,C --seeds 1,2,3,4,5 --prompt-stats --work runs/stats-<project>` (sizes only, no model call), then `python3 analysis/stats/projection.py --dev A=... --dev B=... --dev C=... --heldout runs/stats-podman/prompt-stats.json --heldout runs/stats-nocodb/prompt-stats.json`.
 

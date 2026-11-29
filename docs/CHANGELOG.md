@@ -4,6 +4,14 @@ All notable changes to project documentation, decisions, design and code. Newest
 
 ## [Unreleased]
 
+### 2026-11-29 — D64 approved; suite selector
+
+**Added**
+- `review.py select` (D64 execution scope: per-defect plans, selection log with reasons); 6 new tests (28 in `test_review.py`).
+
+**Changed**
+- DECISIONS D64 → PROVISIONAL with the friend's conditions and wording; EXPERIMENT_PROTOCOL §8 execution-scope amendment; PROJECT_STATUS.
+
 ### 2026-11-29 — 40-hour projection; execution infeasibility; D64 proposed
 
 **Added**

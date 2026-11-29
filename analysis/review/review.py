@@ -7,6 +7,10 @@
              FIREWALL: for held-out projects run this only after the methodology freeze, by the validator; it prints
              counts only.
   inventory  --root BUG_REPLICATION_DIR --project P   counts and SHA-256 of the defect IDs only (pre-registration)
+  select     --calls calls.jsonl --endpoints endpoints.json --base-path /prefix --out DIR
+             Execution scope (D64): per defect, the suites containing at least one request step that may reach one of
+             its triggering endpoints (every step of every test; whole suite kept; no outcome used; arm-blind).
+             Writes plan-select-<defect>.txt (for run-suites --only) and selection-log.jsonl (every suite, reason).
   attribute  --blinded blinded-D.jsonl --endpoints endpoints.json --base-path /prefix [--expect-count N
              --expect-sha256 H] --out attribution-D.jsonl
              Primary criterion (D62): Attributed / Not attributed / Inconclusive per candidate. Paths are normalised
@@ -267,6 +271,78 @@ def cmd_attribute(a):
     print("attribution", dict(Counter(r["attribution"] for r in rows)), "->", a.out)
 
 
+# ------------------------------------------------------------------ execution scope (D64)
+
+def _template_segment_param(seg):
+    return _is_param(seg) or "${" in seg
+
+
+def step_may_match(endpoint, step, base_path=""):
+    """Suite selection (D64): can this generated step's request reach the endpoint? Same normalisation as `path_matches`;
+    a template or variable segment on either side may match any one segment (conservative: never drops a suite that
+    could send the request). Returns True, False, or None when the step's path cannot be resolved statically."""
+    path = step.get("path")
+    if not isinstance(path, str) or not path.strip() or re.fullmatch(r"\$\{[^}]*\}", path.strip()):
+        return None
+    if endpoint["method"] is not None and (step.get("method") or "").upper() != endpoint["method"]:
+        return False
+    (ev, e), (sv, s) = normalise(endpoint["path"], base_path), normalise(path.split("?")[0], base_path)
+    if ev and sv and not ev.startswith("{") and not sv.startswith("{") and ev != sv:
+        return False
+    return len(e) == len(s) and all(_is_param(x) or _template_segment_param(y) or x == y for x, y in zip(e, s))
+
+
+def select_suite(call, entry, base_path=""):
+    """(selected, reason). Looks at every request step of every test in the suite; uses no outcome."""
+    if not ((call.get("validation") or {}).get("schemaValid")):
+        return False, "schema-invalid suite (never executed)"
+    try:
+        tests = json.loads(call.get("response") or "{}").get("tests") or []
+    except ValueError:
+        return False, "unparsable suite (never executed)"
+    unresolved = None
+    for ti, test in enumerate(tests):
+        for si, step in enumerate(test.get("steps") or [], start=1):
+            for e in entry.get("endpoints", []):
+                m = step_may_match(e, step, base_path)
+                if m:
+                    return True, f"test {ti} step {si} {(step.get('method') or '').upper()} {step.get('path')} ~ {e['path']}"
+                if m is None and unresolved is None:
+                    unresolved = f"test {ti} step {si} path not statically resolvable (kept)"
+    if unresolved:
+        return True, unresolved
+    if not entry.get("endpoints"):
+        return False, "defect lists no triggering endpoint"
+    return False, "no step matches a triggering endpoint"
+
+
+def cmd_select(a):
+    with open(a.endpoints, encoding="utf-8") as f:
+        eps = json.load(f)
+    check_inventory(eps, a.expect_count, a.expect_sha256)
+    calls = read_jsonl(a.calls)
+    os.makedirs(a.out, exist_ok=True)
+    total, by_arm = Counter(), Counter()
+    with open(os.path.join(a.out, "selection-log.jsonl"), "w", encoding="utf-8") as log:
+        for defect in sorted(eps):
+            chosen = []
+            for c in calls:
+                ok, reason = select_suite(c, eps[defect], a.base_path)
+                log.write(json.dumps({"defect": defect, "callId": c.get("callId"), "selected": ok, "reason": reason}) + "\n")
+                if ok:
+                    chosen.append(c["callId"])
+                    by_arm[c.get("arm", "?")] += 1
+            safe = re.sub(r"[^A-Za-z0-9_.-]", "_", defect)
+            with open(os.path.join(a.out, f"plan-select-{safe}.txt"), "w", encoding="utf-8") as f:
+                f.writelines(cid + "\n" for cid in chosen)
+            total[defect] = len(chosen)
+    valid = sum(1 for c in calls if (c.get("validation") or {}).get("schemaValid"))
+    print(json.dumps({"suites": len(calls), "schema_valid": valid, "defects": len(total),
+                      "selected_suites_per_defect": dict(total), "selected_by_arm_all_defects": dict(sorted(by_arm.items())),
+                      "selected_total": sum(total.values()),
+                      "exhaustive_total": valid * len(total)}))
+
+
 # ------------------------------------------------------------------ evidence groups
 
 def json_path(doc, path):
@@ -503,12 +579,19 @@ def main(argv=None):
     x.add_argument("--coder1", required=True)
     x.add_argument("--coder2", required=True)
     x.add_argument("--out", required=True)
+    sl = sub.add_parser("select")
+    sl.add_argument("--calls", required=True, help="calls.jsonl of the generation run")
+    sl.add_argument("--endpoints", required=True)
+    sl.add_argument("--base-path", required=True)
+    sl.add_argument("--expect-count", type=int)
+    sl.add_argument("--expect-sha256")
+    sl.add_argument("--out", required=True)
     v = sub.add_parser("inventory")
     v.add_argument("--root", required=True)
     v.add_argument("--project", action="append", required=True)
     a = p.parse_args(argv)
     {"endpoints": cmd_endpoints, "attribute": cmd_attribute, "group": cmd_group, "expand": cmd_expand,
-     "inventory": cmd_inventory}[a.cmd](a)
+     "inventory": cmd_inventory, "select": cmd_select}[a.cmd](a)
 
 
 if __name__ == "__main__":

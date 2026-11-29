@@ -244,6 +244,69 @@ class Grouping(unittest.TestCase):
             self.assertIn(next(iter(g)), sheet)
 
 
+class Selection(unittest.TestCase):
+    EP = {"endpoints": [{"method": "POST", "path": "/v4.0.0/libpod/containers/create"},
+                        {"method": None, "path": "/libpod/containers/{name}/json"}]}
+
+    def call(self, tests, arm="A", valid=True):
+        return {"callId": f"podman|{arm}|1|op", "arm": arm, "validation": {"schemaValid": valid},
+                "response": json.dumps({"tests": tests})}
+
+    def test_any_step_selects_whole_suite(self):
+        # POST create (matches) then GET another endpoint: the suite is selected because of the POST step,
+        # even if a later failure would show up elsewhere
+        tests = [{"title": "t", "steps": [{"method": "GET", "path": "/libpod/info", "assertions": []}]},
+                 {"title": "u", "steps": [{"method": "POST", "path": "/libpod/containers/create", "assertions": []},
+                                          {"method": "GET", "path": "/libpod/containers/{name}/top", "assertions": []}]}]
+        ok, reason = review.select_suite(self.call(tests), self.EP, "/v4.0.0")
+        self.assertTrue(ok)
+        self.assertIn("test 1 step 1 POST", reason)
+
+    def test_no_matching_step_excluded(self):
+        tests = [{"title": "t", "steps": [{"method": "GET", "path": "/libpod/images/json", "assertions": []},
+                                          {"method": "POST", "path": "/libpod/containers/{name}/start", "assertions": []}]}]
+        self.assertEqual(review.select_suite(self.call(tests), self.EP, "/v4.0.0"),
+                         (False, "no step matches a triggering endpoint"))
+
+    def test_method_and_templates(self):
+        get_create = [{"title": "t", "steps": [{"method": "GET", "path": "/libpod/containers/create", "assertions": []}]}]
+        self.assertFalse(review.select_suite(self.call(get_create), self.EP, "/v4.0.0")[0])      # README names POST
+        var_seg = [{"title": "t", "steps": [{"method": "GET", "path": "/libpod/containers/${cid}/json", "assertions": []}]}]
+        self.assertTrue(review.select_suite(self.call(var_seg), self.EP, "/v4.0.0")[0])
+        tmpl_vs_literal = {"endpoints": [{"method": None, "path": "/libpod/containers/json"}]}
+        step_tmpl = [{"title": "t", "steps": [{"method": "GET", "path": "/libpod/containers/{name}", "assertions": []}]}]
+        self.assertTrue(review.select_suite(self.call(step_tmpl), tmpl_vs_literal, "/v4.0.0")[0])  # could send it
+
+    def test_unresolvable_path_keeps_suite(self):
+        tests = [{"title": "t", "steps": [{"method": "GET", "path": "${location}", "assertions": []}]}]
+        ok, reason = review.select_suite(self.call(tests), self.EP, "/v4.0.0")
+        self.assertTrue(ok)
+        self.assertIn("not statically resolvable", reason)
+
+    def test_invalid_suites_and_arm_blindness(self):
+        tests = [{"title": "t", "steps": [{"method": "POST", "path": "/libpod/containers/create", "assertions": []}]}]
+        self.assertEqual(review.select_suite(self.call(tests, valid=False), self.EP, "/v4.0.0")[0], False)
+        results = {review.select_suite(self.call(tests, arm=a), self.EP, "/v4.0.0") for a in "ABC"}
+        self.assertEqual(len(results), 1)                                        # identical for every arm
+
+    def test_cli_logs_every_suite(self):
+        with tempfile.TemporaryDirectory() as d:
+            calls = os.path.join(d, "calls.jsonl")
+            yes = [{"title": "t", "steps": [{"method": "POST", "path": "/libpod/containers/create", "assertions": []}]}]
+            no = [{"title": "t", "steps": [{"method": "GET", "path": "/libpod/info", "assertions": []}]}]
+            c1, c2 = self.call(yes), self.call(no)
+            c2["callId"] = "podman|B|1|other"
+            write(calls, json.dumps(c1) + "\n" + json.dumps(c2) + "\n")
+            ep = os.path.join(d, "ep.json")
+            write(ep, json.dumps({"podman#1": self.EP}))
+            review.main(["select", "--calls", calls, "--endpoints", ep, "--base-path", "/v4.0.0", "--out", d])
+            with open(os.path.join(d, "selection-log.jsonl"), encoding="utf-8") as f:
+                log = [json.loads(x) for x in f]
+            self.assertEqual([(x["callId"], x["selected"]) for x in log], [("podman|A|1|op", True), ("podman|B|1|other", False)])
+            with open(os.path.join(d, "plan-select-podman_1.txt"), encoding="utf-8") as f:
+                self.assertEqual(f.read(), "podman|A|1|op\n")
+
+
 class Verdicts(unittest.TestCase):
     def test_expand(self):
         groups = [{"groupId": "G-a", "defect": "d", "attribution": "Attributed", "members": ["K-1", "K-2"]},
