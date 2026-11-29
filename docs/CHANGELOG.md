@@ -4,6 +4,39 @@ All notable changes to project documentation, decisions, design and code. Newest
 
 ## [Unreleased]
 
+### 2026-11-29 — nocodb inventory re-check; D62 committed
+
+**Added**
+- RESEARCH_LOG E86 (nocodb inventory unchanged: 6, `278cb623…`) and a ledger entry; note in `docs/frozen/HOLDOUT_INVENTORY.md`.
+
+### 2026-11-29 — D62 corrections (held for review)
+
+**Changed**
+- `review.py`: non-diagnostic fields → Inconclusive; normalisation + exact matching (no suffix match; equal API versions); headers in the grouping identity; missing attribution and unknown defects are errors; `inventory` command and `--expect-count/--expect-sha256` checks. `test_review.py`: 22 tests. Reviewer prompt: 40-word rationale; "a difference alone does not confirm the defect".
+
+**Added**
+- `docs/frozen/HOLDOUT_INVENTORY.md`; RESEARCH_LOG E84 (Podman exploration), E85; ledger entry.
+
+### 2026-11-29 — D62 approved with safeguards; review tooling (held for review)
+
+**Added**
+- `analysis/review/review.py` (endpoint extraction, attribution, evidence grouping, verdict expansion) and `test_review.py` (16 tests).
+- RESEARCH_LOG E82 (nocodb exploration, counts only), E83 (tooling and development check).
+
+**Changed**
+- DECISIONS D62 → PROVISIONAL with the final wording; EXPERIMENT_PROTOCOL §9 amendment (endpoint-attributed differential detection; AI-reviewed detection as secondary) and §13 note; reviewer prompt draft for evidence groups with five verdicts.
+
+### 2026-11-29 — D61 not approved; D62 proposed (held for review)
+
+**Added**
+- DECISIONS D62 (PROPOSED), D61 → SUPERSEDED; RESEARCH_LOG E81 and a ledger entry (aggregate README-structure check); PROJECT_STATUS.
+
+### 2026-11-28 — D60 approved; D61 proposed (held for the freeze review)
+
+**Added**
+- `analysis/review/reviewer_prompt_DRAFT.txt` (D61 draft reviewer prompt).
+- DECISIONS D60 → PROVISIONAL (with the held-out A4 procedure), D61 (PROPOSED); EXPERIMENT_PROTOCOL notes; PROJECT_STATUS.
+
 ### 2026-11-28 — E80: D45 second measurement fails; escalation (D60 proposed)
 
 **Added**

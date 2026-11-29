@@ -1,0 +1,13 @@
+DRAFT (D62 secondary review; to be git-tagged at the freeze)
+
+You are reviewing evidence from automated REST API tests run against two versions of an application: a buggy version and the version with the defect's fix (patched). Do not search the web; use only the attached file.
+The attached CSV has one row per evidence group. A group is one or more tests that sent exactly the same requests and failed in exactly the same way: the test failed on the buggy version and passed on the patched version in every run. Columns: groupId; defect; defect_description and triggering_behaviour (from the benchmark's description of the defect); triggering_endpoints; requests (every request the test sent, up to the failing one); failing_assertions (each failing check with the value seen on the buggy and on the patched version); buggy_status, patched_status; buggy_body_excerpt, patched_body_excerpt; candidates_in_group.
+For each row decide why the test fails on the buggy version and passes on the patched version, and give exactly one verdict:
+- Confirmed: the failing check tests the faulty behaviour described for this defect, and that behaviour is what the fix changed.
+- Related: the difference comes from this defect's fix, but the check tests a side effect, not the described faulty behaviour.
+- Unrelated: the difference comes from some other change between the two versions, not from this defect's fix.
+- Spurious: there is no real behaviour difference (for example timing, generated identifiers or dates, environment or data state, or an error in the test itself).
+- Inconclusive: the row does not contain enough evidence to decide defensibly between the verdicts above.
+Important: every row shows a difference between the buggy and the patched version; that difference alone does not confirm the reported defect. Give Confirmed only if the failing check tests the specific faulty behaviour described for this defect.
+Judge only what the file contains. If unsure, choose the stricter verdict; Confirmed is the least strict.
+Return a downloadable CSV file with exactly these columns: groupId,verdict,rationale (rationale = at most 40 words), one row for every row of the input, same groupIds. No other output. If you cannot create a file, output the CSV as plain text inside one code block.
