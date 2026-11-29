@@ -4,6 +4,11 @@ All notable changes to project documentation, decisions, design and code. Newest
 
 ## [Unreleased]
 
+### 2026-11-29 — 40-hour projection; execution infeasibility; D64 proposed
+
+**Added**
+- RESEARCH_LOG E88 and a ledger entry; DECISIONS D64 (PROPOSED); PROJECT_STATUS.
+
 ### 2026-11-29 — RESTCountries end-to-end check; 40-hour projection tooling
 
 **Added**
