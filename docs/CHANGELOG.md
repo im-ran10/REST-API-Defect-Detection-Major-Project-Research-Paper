@@ -4,6 +4,14 @@ All notable changes to project documentation, decisions, design and code. Newest
 
 ## [Unreleased]
 
+### 2026-11-29 — Freeze review package
+
+**Added**
+- `docs/frozen/FREEZE_MANIFEST.md` (draft); `analysis/stats/power.py`; RESEARCH_LOG E89.
+
+**Changed**
+- EXPERIMENT_PROTOCOL §13 checklist ticked with evidence (tag pending); PROJECT_STATUS.
+
 ### 2026-11-29 — D64 approved; suite selector
 
 **Added**
