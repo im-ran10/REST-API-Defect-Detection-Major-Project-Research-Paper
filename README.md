@@ -135,6 +135,8 @@ Stages: screening (`-s1`) → full re-runs of suites with a candidate (`-f2`, `-
 
 **Held-out execution (D64, D65).** After generation: `~/tools/defects4rest-env/bin/python scripts/heldout/validator_record.py init --project podman` (private record; counts only), `python3 analysis/review/review.py endpoints/select` (plans), then `python3 scripts/heldout/run_heldout.py --project podman --work system/runs/heldout-podman --plans <select dir> --record ~/restdd-validator/x6x7-podman.json` (add `--dry-run` first). nocodb: `--x6-only` pass first, then the execution. After the validator records X6: `--export-only`.
 
+**Generation check (held-out).** After each held-out generation: `python3 analysis/stats/check_generation.py system/runs/heldout-<project> --project <podman|nocodb>`. Checks the manifest against freeze-v1 and that every expected call (arm × seed × operation) is present exactly once; reports schema failures, prompt-too-long, outputs cut at the cap and model time per arm (they are data, not check failures). Writes `generation-check.json`; exit code 1 on a failed check.
+
 **40-hour projection.** `java -jar target/restdd.jar generate ... --arms A,B,C --seeds 1,2,3,4,5 --prompt-stats --work runs/stats-<project>` (sizes only, no model call), then `python3 analysis/stats/projection.py --dev A=... --dev B=... --dev C=... --heldout runs/stats-podman/prompt-stats.json --heldout runs/stats-nocodb/prompt-stats.json`.
 
 **Analysis (T11).** Python scripts in `analysis/stats/` (no extra packages): `build_y.py` → `detection.py` (detection analysis), `assertion_quality.py` (R-T4 share per arm), `adherence.py sample|score` (D45 coding sheets and scores). Tests: `python3 -m unittest analysis/stats/test_stats.py`.

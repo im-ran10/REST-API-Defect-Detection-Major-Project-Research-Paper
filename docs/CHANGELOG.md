@@ -4,6 +4,11 @@ All notable changes to project documentation, decisions, design and code. Newest
 
 ## [Unreleased]
 
+### 2026-11-29 — Held-out generation check
+
+**Added**
+- `analysis/stats/check_generation.py` and `test_check_generation.py` (3 tests): verifies a held-out generation run against freeze-v1 (commit, clean tree, model, decoding, s, arms, seeds, system prompt, operation list, exploration record) and that each expected call is present exactly once; reports schema failures and other per-arm counts. README usage line.
+
 ### 2026-11-29 — Held-out execution tooling (D65)
 
 **Added**
