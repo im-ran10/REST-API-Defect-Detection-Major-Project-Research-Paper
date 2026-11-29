@@ -32,10 +32,11 @@ import java.util.concurrent.TimeUnit;
  * generate --project dolibarr --spec FILE --target FILE --work DIR [--cap 20] [--arms A] [--seeds 1,2] [--s 3]
  *          [--model qwen3:4b-instruct-2507-q4_K_M] [--num-ctx 16384] [--num-predict 2048]
  *          [--temperature 0.7 --top-p 0.8 --top-k 20 --repeat-penalty 1.0] [--presence-penalty P] [--compact D41-rule]
- *          [--pause-temp 85 --resume-temp 75] [--shapes FEATURE-RECORD.json] [--list-only]
+ *          [--pause-temp 85 --resume-temp 75] [--shapes FEATURE-RECORD.json] [--list-only] [--prompt-stats]
  * </pre>
  * Defaults are the D44 configuration and the model family's D48/D52 settings ({@link restdd.llm.ModelDefaults});
- * {@code --presence-penalty none} sends none. {@code --list-only} prints the D47
+ * {@code --presence-penalty none} sends none. {@code --prompt-stats} builds every prompt and writes only their sizes
+ * (40-hour projection), without calling the model. {@code --list-only} prints the D47
  * selection (keys and SHA-256) and writes it to the work folder without calling the model.
  */
 final class Generate {
@@ -150,6 +151,10 @@ final class Generate {
         if (record != null) {
             System.out.println("exploration feature record " + a.get("shapes") + " (SHA-256 " + record.sha256() + ")");
         }
+        if (a.containsKey("prompt-stats")) { // 40-hour projection input (§4): sizes of the exact prompts, no model call
+            promptStats(work, project, promptSpec, ops, seeds, arms, shapes, List.copyOf(fixtures), tasks);
+            return;
+        }
         OllamaClient client = new OllamaClient(URI.create(a.getOrDefault("ollama", "http://127.0.0.1:11434")),
                 work.resolve("cache"), work.resolve("ollama-calls.jsonl"), Duration.ofMinutes(15));
         PromptBuilder prompts = new PromptBuilder();
@@ -186,6 +191,47 @@ final class Generate {
                 sum.modelMs() / 60000.0, fresh == 0 ? 0 : sum.modelMs() / 1000.0 / fresh, sum.pauses(),
                 sum.pausedMs() / 60000.0, wallMs / 60000.0);
         System.out.println("work folder: " + work.toAbsolutePath());
+    }
+
+    /**
+     * Builds every prompt the run would send (same system prompt, user prompt and task as {@link GenerationRun}) and
+     * writes only their sizes to {@code prompt-stats.json}; prints per-arm counts. No prompt text is printed or kept,
+     * so it is safe on held-out projects before the freeze.
+     */
+    static void promptStats(Path work, String project, NormalisedSpec promptSpec, List<OperationSlice> ops,
+            List<Long> seeds, List<String> arms, java.util.function.Function<OperationSlice, String> shapes,
+            List<String> fixtures, GenerationRun.TaskProvider tasks) throws IOException {
+        PromptBuilder pb = new PromptBuilder();
+        int sys = pb.system().length();
+        com.fasterxml.jackson.databind.ObjectMapper jm = new com.fasterxml.jackson.databind.ObjectMapper();
+        ObjectNode out = jm.createObjectNode();
+        out.put("project", project);
+        out.put("systemChars", sys);
+        com.fasterxml.jackson.databind.node.ArrayNode rows = out.putArray("calls");
+        Map<String, List<Integer>> byArm = new java.util.TreeMap<>();
+        for (OperationSlice op : ops) {
+            OperationSlice promptOp = promptSpec.find(op.method(), op.path());
+            for (long seed : seeds) {
+                for (String arm : arms) {
+                    String user = pb.user(promptSpec, promptOp, shapes.apply(promptOp), fixtures, tasks.task(arm, seed, op).text());
+                    int chars = sys + user.length();
+                    ObjectNode r = rows.addObject();
+                    r.put("arm", arm);
+                    r.put("seed", seed);
+                    r.put("chars", chars);
+                    byArm.computeIfAbsent(arm, k -> new ArrayList<>()).add(chars);
+                }
+            }
+        }
+        Files.writeString(work.resolve("prompt-stats.json"), out.toPrettyString());
+        for (var e : byArm.entrySet()) {
+            List<Integer> v = new ArrayList<>(e.getValue());
+            java.util.Collections.sort(v);
+            double mean = v.stream().mapToInt(Integer::intValue).average().orElse(0);
+            System.out.printf("prompt sizes arm %s: %d calls | characters mean %.0f, p95 %d, max %d%n", e.getKey(), v.size(),
+                    mean, v.get((int) Math.min(v.size() - 1, Math.ceil(v.size() * 0.95) - 1)), v.get(v.size() - 1));
+        }
+        System.out.println("wrote " + work.resolve("prompt-stats.json") + " (sizes only)");
     }
 
     /** First line of a command's output, or "unavailable". */

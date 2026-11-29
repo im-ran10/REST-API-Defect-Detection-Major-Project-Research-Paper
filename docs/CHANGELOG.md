@@ -4,6 +4,15 @@ All notable changes to project documentation, decisions, design and code. Newest
 
 ## [Unreleased]
 
+### 2026-11-29 — RESTCountries end-to-end check; 40-hour projection tooling
+
+**Added**
+- `generate --prompt-stats` (prompt sizes only, no model call); `analysis/stats/projection.py` and `test_projection.py` (2 tests).
+- RESEARCH_LOG E87; README quirk (stopped `restcountries-tomcat` container).
+
+**Changed**
+- EXPERIMENT_PROTOCOL §4 (projection method); PROJECT_STATUS.
+
 ### 2026-11-29 — D63: nocodb fixture identifiers
 
 **Changed**

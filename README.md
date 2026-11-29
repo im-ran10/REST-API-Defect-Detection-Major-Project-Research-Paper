@@ -57,6 +57,7 @@ The benchmark lives outside this repository and is never committed. Holdout proj
 Known quirks:
 - `--stop` and `--clean` need `--buggy` or `--patched` as well.
 - RESTCountries redeploys need `sudo rm -rf ~/tools/Defects4REST/defects4rest/data/temp_project_data/restcountries` first (root-owned build files).
+- RESTCountries deploy fails with `docker run ... exit status 125` when a **stopped** `restcountries-tomcat` container still exists (the benchmark script removes only running ones): `docker rm restcountries-tomcat`, then deploy again. Docker Desktop must be running (after Podman work it is quit, R21).
 - WSL DNS: if Docker pulls time out on `10.255.255.254`, add `[network]` / `generateResolvConf = false` to `/etc/wsl.conf`, run `wsl --shutdown` (this also stops Docker Desktop; restart it), then replace `/etc/resolv.conf` with `nameserver 1.1.1.1` and `nameserver 8.8.8.8`.
 - Dolibarr image build fails on `bullseye-security` (Debian 11 is end-of-life). Workaround (policy D18, a recorded deviation): in the generated `Dockerfile`, add `RUN sed -i "/bullseye-security/d" /etc/apt/sources.list` right after `FROM php:7.4-apache`.
 - Dolibarr re-clones ~1.7 GB on every deploy. To switch versions in the prepared folder instead (allowed by D19; check `git log -1` and `git status` first): `docker compose -f docker-compose.yml -f docker-compose.override.yml down -v`, `git checkout <sha>`, then `up -d --build`.
@@ -131,6 +132,8 @@ java -jar target/restdd.jar run-suites --work runs/RUN --target T --spec S --lab
 Stages: screening (`-s1`) → full re-runs of suites with a candidate (`-f2`, `-f3`, fresh snapshot each) → isolated re-runs of each candidate (`-i1..i3`) → `candidates-*.jsonl`, `blinded-*.jsonl` (for reviewers), `mapping-*.jsonl` (keep closed).
 
 **Detection decisions (D62).** `analysis/review/review.py`: `endpoints` (triggering endpoints from the replication READMEs; held-out projects only after the freeze), `attribute` (primary: endpoint-attributed differential detection; `--base-path` = the path of the target's `baseUrl`), `group` (evidence groups and the blinded review sheet), `expand` (two AI reviewers' group verdicts → per-candidate rows). Tests: `python3 -m unittest analysis/review/test_review.py`.
+
+**40-hour projection.** `java -jar target/restdd.jar generate ... --arms A,B,C --seeds 1,2,3,4,5 --prompt-stats --work runs/stats-<project>` (sizes only, no model call), then `python3 analysis/stats/projection.py --dev A=... --dev B=... --dev C=... --heldout runs/stats-podman/prompt-stats.json --heldout runs/stats-nocodb/prompt-stats.json`.
 
 **Analysis (T11).** Python scripts in `analysis/stats/` (no extra packages): `build_y.py` → `detection.py` (detection analysis), `assertion_quality.py` (R-T4 share per arm), `adherence.py sample|score` (D45 coding sheets and scores). Tests: `python3 -m unittest analysis/stats/test_stats.py`.
 
