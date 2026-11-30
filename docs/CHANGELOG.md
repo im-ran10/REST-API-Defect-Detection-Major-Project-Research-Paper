@@ -4,6 +4,12 @@ All notable changes to project documentation, decisions, design and code. Newest
 
 ## [Unreleased]
 
+### 2026-11-30 — Podman execution finished; X6 review (E94)
+
+**Added**
+- `scripts/heldout/x6_rerun.py` (validator): adapted X6 re-probes from private probe files on freshly deployed buggy and patched versions; outputs private.
+- RESEARCH_LOG E94 (execution 7.65 h measured; X6 rule; interim verdicts 10 pass, 1 fail, 11 adapted) and ledger entry; EXPERIMENT_PROTOCOL §8 measured time and §14 row (X6 adaptation rule).
+
 ### 2026-11-30 — X6 review bundle
 
 **Added**
