@@ -4,6 +4,11 @@ All notable changes to project documentation, decisions, design and code. Newest
 
 ## [Unreleased]
 
+### 2026-11-30 — Podman AI review and unblinding (E97)
+
+**Added**
+- RESEARCH_LOG E97: two AI reviewers (κ 1.0); unblinded Podman result — primary A 0 / B 0 / C 2, secondary A 0 / B 0 / C 1 (of 20 defects); verdict-file checksums.
+
 ### 2026-11-30 — Podman attribution (E96)
 
 **Added**
