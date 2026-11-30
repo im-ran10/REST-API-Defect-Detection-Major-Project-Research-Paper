@@ -89,6 +89,26 @@ def show(project):
                       "same_image_pairs": sum(1 for e in rec.values() if "same image" in e.get("note", ""))}))
 
 
+def analysis_csv(projects, works, out):
+    """defects.csv for build_y.py: the primary-analysis defects (status eligible, X6 pass, primary) of each project,
+    with the generation work folder; the excluded ones are printed with their reason (counts and IDs only)."""
+    import csv
+    rows, excluded = [], []
+    for project, work in zip(projects, works):
+        rec = json.loads(Path(record_path(project)).expanduser().read_text(encoding="utf-8"))
+        for d, e in sorted(rec.items()):
+            if e.get("status") == "eligible" and e.get("x6") == "pass" and e.get("primary", True):
+                rows.append({"project": project, "defect": d, "work": str(Path(work).expanduser())})
+            else:
+                why = (e.get("status") if e.get("status") != "eligible" else
+                       f"x6 {e.get('x6')}" if e.get("x6") != "pass" else "not primary")
+                excluded.append(f"{d} ({why})")
+    with open(out, "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, ["project", "defect", "work"]); w.writeheader(); w.writerows(rows)
+    print(json.dumps({"analysis_defects": len(rows), "by_project": {p: sum(r["project"] == p for r in rows) for p in projects},
+                      "excluded": excluded}))
+
+
 def set_fields(project, defect, pairs):
     rec = json.loads(record_path(project).read_text(encoding="utf-8"))
     if defect not in rec:
@@ -104,19 +124,29 @@ def set_fields(project, defect, pairs):
 
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("cmd", choices=["init", "set", "show"])
-    p.add_argument("--project", choices=sorted(INVENTORY), required=True)
+    p.add_argument("cmd", choices=["init", "set", "show", "analysis-csv"])
+    p.add_argument("--project", choices=sorted(INVENTORY), action="append", required=True)
+    p.add_argument("--work", action="append", help="analysis-csv: generation work folder per --project, same order")
+    p.add_argument("--out", help="analysis-csv: output defects.csv")
     p.add_argument("--defect")
     p.add_argument("--d4r-dir", default="~/tools/Defects4REST")
     p.add_argument("fields", nargs="*")
     # intermixed: `set --project P --defect D x6=pass` (options before the fields) must work too (30 Nov 2026)
     a = p.parse_intermixed_args(argv)
+    if a.cmd == "analysis-csv":
+        if not a.work or len(a.work) != len(a.project) or not a.out:
+            p.error("analysis-csv needs one --work per --project and --out")
+        analysis_csv(a.project, a.work, a.out)
+        return
+    if len(a.project) != 1:
+        p.error(f"{a.cmd} takes one --project")
+    project = a.project[0]
     if a.cmd == "init":
-        init(a.project, a.d4r_dir)
+        init(project, a.d4r_dir)
     elif a.cmd == "show":
-        show(a.project)
+        show(project)
     else:
-        set_fields(a.project, a.defect, a.fields)
+        set_fields(project, a.defect, a.fields)
 
 
 if __name__ == "__main__":

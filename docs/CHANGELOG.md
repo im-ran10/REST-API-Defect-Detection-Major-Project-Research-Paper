@@ -4,6 +4,15 @@ All notable changes to project documentation, decisions, design and code. Newest
 
 ## [Unreleased]
 
+### 2026-11-30 — Pipeline readiness for nocodb and the pooled analysis
+
+**Added**
+- `validator_record.py analysis-csv --project P --work W [--project … --work …] --out defects.csv`: the primary-analysis defects (eligible, X6 pass, primary) for `build_y.py`, with the excluded ones and their reasons printed.
+
+**Changed**
+- `run_heldout.py`: the nocodb `token` step's output is never written to `execution-log.jsonl` ("(token hidden)").
+- RESEARCH_LOG E97: deviation noted — the AI reviewers' web-search toggle and effort setting were not checked for Podman (incognito, prompt forbids web search); set explicitly for nocodb.
+
 ### 2026-11-30 — Podman AI review and unblinding (E97)
 
 **Added**

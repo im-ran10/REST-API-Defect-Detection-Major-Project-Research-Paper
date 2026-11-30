@@ -74,7 +74,10 @@ class Runner:
         p = subprocess.run(cmd, shell=isinstance(cmd, str), env=env, text=True, capture_output=True,
                            stdin=subprocess.DEVNULL, timeout=timeout, executable="/bin/bash" if isinstance(cmd, str) else None)
         out = (p.stdout or "") + (p.stderr or "")
-        rec.update({"seconds": round(time.time() - t0, 1), "exit": p.returncode, "tail": out.strip().splitlines()[-3:]})
+        tail = out.strip().splitlines()[-3:]
+        if phase == "token":  # never log the nocodb session token
+            tail = ["(token hidden)"] if p.returncode == 0 else [t[:200] for t in tail]
+        rec.update({"seconds": round(time.time() - t0, 1), "exit": p.returncode, "tail": tail})
         counts = re.search(r"suites run now: (\d+) tests (\{[^}]*\})", out)
         if counts:
             rec["tests"] = int(counts.group(1))
