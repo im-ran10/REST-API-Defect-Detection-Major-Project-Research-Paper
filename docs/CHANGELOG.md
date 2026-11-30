@@ -4,6 +4,11 @@ All notable changes to project documentation, decisions, design and code. Newest
 
 ## [Unreleased]
 
+### 2026-11-30 — X6 review bundle
+
+**Added**
+- `scripts/heldout/x6_bundle.py` (validator, post-freeze): one private file (mode 600, `~/restdd-validator`) with each defect's README triggering-behaviour section and its buggy/patched X6 probe outputs, for the validator's X6 verdicts. Prints counts only.
+
 ### 2026-11-30 — Held-out driver: resume and missing-commit check
 
 **Added**
