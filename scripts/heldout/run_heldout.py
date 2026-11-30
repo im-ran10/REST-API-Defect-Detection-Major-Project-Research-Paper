@@ -283,8 +283,8 @@ def main(argv=None):
     p.add_argument("--d4r-main-dir", default="~/tools/Defects4REST")
     p.add_argument("--d4r-main-bin", default="~/tools/defects4rest-env/bin/defects4rest")
     p.add_argument("--podman-distro", default="Ubuntu-24.04")
-    p.add_argument("--d4r-dir", default="/home/imran/tools/Defects4REST")
-    p.add_argument("--d4r-bin", default="/home/imran/tools/defects4rest-env/bin/defects4rest")
+    p.add_argument("--d4r-dir", default="/home/imran123/Defects4REST", help="benchmark checkout inside the Podman distribution (E37)")
+    p.add_argument("--d4r-bin", default="/home/imran123/d4r-env/bin/defects4rest", help="its defects4rest command (E37)")
     a = p.parse_args(argv)
     if a.spec is None:
         a.spec = ("~/tools/Defects4REST/bug_replication/podman/podman#13986/podman#13986_spec.yaml" if a.project == "podman"
