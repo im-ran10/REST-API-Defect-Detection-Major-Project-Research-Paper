@@ -109,7 +109,8 @@ def main(argv=None):
     p.add_argument("--defect")
     p.add_argument("--d4r-dir", default="~/tools/Defects4REST")
     p.add_argument("fields", nargs="*")
-    a = p.parse_args(argv)
+    # intermixed: `set --project P --defect D x6=pass` (options before the fields) must work too (30 Nov 2026)
+    a = p.parse_intermixed_args(argv)
     if a.cmd == "init":
         init(a.project, a.d4r_dir)
     elif a.cmd == "show":

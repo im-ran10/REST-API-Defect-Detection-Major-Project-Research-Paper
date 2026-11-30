@@ -4,6 +4,14 @@ All notable changes to project documentation, decisions, design and code. Newest
 
 ## [Unreleased]
 
+### 2026-11-30 — Podman X6 final (E95)
+
+**Fixed**
+- `validator_record.py set` accepts options before the `key=value` fields (`parse_intermixed_args`); the documented call order failed with "unrecognized arguments".
+
+**Added**
+- RESEARCH_LOG E95: Podman X6 final — 20 pass, 2 fail (17204, 19159), 1 X7.
+
 ### 2026-11-30 — Podman execution finished; X6 review (E94)
 
 **Added**
