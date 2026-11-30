@@ -130,3 +130,16 @@ class Logging(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class PkillSelfMatch(unittest.TestCase):
+    def test_pkill_pattern_does_not_match_its_own_shell(self):
+        """pkill -f must not kill the bash -lc that runs it (first held-out start, 30 Nov 2026: exit with no output)."""
+        import re
+        src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "run_heldout.py")).read()
+        pats = re.findall(r"pkill -f '([^']+)'", src)
+        self.assertTrue(pats)
+        for pat in pats:
+            line = f"bash -lc pkill -f '{pat}' || true; podman ..."
+            self.assertIsNone(re.search(pat, line), pat)
+            self.assertIsNotNone(re.search(pat, "podman system service -t 0 tcp:127.0.0.1:8082"), pat)
