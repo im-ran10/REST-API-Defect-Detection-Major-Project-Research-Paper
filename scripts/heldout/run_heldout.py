@@ -108,10 +108,10 @@ class PodmanAdapter:
     def deploy(self, runner, defect, version, entry):
         num = defect.split("#", 1)[1]
         flag = "--buggy" if version == "buggy" else f"--patched {int(entry.get('patchIndex', 1))}"
-        runner.run(self.wsl("pkill -f '[p]odman system service' || true; "
+        runner.run(self.wsl("pkill -f '^(/usr/(local/)?bin/)?podman system service' || true; "
                             f"cd {shlex.quote(self.d4r_dir)} && {shlex.quote(self.d4r_bin)} checkout -p podman -i {num} {flag}"),
                    defect, "deploy", version, timeout=3600)
-        runner.run(self.wsl("pkill -f '[p]odman system service' || true; sleep 1; "
+        runner.run(self.wsl("pkill -f '^(/usr/(local/)?bin/)?podman system service' || true; sleep 1; "
                             "setsid nohup podman system service -t 0 tcp:127.0.0.1:8082 "
                             "> /var/log/restdd-podman-service.log 2>&1 < /dev/null & sleep 2"),
                    defect, "service", version, timeout=120)

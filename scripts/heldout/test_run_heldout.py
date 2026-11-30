@@ -134,12 +134,19 @@ if __name__ == "__main__":
 
 class PkillSelfMatch(unittest.TestCase):
     def test_pkill_pattern_does_not_match_its_own_shell(self):
-        """pkill -f must not kill the bash -lc that runs it (first held-out start, 30 Nov 2026: exit with no output)."""
+        """pkill -f must not kill the bash -lc that runs it, even when that same shell later starts the service
+        (held-out starts 2 and 3, 30 Nov 2026: the step exited with no output)."""
         import re
         src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "run_heldout.py")).read()
         pats = re.findall(r"pkill -f '([^']+)'", src)
         self.assertTrue(pats)
         for pat in pats:
-            line = f"bash -lc pkill -f '{pat}' || true; podman ..."
-            self.assertIsNone(re.search(pat, line), pat)
-            self.assertIsNotNone(re.search(pat, "podman system service -t 0 tcp:127.0.0.1:8082"), pat)
+            shell = (f"bash -lc pkill -f '{pat}' || true; sleep 1; setsid nohup podman system service -t 0 "
+                     "tcp:127.0.0.1:8082 > /var/log/restdd-podman-service.log 2>&1 < /dev/null & sleep 2")
+            wsl = "wsl.exe -d Ubuntu-24.04 --cd / -u root -- " + shell
+            for own in (shell, wsl, "/bin/bash -lc " + shell[8:]):
+                self.assertIsNone(re.search(pat, own), (pat, own))
+            for service in ("podman system service -t 0 tcp:127.0.0.1:8082",
+                            "/usr/bin/podman system service -t 0 tcp:127.0.0.1:8082",
+                            "/usr/local/bin/podman system service -t 0 tcp:127.0.0.1:8082"):
+                self.assertIsNotNone(re.search(pat, service), (pat, service))

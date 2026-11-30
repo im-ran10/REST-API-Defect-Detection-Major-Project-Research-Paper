@@ -9,7 +9,7 @@ All notable changes to project documentation, decisions, design and code. Newest
 **Fixed**
 - `run_heldout.py` and `x6_probe.py` pass `stdin=DEVNULL` to every subprocess. Under `nohup`, stdin was an unreadable file and `wsl.exe` failed at the preflight ("read failed 9: Bad file descriptor"); the first Podman execution start stopped there, before any defect step (the failed preflight stays in `execution-log.jsonl`). 8 driver tests pass.
 - `run_heldout.py` defaults for the benchmark copy inside `Ubuntu-24.04`: `/home/imran123/Defects4REST` and `/home/imran123/d4r-env/bin/defects4rest` (found on the owner's machine; the X5 setup of E37). README updated.
-- `pkill -f '[p]odman system service'`: the plain pattern also matched the `bash -lc` running it, so the shell killed itself and the first deploy step exited with no output (second start, 30 Nov 2026, before any suite ran). Test added (9 pass).
+- `pkill -f '^(/usr/(local/)?bin/)?podman system service'` (anchored to the start of the process command line; the first fix `[p]odman…` still matched the service step's own shell, which also contains the start command — third start, after the buggy build succeeded): the plain pattern also matched the `bash -lc` running it, so the shell killed itself and the first deploy step exited with no output (second start, 30 Nov 2026, before any suite ran). Test added (9 pass).
 
 ### 2026-11-30 — Podman generation checked (E93)
 
