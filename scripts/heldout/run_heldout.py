@@ -272,6 +272,8 @@ def main(argv=None):
     p.add_argument("--target", default="~/restdd-targets/podman.json", help="Podman target file")
     p.add_argument("--jar", default=str(REPO / "system/target/restdd.jar"))
     p.add_argument("--only", action="append", help="run only these defects")
+    p.add_argument("--from", dest="start", help="resume: start at this defect (inclusive, sorted order); suites already "
+                                                "recorded under a label are skipped by run-suites")
     p.add_argument("--include-x7", action="store_true")
     p.add_argument("--redo", action="store_true", help="re-run defects that were already exported")
     p.add_argument("--dry-run", action="store_true")
@@ -294,6 +296,10 @@ def main(argv=None):
     defects = [d for d, e in sorted(record.items()) if e.get("status") in wanted and d.startswith(a.project + "#")]
     if a.only:
         defects = [d for d in defects if d in a.only]
+    if a.start:
+        if a.start not in defects:
+            raise SystemExit(f"--from {a.start}: not among the defects to run")
+        defects = defects[defects.index(a.start):]
     log = Path(a.work) / ("execution-log.dryrun.jsonl" if a.dry_run else "execution-log.jsonl")
     runner = Runner(log, a.dry_run)
     adapter = PodmanAdapter(a) if a.project == "podman" else NocodbAdapter(a, a.work)

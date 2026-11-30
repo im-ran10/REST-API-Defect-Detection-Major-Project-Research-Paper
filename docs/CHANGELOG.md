@@ -4,6 +4,12 @@ All notable changes to project documentation, decisions, design and code. Newest
 
 ## [Unreleased]
 
+### 2026-11-30 — Held-out driver: resume and missing-commit check
+
+**Added**
+- `scripts/heldout/check_shas.py` (validator): checks, with the benchmark's own lookup, that each eligible Podman defect's buggy and patched commits exist in the clone inside `Ubuntu-24.04`; `--fetch` fetches a missing commit by SHA from origin. Prints present/missing only. Reason: podman#17763's patched commit was not fetched by the benchmark's `git fetch --all --tags` ("reference is not a tree"), which stopped the execution after 10 of 22 defects.
+- `run_heldout.py --from DEFECT` (resume in sorted order; `run-suites` already skips suites recorded under a label).
+
 ### 2026-11-30 — Held-out driver: readable stdin for subprocesses
 
 **Fixed**
