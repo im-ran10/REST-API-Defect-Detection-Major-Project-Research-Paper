@@ -4,6 +4,11 @@ All notable changes to project documentation, decisions, design and code. Newest
 
 ## [Unreleased]
 
+### 2026-11-30 — Held-out driver: readable stdin for subprocesses
+
+**Fixed**
+- `run_heldout.py` and `x6_probe.py` pass `stdin=DEVNULL` to every subprocess. Under `nohup`, stdin was an unreadable file and `wsl.exe` failed at the preflight ("read failed 9: Bad file descriptor"); the first Podman execution start stopped there, before any defect step (the failed preflight stays in `execution-log.jsonl`). 8 driver tests pass.
+
 ### 2026-11-30 — Podman generation checked (E93)
 
 **Added**

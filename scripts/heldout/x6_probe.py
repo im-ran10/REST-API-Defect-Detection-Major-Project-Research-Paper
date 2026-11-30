@@ -65,7 +65,7 @@ def run(defect, version, readme_path, out_dir, timeout=300, podman_distro=None):
         + "\n".join(f"echo '=== step {i} ==='\n{c}\necho" for i, c in enumerate(cmds, 1))
     t0 = time.time()
     try:
-        p = subprocess.run(["bash", "-c", script], capture_output=True, text=True, timeout=timeout)
+        p = subprocess.run(["bash", "-c", script], capture_output=True, text=True, stdin=subprocess.DEVNULL, timeout=timeout)
         body, code = (p.stdout or "") + (p.stderr or ""), p.returncode
     except subprocess.TimeoutExpired as e:
         body, code = f"{e.stdout or ''}{e.stderr or ''}\n[timeout after {timeout} s]", -1

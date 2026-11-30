@@ -69,8 +69,10 @@ class Runner:
         t0 = time.time()
         env = dict(self.env)
         env.update(extra_env or {})
+        # stdin=DEVNULL: under nohup stdin is an unreadable file, and wsl.exe then fails ("read failed 9: Bad file
+        # descriptor", first held-out start, 30 Nov 2026)
         p = subprocess.run(cmd, shell=isinstance(cmd, str), env=env, text=True, capture_output=True,
-                           timeout=timeout, executable="/bin/bash" if isinstance(cmd, str) else None)
+                           stdin=subprocess.DEVNULL, timeout=timeout, executable="/bin/bash" if isinstance(cmd, str) else None)
         out = (p.stdout or "") + (p.stderr or "")
         rec.update({"seconds": round(time.time() - t0, 1), "exit": p.returncode, "tail": out.strip().splitlines()[-3:]})
         counts = re.search(r"suites run now: (\d+) tests (\{[^}]*\})", out)
