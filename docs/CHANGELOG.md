@@ -4,6 +4,11 @@ All notable changes to project documentation, decisions, design and code. Newest
 
 ## [Unreleased]
 
+### 2026-11-30 — Podman attribution (E96)
+
+**Added**
+- RESEARCH_LOG E96: Podman export (20 defects), 2 surviving candidates (2 defects), both Attributed; 2 evidence groups; mapping closed until the AI review.
+
 ### 2026-11-30 — Podman X6 final (E95)
 
 **Fixed**
