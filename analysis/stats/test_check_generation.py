@@ -6,9 +6,9 @@ import unittest
 import check_generation as cg
 
 
-def make_run(d, ops, drop=0, dup=False, commit=cg.FREEZE_COMMIT, invalid=0):
+def make_run(d, ops, drop=0, dup=False, commit=cg.FREEZE_COMMIT, invalid=0, dirty=False):
     want = cg.PROJECTS["podman"]
-    m = {"project": "podman", "gitCommit": commit, "gitDirty": False, "s": 3, "arms": ["A", "B", "C"],
+    m = {"project": "podman", "gitCommit": commit, "gitDirty": dirty, "s": 3, "arms": ["A", "B", "C"],
          "seeds": [1, 2, 3, 4, 5], "operations": ops, "operationCount": want["ops"], "operationListSha256": want["opsSha"],
          "featureRecordSha256": want["record"], "systemPromptSha256": cg.SYSTEM_PROMPT, "armsShareOneConfiguration": True,
          "model": {"name": cg.MODEL, "digest": cg.DIGEST_PREFIX + "ab"}, "options": dict(cg.OPTIONS, think=False),
@@ -54,6 +54,14 @@ class T(unittest.TestCase):
             out = cg.check(d, "podman")
             self.assertFalse(out["ok"])
             self.assertTrue(any("gitCommit" in p for p in out["problems"]))
+
+    def test_dirty_fails_unless_explained(self):
+        with tempfile.TemporaryDirectory() as d:
+            make_run(d, ["GET /a"], dirty=True)
+            self.assertFalse(cg.check(d, "podman")["ok"])
+            out = cg.check(d, "podman", dirty_note="untracked g1 folders only")
+            self.assertTrue(out["ok"], out["problems"])
+            self.assertEqual(out["gitDirtyNote"], "untracked g1 folders only")
 
 
 if __name__ == "__main__":

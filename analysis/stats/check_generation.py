@@ -39,7 +39,7 @@ PROJECTS = {
 }
 
 
-def check_manifest(m, project):
+def check_manifest(m, project, dirty_note=None):
     want = PROJECTS[project]
     problems = []
 
@@ -48,7 +48,8 @@ def check_manifest(m, project):
             problems.append(what)
 
     need(m.get("gitCommit") == FREEZE_COMMIT, f"gitCommit {m.get('gitCommit')} != freeze-v1 {FREEZE_COMMIT}")
-    need(m.get("gitDirty") is False, f"gitDirty {m.get('gitDirty')} (working tree must be clean)")
+    if not dirty_note:  # a dirty tree may be explained (e.g. untracked folders only); the note is kept in the output
+        need(m.get("gitDirty") is False, f"gitDirty {m.get('gitDirty')} (working tree must be clean)")
     model = m.get("model", {})
     need(model.get("name") == MODEL, f"model {model.get('name')}")
     need(str(model.get("digest", "")).startswith(DIGEST_PREFIX), f"model digest {model.get('digest')}")
@@ -68,9 +69,9 @@ def check_manifest(m, project):
     return problems
 
 
-def check(work, project):
+def check(work, project, dirty_note=None):
     m = json.load(open(os.path.join(work, "manifest.json")))
-    problems = check_manifest(m, project)
+    problems = check_manifest(m, project, dirty_note)
     ops = m.get("operations", [])
     expected = {f"{project}|{a}|{s}|{o}" for o in ops for s in SEEDS for a in ARMS}
 
@@ -139,6 +140,7 @@ def check(work, project):
     summary = m.get("summary", {})
     out = {
         "project": project, "work": os.path.abspath(work), "ok": not problems, "problems": problems,
+        "gitDirty": m.get("gitDirty"), "gitDirtyNote": dirty_note,
         "expectedCalls": len(expected), "presentCalls": sum(seen.values()), "distinctCalls": len(seen),
         "missing": missing, "unexpected": unexpected, "duplicates": duplicates,
         "selectionRows": sel_rows, "arms": arms_out,
@@ -154,13 +156,17 @@ def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("work", help="generation work folder (manifest.json, calls.jsonl)")
     p.add_argument("--project", required=True, choices=sorted(PROJECTS))
+    p.add_argument("--dirty-note", help="only if gitDirty was inspected and explained (e.g. untracked folders only, "
+                                        "no tracked change); the note is written to generation-check.json")
     a = p.parse_args()
-    out = check(a.work, a.project)
+    out = check(a.work, a.project, a.dirty_note)
     with open(os.path.join(a.work, "generation-check.json"), "w") as f:
         json.dump(out, f, indent=2)
     print(f"{out['project']}: {out['presentCalls']} calls present, {out['expectedCalls']} expected; "
           f"missing {len(out['missing'])}, unexpected {len(out['unexpected'])}, duplicates {len(out['duplicates'])}; "
           f"selection rows {out['selectionRows']}")
+    if out["gitDirtyNote"]:
+        print(f"gitDirty {out['gitDirty']} — explained: {out['gitDirtyNote']}")
     print(f"wall {out['wallHours']} h, GPU pauses {out['gpuPauses']} ({out['gpuPausedMinutes']} min)")
     for arm, s in out["arms"].items():
         fc = s["freshCallSeconds"] or {}

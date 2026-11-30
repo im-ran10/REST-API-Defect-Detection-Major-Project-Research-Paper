@@ -4,6 +4,16 @@ All notable changes to project documentation, decisions, design and code. Newest
 
 ## [Unreleased]
 
+### 2026-11-30 — Podman generation checked (E93)
+
+**Added**
+- RESEARCH_LOG E93 (Podman generation complete: 2,475/2,475 calls; schema-valid A 99.6%, B 99.4%, C 98.3%; D64 selection 2.79%) and a ledger entry (validator endpoint file, per-defect selection counts).
+- `check_generation.py --dirty-note` (an inspected and explained dirty tree is recorded, not ignored); test added (4 pass).
+
+**Changed**
+- `.gitignore`: `g1-*/` (untracked G1 output folders caused gitDirty in the Podman manifest).
+- EXPERIMENT_PROTOCOL §8: measured Podman selection counts.
+
 ### 2026-11-29 — Held-out generation check
 
 **Added**
