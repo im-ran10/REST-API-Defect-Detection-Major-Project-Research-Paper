@@ -5,7 +5,8 @@
 #
 #   snapshot  create Podman's two standard config files if the source build left them out (image trust
 #             policy, registry list; generic, same for every version), pull the generic fixture image once
-#             (needs network) and save it inside the Podman distribution
+#             (needs network) and save it inside the Podman distribution; an existing snapshot is kept, so
+#             every version is restored to the same fixture
 #   restore   remove every pod, container, volume, secret, network (except the default) and image,
 #             reload the fixture image from the saved file, wait until the API answers /_ping
 #   check     print what exists now (counts) and whether the fixture image is the snapshot's

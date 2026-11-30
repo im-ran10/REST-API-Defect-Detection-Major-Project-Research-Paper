@@ -26,10 +26,17 @@ case "$ACTION" in
     fi
     umask 077
     mkdir -p "$SNAP"
-    podman image exists "$IMAGE" || podman pull -q "$IMAGE" > /dev/null
-    podman save -q -o "$SNAP/fixture.tar" "$IMAGE"
-    podman image inspect --format '{{.Id}}' "$IMAGE" > "$SNAP/fixture.id"
-    echo "snapshot: fixture image $IMAGE ($(cut -c1-12 "$SNAP/fixture.id")), $(wc -c < "$SNAP/fixture.tar") bytes saved"
+    # One fixture for every version and arm: an existing snapshot is kept unchanged (re-saving over it fails on
+    # Podman 4.0-dev, "docker-archive doesn't support modifying existing images", and would also let the fixture
+    # differ between versions). Delete $SNAP to take a new one.
+    if [ -s "$SNAP/fixture.tar" ] && [ -s "$SNAP/fixture.id" ]; then
+      echo "snapshot: existing fixture kept ($(cut -c1-12 "$SNAP/fixture.id"), $(wc -c < "$SNAP/fixture.tar") bytes)"
+    else
+      podman image exists "$IMAGE" || podman pull -q "$IMAGE" > /dev/null
+      podman save -q -o "$SNAP/fixture.tar" "$IMAGE"
+      podman image inspect --format '{{.Id}}' "$IMAGE" > "$SNAP/fixture.id"
+      echo "snapshot: fixture image $IMAGE ($(cut -c1-12 "$SNAP/fixture.id")), $(wc -c < "$SNAP/fixture.tar") bytes saved"
+    fi
     ;;
   restore)
     [ -s "$SNAP/fixture.tar" ] || { echo "no snapshot (run: podman_reset.sh snapshot)" >&2; exit 2; }

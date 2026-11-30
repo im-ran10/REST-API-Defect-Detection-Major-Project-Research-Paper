@@ -387,6 +387,7 @@ Benchmark commit (`265db11`), patch indices, Docker image IDs/digests, JDK and t
 | Date | Change | Frozen item affected? | Rerun |
 |---|---|---|---|
 | 29 Nov 2026 | D65 execution mechanics (deployment adapters, X6 probes, export after X6), written before any held-out execution | No (implements §8; catalogues, predicates, extractor, DSL, prompts, budgets unchanged) | Not needed (no held-out run executed) |
+| 30 Nov 2026 | Execution start-up fixes, made before any held-out suite ran: subprocesses get a readable stdin (nohup); benchmark paths inside `Ubuntu-24.04`; `pkill` pattern anchored so it cannot stop its own shell; Podman `snapshot` keeps the existing fixture snapshot instead of re-saving it (Podman 4.0-dev refuses to overwrite; one identical fixture for every version) | No (execution mechanics; no frozen item; generation already finished) | Not needed (no suite had run; failed start-up attempts kept in `execution-log.jsonl`) |
 
 Any change after the freeze is recorded here (date, change, reason) and forces all arms to be rerun.
 
