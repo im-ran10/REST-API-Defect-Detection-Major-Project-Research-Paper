@@ -4,6 +4,11 @@ All notable changes to project documentation, decisions, design and code. Newest
 
 ## [Unreleased]
 
+### 2026-12-01 — nocodb generation checked (E98)
+
+**Added**
+- RESEARCH_LOG E98 (nocodb generation 1,890/1,890, CHECK OK; D64 selection 5.9%; one defect with no selected suite); EXPERIMENT_PROTOCOL §8 measured nocodb selection.
+
 ### 2026-11-30 — Pipeline readiness for nocodb and the pooled analysis
 
 **Added**
