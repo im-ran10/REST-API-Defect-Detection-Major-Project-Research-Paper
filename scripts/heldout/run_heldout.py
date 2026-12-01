@@ -139,7 +139,17 @@ class NocodbAdapter:
         readme = str(Path(self.readmes).expanduser() / "nocodb" / defect / "README.md")
         d4r = f"cd {shlex.quote(str(Path(self.d4r_main_dir).expanduser()))} && {shlex.quote(str(Path(self.d4r_main_bin).expanduser()))}"
         for version, flag in (("buggy", "--buggy"), ("patched", f"--patched {int(entry.get('patchIndex', 1))}")):
-            runner.run(f"{d4r} checkout -p nocodb -i {num} {flag}", defect, "x6-deploy", version, timeout=1800)
+            # the benchmark's checkout clones the whole nocodb repository; a network timeout mid-clone ("RPC failed;
+            # curl 56", 1 Dec 2026) is retried, at most three attempts in all
+            for attempt in (1, 2, 3):
+                try:
+                    runner.run(f"{d4r} checkout -p nocodb -i {num} {flag}", defect, "x6-deploy", version, timeout=1800)
+                    break
+                except RuntimeError:
+                    if attempt == 3:
+                        raise
+                    print(f"{defect} x6-deploy {version}: attempt {attempt} failed, retrying")
+                    runner.run("docker rm -f nocodb >/dev/null 2>&1; true", defect, "x6-remove", version)
             runner.run(["python3", str(REPO / "scripts/heldout/x6_probe.py"), "run", defect, version, readme], defect,
                        "x6", version, timeout=900, check=False)
         runner.run("docker rm -f nocodb >/dev/null 2>&1; true", defect, "x6-remove", "")

@@ -4,6 +4,11 @@ All notable changes to project documentation, decisions, design and code. Newest
 
 ## [Unreleased]
 
+### 2026-12-01 — nocodb X6: retry the benchmark checkout
+
+**Fixed**
+- `run_heldout.py --x6-only`: the benchmark's nocodb checkout (a full clone of the nocodb repository) is retried up to three attempts; the first X6 pass stopped at nocodb#1866 patched after a network timeout mid-clone ("RPC failed; curl 56", 1,085 s). Resume with `--from`. Execution deployments are unaffected (images only).
+
 ### 2026-12-01 — nocodb generation checked (E98)
 
 **Added**
