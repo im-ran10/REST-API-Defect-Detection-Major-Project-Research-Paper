@@ -164,6 +164,9 @@ class NocodbAdapter:
         self.targets.mkdir(parents=True, exist_ok=True)
         runner.run("docker rm -f restdd-nocodb >/dev/null 2>&1; docker volume rm -f restdd-nocodb-data >/dev/null 2>&1; true",
                    defect, "remove", version)
+        runner.run(f"for i in 1 2 3; do docker image inspect {shlex.quote(image)} >/dev/null 2>&1 && exit 0; "
+                   f"docker pull -q {shlex.quote(image)} && exit 0; sleep 20; done; exit 1", defect, "pull", version,
+                   timeout=3600)  # network flakes (1 Dec 2026): pull first, three attempts
         runner.run(f"{prefix} bash {shlex.quote(str(REPO / 'scripts/nocodb/nocodb_start.sh'))}", defect, "deploy",
                    version, timeout=1800)
         runner.run(f"source ~/.nocodb_credentials && TARGET_FILE={shlex.quote(str(target))} "
