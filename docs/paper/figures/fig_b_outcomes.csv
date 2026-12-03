@@ -1,0 +1,6 @@
+class,A,B,C
+PASS on both,175,282,251
+FAIL on both,786,601,900
+ERROR-TEST,76,100,354
+"Other (differs, infra)",1,7,10
+screened,1038,990,1515

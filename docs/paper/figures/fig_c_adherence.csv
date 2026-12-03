@@ -1,0 +1,5 @@
+project,arm,adherent,n,wilson_lo_pct,wilson_hi_pct
+Podman,B,29,60,36.2,60.7
+Podman,C,20,60,22.7,45.9
+nocodb,B,22,60,25.6,49.3
+nocodb,C,15,60,15.8,37.2
