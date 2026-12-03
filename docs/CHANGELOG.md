@@ -4,6 +4,14 @@ All notable changes to project documentation, decisions, design and code. Newest
 
 ## [Unreleased]
 
+### 2026-12-03 — Held-out confirmatory analysis (E100)
+
+**Added**
+- RESEARCH_LOG E100: pooled analysis — no Holm-significant RQ1/RQ2 result on either outcome (primary RQ2 C−B mean D 0.02, p 0.50; secondary 0.01, p 1.0); nocodb sensitivity unchanged.
+
+**Changed**
+- E99 and §14: the nocodb sensitivity set has four defects (2776 failed X6; 1756 is not primary), not five.
+
 ### 2026-12-03 — nocodb execution and X6 (E99)
 
 **Added**
