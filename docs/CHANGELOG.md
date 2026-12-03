@@ -4,6 +4,12 @@ All notable changes to project documentation, decisions, design and code. Newest
 
 ## [Unreleased]
 
+### 2026-12-03 — nocodb execution and X6 (E99)
+
+**Added**
+- RESEARCH_LOG E99 (nocodb: 2.33 h; no screening candidate in any defect; X6 not established / fail; primary analysis on 20 Podman defects, nocodb sensitivity); ledger entry; §14 row.
+- `validator_record.py analysis-csv --accept-x6 pass,not-established` for the sensitivity analysis.
+
 ### 2026-12-03 — nocodb mirror: pin the benchmark's commits
 
 **Added**

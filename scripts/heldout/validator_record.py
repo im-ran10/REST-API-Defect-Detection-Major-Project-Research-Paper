@@ -89,7 +89,7 @@ def show(project):
                       "same_image_pairs": sum(1 for e in rec.values() if "same image" in e.get("note", ""))}))
 
 
-def analysis_csv(projects, works, out):
+def analysis_csv(projects, works, out, accept=("pass",)):
     """defects.csv for build_y.py: the primary-analysis defects (status eligible, X6 pass, primary) of each project,
     with the generation work folder; the excluded ones are printed with their reason (counts and IDs only)."""
     import csv
@@ -97,11 +97,11 @@ def analysis_csv(projects, works, out):
     for project, work in zip(projects, works):
         rec = json.loads(Path(record_path(project)).expanduser().read_text(encoding="utf-8"))
         for d, e in sorted(rec.items()):
-            if e.get("status") == "eligible" and e.get("x6") == "pass" and e.get("primary", True):
+            if e.get("status") == "eligible" and e.get("x6") in accept and e.get("primary", True):
                 rows.append({"project": project, "defect": d, "work": str(Path(work).expanduser())})
             else:
                 why = (e.get("status") if e.get("status") != "eligible" else
-                       f"x6 {e.get('x6')}" if e.get("x6") != "pass" else "not primary")
+                       f"x6 {e.get('x6')}" if e.get("x6") not in accept else "not primary")
                 excluded.append(f"{d} ({why})")
     with open(out, "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, ["project", "defect", "work"]); w.writeheader(); w.writerows(rows)
@@ -128,6 +128,8 @@ def main(argv=None):
     p.add_argument("--project", choices=sorted(INVENTORY), action="append", required=True)
     p.add_argument("--work", action="append", help="analysis-csv: generation work folder per --project, same order")
     p.add_argument("--out", help="analysis-csv: output defects.csv")
+    p.add_argument("--accept-x6", default="pass", help="analysis-csv: comma-separated X6 values to include "
+                                                       "(sensitivity: pass,not-established)")
     p.add_argument("--defect")
     p.add_argument("--d4r-dir", default="~/tools/Defects4REST")
     p.add_argument("fields", nargs="*")
@@ -136,7 +138,7 @@ def main(argv=None):
     if a.cmd == "analysis-csv":
         if not a.work or len(a.work) != len(a.project) or not a.out:
             p.error("analysis-csv needs one --work per --project and --out")
-        analysis_csv(a.project, a.work, a.out)
+        analysis_csv(a.project, a.work, a.out, tuple(a.accept_x6.split(",")))
         return
     if len(a.project) != 1:
         p.error(f"{a.cmd} takes one --project")
