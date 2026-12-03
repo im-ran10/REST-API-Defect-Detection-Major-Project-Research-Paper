@@ -24,7 +24,7 @@ case "${1:-}" in
       done
       [ -d "$MIRROR" ] || { echo "mirror clone failed 5 times" >&2; exit 1; }
     else
-      for i in 1 2 3; do git -C "$MIRROR" fetch --prune origin && break; sleep 20; done
+      for i in 1 2 3; do git -C "$MIRROR" fetch origin && break; sleep 20; done  # no --prune: it would delete the restdd-pin branches
     fi
     git config --global url."file://$MIRROR".insteadOf "$URL"
     echo "mirror ready: $MIRROR ($(du -sh "$MIRROR" | cut -f1)); git now reads $URL from it"
