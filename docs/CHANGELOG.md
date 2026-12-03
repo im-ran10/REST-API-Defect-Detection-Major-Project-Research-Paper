@@ -4,6 +4,14 @@ All notable changes to project documentation, decisions, design and code. Newest
 
 ## [Unreleased]
 
+### 2026-12-03 — nocodb X6: step timeouts retried; local mirror of the nocodb repository
+
+**Fixed**
+- `run_heldout.py`: a step that exceeds its time limit is logged (exit -9, "timed out") and raised like any failed step, so the checkout retries apply; before, the timeout ended the X6 pass (nocodb#1981 patched, 1,800 s, 3 Dec 2026). Test added (10 pass).
+
+**Added**
+- `scripts/heldout/nocodb_mirror.sh setup|remove`: one local mirror clone of the nocodb repository (retries) and a git `insteadOf` redirect, so the benchmark's per-version clone reads it locally; removed after X6. Benchmark code and versions unchanged.
+
 ### 2026-12-03 — nocodb readiness check for 0.204
 
 **Fixed**

@@ -150,3 +150,16 @@ class PkillSelfMatch(unittest.TestCase):
                             "/usr/bin/podman system service -t 0 tcp:127.0.0.1:8082",
                             "/usr/local/bin/podman system service -t 0 tcp:127.0.0.1:8082"):
                 self.assertIsNotNone(re.search(pat, service), (pat, service))
+
+
+class TimeoutIsAFailedStep(unittest.TestCase):
+    def test_timeout_logged_and_raised_as_runtime_error(self):
+        import tempfile
+        import run_heldout as rh
+        with tempfile.TemporaryDirectory() as d:
+            r = rh.Runner(Path(d) / "log.jsonl")
+            with self.assertRaises(RuntimeError):
+                r.run("sleep 5", "x#1", "slow", "buggy", timeout=1)
+            rec = json.loads((Path(d) / "log.jsonl").read_text().splitlines()[-1])
+            self.assertEqual(rec["exit"], -9)
+            self.assertIn("timed out", " ".join(rec["tail"]))

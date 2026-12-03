@@ -71,8 +71,14 @@ class Runner:
         env.update(extra_env or {})
         # stdin=DEVNULL: under nohup stdin is an unreadable file, and wsl.exe then fails ("read failed 9: Bad file
         # descriptor", first held-out start, 30 Nov 2026)
-        p = subprocess.run(cmd, shell=isinstance(cmd, str), env=env, text=True, capture_output=True,
-                           stdin=subprocess.DEVNULL, timeout=timeout, executable="/bin/bash" if isinstance(cmd, str) else None)
+        try:
+            p = subprocess.run(cmd, shell=isinstance(cmd, str), env=env, text=True, capture_output=True,
+                               stdin=subprocess.DEVNULL, timeout=timeout,
+                               executable="/bin/bash" if isinstance(cmd, str) else None)
+        except subprocess.TimeoutExpired as e:  # logged and raised like any failed step (3 Dec 2026), so retries apply
+            def _s(x):
+                return x.decode(errors="replace") if isinstance(x, bytes) else (x or "")
+            p = subprocess.CompletedProcess(cmd, -9, _s(e.stdout), _s(e.stderr) + f"\n[timed out after {timeout} s]")
         out = (p.stdout or "") + (p.stderr or "")
         tail = out.strip().splitlines()[-3:]
         if phase == "token":  # never log the nocodb session token
