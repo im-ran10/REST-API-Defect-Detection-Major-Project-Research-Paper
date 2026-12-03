@@ -4,6 +4,14 @@ All notable changes to project documentation, decisions, design and code. Newest
 
 ## [Unreleased]
 
+### 2026-12-04 — Prior-art recheck and verified references (E103)
+
+**Changed**
+- `paper/refs.bib`: all entries completed and verified from primary pages (no `todo` left); added ARMeta and Yang et al. (ASE 2024).
+- `paper/main.tex`: Fig. 1 candidate funnel added (now 6 pages); positioning sentence reworded to cite the focused search; ARMeta in Related Work; Yang et al. in Discussion.
+- RESEARCH_LOG: E103; §5 update (the focused check is done and rechecked; database-level search still not done).
+- Held-out report (Docs artifact): "five fix commits" corrected to "12 commits for five defects" (E102).
+
 ### 2026-12-04 — Paper draft 1 (IEEEtran)
 
 **Added**

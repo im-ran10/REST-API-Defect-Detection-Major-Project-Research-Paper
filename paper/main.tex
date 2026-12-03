@@ -8,6 +8,8 @@
 \usepackage{multirow}
 \usepackage{url}
 \usepackage{tikz}
+\usepackage{graphicx}
+\graphicspath{{../docs/paper/figures/}}
 \usetikzlibrary{arrows.meta,positioning,calc}
 
 \begin{document}
@@ -97,14 +99,15 @@ non-determinism~\cite{difftest2020}.
 \textbf{LLMs for REST API testing.} LLMs have been used to infer constraints from specification
 text~\cite{nlptorest}, to generate inputs with small fine-tuned models~\cite{llamaresttest}, to drive multi-agent
 logical testing with business-logic oracles~\cite{logiagent}, and to mine response-body oracles from
-specifications~\cite{rbctest}; AutoRestTest combines reinforcement learning, dependency graphs and LLM-generated
+specifications~\cite{rbctest}; ARMeta uses a multi-agent LLM workflow to derive and execute metamorphic
+relations from OpenAPI specifications~\cite{armeta}; AutoRestTest combines reinforcement learning, dependency graphs and LLM-generated
 values~\cite{autoresttest}. FDRRestTest uses logical oracles and confirms most of its findings manually, on subjects
 without a list of known defects~\cite{fdrresttest}.
 
 \textbf{Taxonomy-guided generation.} Closest to our work, Tigulla and Vieira embed Vieira et al.'s robustness
 mutation operators~\cite{vieira2007} in LLM prompts and compare guided with zero-shot generation on two microservice
-systems, using an HTTP~$\geq 500$ oracle and running every strategy on every system~\cite{tigulla2026}. In the works
-we examined (Section~\ref{sec:threats}), we did not find an evaluation on known defects with buggy and fixed versions
+systems, using an HTTP~$\geq 500$ oracle and running every strategy on every system~\cite{tigulla2026}. In a focused
+search of related work (last updated in December 2026), we did not find an evaluation on known defects with buggy and fixed versions
 that selects strategies deterministically from specification features, derives a catalogue from an empirical REST
 defect taxonomy, and compares it with an equally structured catalogue of general principles.
 % Positioning sentence only; no novelty claim until the prior-art refresh is recorded (CLAUDE.md, RESEARCH_LOG §5, E38).
@@ -275,8 +278,18 @@ nocodb & 6 & 0 & 1 & 1 (hook) & 4 \\
 \end{table}
 % [A§3]
 
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.82\textwidth]{fig_a_funnel.pdf}
+\caption{Where tests are lost (main set, 20 Podman defects; symmetric log scale). ``Evaluable on fixed'' excludes invalid
+and infrastructure outcomes; ``Pass on fixed'' counts tests that pass on the fixed version in screening. Exploratory
+aggregation of pre-registered descriptive measures.}
+\label{fig:funnel}
+\end{figure*}
+% [A§10.3, A§8.3; data: docs/paper/figures/fig_a_funnel.csv]
+
 \textbf{Candidates.} Of 3,543 screened tests in the main set, two passed every differential stage, both in arm C
-(Table~\ref{tab:funnel}). They are the same generated test (seed 4, strategy C1), which differentiates two defects
+(Table~\ref{tab:funnel}, Fig.~\ref{fig:funnel}). They are the same generated test (seed 4, strategy C1), which differentiates two defects
 whose fix ranges overlap; both were endpoint-attributed.
 % [A§4]
 
@@ -381,7 +394,8 @@ shown low power. The single confirmed detection came from arm C, from one seed; 
 tests failed on the fixed, correct versions, so they could not pass the differential criterion regardless of their
 strategy. Detection requires a test to be right about the fixed version and wrong about the buggy one; a 4B model
 writing assertions from a specification rarely achieved the first condition, and almost never at the changed
-behaviour. Strategy guidance did change the tests---C produced more non-trivial assertions and more multi-step
+behaviour. A similar pattern has been reported for LLM unit-test generation on Defects4J, where low test validity was
+the main cause of weak defect detection~\cite{yang2024}. Strategy guidance did change the tests---C produced more non-trivial assertions and more multi-step
 setups---but adherence was low, so the arms differed less in what the tests did than in what the prompts asked.
 % [A§8]
 

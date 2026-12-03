@@ -5,8 +5,7 @@ Empirical Study
 
 **Status:** first full draft in `paper/main.tex` (IEEEtran, conference). Every number carries a `% [source]` comment
 pointing to `docs/paper/RESULTS_AUDIT.md` (§n), a RESEARCH_LOG entry (E<n>) or a decision (D<n>). References are
-limited to works recorded as verified in RESEARCH_LOG §1/§6b; entries with incomplete bibliographic data are marked
-`TODO-verify` in `refs.bib` and must be completed from the publisher page before submission.
+limited to works recorded in RESEARCH_LOG; all bibliographic data were verified on 4 Dec 2026 (E103).
 
 **Labels in the text:** primary = pre-registered RQ1/RQ2 on the endpoint-attributed outcome; secondary =
 AI-reviewed outcome and pre-registered descriptive comparisons (C vs A, McNemar, A3–A5); exploratory = added after
@@ -28,8 +27,8 @@ the results (version-differing tests, aggregated validity profile, d_z), always 
 
 **Figures/tables in the draft:** Table I (arms), Table II (scale per arm and project), Table III (defect accounting),
 Table IV (candidate funnel), Table V (RQ results), Table VI (descriptive quality and adherence), Fig. 1 (pipeline,
-TikZ). Optional figures with data: RESULTS_AUDIT §10.3.
+TikZ), Fig. 2 (candidate funnel, `docs/paper/figures/fig_a_funnel.pdf`). Optional figures with data: RESULTS_AUDIT §10.3.
 
-**Open items before submission:** venue and page limit (owner decision 2); authors and affiliations (decision 6);
-complete `TODO-verify` references; refresh the prior-art search (papers after 23 Nov 2026) and record it before
-keeping any "to our knowledge" sentence; supervisor/friend review.
+**Open items before submission:** venue and page limit (owner decision 2; draft is 6 pages including references);
+authors and affiliations (decision 6); AI-use wording; supervisor/friend review. *Done 4 Dec 2026:* references verified
+and prior-art recheck recorded (E103).
