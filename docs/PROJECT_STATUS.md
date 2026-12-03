@@ -157,7 +157,7 @@ Paper sections (introduction, related work, approach, design, threats) are draft
 
 ## Next task
 
-**3 Dec 2026 20:10 IST — EXPERIMENT COMPLETE.** All held-out data collected and analysed (E93–E101). Next: paper heads-up to the owner, then the IEEE paper draft from the recorded results only.
+**3 Dec 2026 20:10 IST — EXPERIMENT COMPLETE.** All held-out data collected and analysed (E93–E101). Heads-up given as a report with six owner decisions (title, venue and page limit, draft format, framing, further experiments, authors and AI disclosure): https://claude.ai/artifact/6cT9YvGjz7ahxLkhWKgp97 . Next: the owner decides; then prior-art refresh and the paper draft from the recorded results only.
 
 *Before:* **3 Dec 2026 20:00 IST — Confirmatory analysis DONE (E100): no Holm-significant RQ1/RQ2 result.** Remaining before the paper: A4 adherence on the held-out runs (descriptive; seed 4547; two AI coders), then the paper heads-up to the owner.
 
