@@ -4,6 +4,11 @@ All notable changes to project documentation, decisions, design and code. Newest
 
 ## [Unreleased]
 
+### 2026-12-03 — nocodb readiness check for 0.204
+
+**Fixed**
+- `nocodb_start.sh` and `nocodb_reset.sh` wait for `/api/v1/db/meta/nocodb/version` **or** `/api/v1/version`: nocodb 0.204.0 (nocodb#7535) no longer serves the old path (404), so the start step timed out although nocodb was up. Probed on the running 0.204.0 container: the fixture's v1 endpoints still exist (signup 400, me 200, projects 401). The nocodb execution stopped there after the first four defects; it resumes with `--from nocodb#7535`.
+
 ### 2026-12-01 — nocodb X6: retry the benchmark checkout
 
 **Fixed**

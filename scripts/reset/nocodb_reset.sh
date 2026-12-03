@@ -22,8 +22,10 @@ OWNER="$(id -u):$(id -g)"
 
 wait_up() {
   for i in $(seq 1 180); do
-    code=$(curl -s -o /dev/null -w '%{http_code}' "http://localhost:$PORT/api/v1/db/meta/nocodb/version" || true)
-    case "$code" in 200|401|403) echo "nocodb up after ${i} s"; return 0 ;; esac
+    for path in /api/v1/db/meta/nocodb/version /api/v1/version; do  # endpoint moved in 0.204
+      code=$(curl -s -o /dev/null -w '%{http_code}' "http://localhost:$PORT$path" || true)
+      case "$code" in 200|401|403) echo "nocodb up after ${i} s"; return 0 ;; esac
+    done
     sleep 1
   done
   echo "nocodb did not come up within 180 s" >&2

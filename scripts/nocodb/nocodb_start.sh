@@ -35,10 +35,13 @@ else
 fi
 
 for i in $(seq 1 180); do
-  code=$(curl -s -o /dev/null -w '%{http_code}' "http://localhost:$PORT/api/v1/db/meta/nocodb/version" || true)
-  case "$code" in
-    200|401|403) echo "nocodb is up after ${i} s (version endpoint answered $code)"; exit 0 ;;
-  esac
+  # the version endpoint moved: /api/v1/db/meta/nocodb/version (0.9x) -> /api/v1/version (0.204, 3 Dec 2026)
+  for path in /api/v1/db/meta/nocodb/version /api/v1/version; do
+    code=$(curl -s -o /dev/null -w '%{http_code}' "http://localhost:$PORT$path" || true)
+    case "$code" in
+      200|401|403) echo "nocodb is up after ${i} s ($path answered $code)"; exit 0 ;;
+    esac
+  done
   sleep 1
 done
 echo "nocodb did not come up within 180 s; last 30 log lines:" >&2
