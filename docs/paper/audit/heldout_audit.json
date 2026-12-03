@@ -1,0 +1,2551 @@
+{
+ "projects": {
+  "podman": {
+   "generation": {
+    "A": {
+     "calls": 825,
+     "schemaValidCalls": 822,
+     "cutAtCap": 3,
+     "promptTokens": 1484755,
+     "outputTokens": 426374,
+     "modelMs": 9433758,
+     "testsGenerated": 2466,
+     "testsStructurallyValid": 2296,
+     "rt4_MEANINGFUL": 1614,
+     "rt4_STATUS_ONLY": 610,
+     "rt4_NONE": 72
+    },
+    "B": {
+     "calls": 825,
+     "schemaValidCalls": 820,
+     "cutAtCap": 5,
+     "promptTokens": 1864088,
+     "outputTokens": 447273,
+     "modelMs": 10041615,
+     "testsGenerated": 2460,
+     "testsStructurallyValid": 2340,
+     "rt4_STATUS_ONLY": 549,
+     "rt4_MEANINGFUL": 1782,
+     "rt4_NONE": 9
+    },
+    "C": {
+     "calls": 825,
+     "schemaValidCalls": 811,
+     "cutAtCap": 14,
+     "promptTokens": 1878881,
+     "outputTokens": 586368,
+     "modelMs": 13189756,
+     "testsGenerated": 2433,
+     "testsStructurallyValid": 2290,
+     "rt4_STATUS_ONLY": 241,
+     "rt4_MEANINGFUL": 1939,
+     "rt4_NONE": 110
+    }
+   },
+   "defaultSlots": {
+    "B": {
+     "default": 0,
+     "slots": 2475
+    },
+    "C": {
+     "default": 375,
+     "slots": 2475
+    }
+   },
+   "executedTestRunsByArm": {
+    "A": {
+     "FAIL": 1996,
+     "PASS": 436,
+     "INVALID": 168,
+     "SETUP_ERROR": 24,
+     "INFRA_ERROR": 4
+    },
+    "B": {
+     "FAIL": 1455,
+     "PASS": 729,
+     "INVALID": 236,
+     "SETUP_ERROR": 28,
+     "INFRA_ERROR": 24
+    },
+    "C": {
+     "PASS": 678,
+     "FAIL": 2374,
+     "INVALID": 342,
+     "SETUP_ERROR": 778,
+     "INFRA_ERROR": 16
+    }
+   },
+   "screeningRunsByArm": {
+    "A": {
+     "FAIL": 1996,
+     "PASS": 436,
+     "INVALID": 168,
+     "SETUP_ERROR": 24,
+     "INFRA_ERROR": 4
+    },
+    "B": {
+     "FAIL": 1455,
+     "PASS": 729,
+     "INVALID": 236,
+     "SETUP_ERROR": 28,
+     "INFRA_ERROR": 24
+    },
+    "C": {
+     "PASS": 668,
+     "FAIL": 2348,
+     "INVALID": 342,
+     "SETUP_ERROR": 778,
+     "INFRA_ERROR": 16
+    }
+   },
+   "rt4ExecutedBuggyS1": {
+    "A": {
+     "MEANINGFUL": 865,
+     "STATUS_ONLY": 328,
+     "NONE": 35
+    },
+    "B": {
+     "STATUS_ONLY": 251,
+     "MEANINGFUL": 848,
+     "NONE": 7
+    },
+    "C": {
+     "STATUS_ONLY": 278,
+     "MEANINGFUL": 1536,
+     "NONE": 83
+    }
+   },
+   "suiteRuns": 3104,
+   "executedTestRunsTotal": 9288,
+   "selectedSuitesByArm": {
+    "A": 448,
+    "B": 422,
+    "C": 703
+   },
+   "selectedSuitesTotal": 1573,
+   "defects": {
+    "podman#13831": {
+     "status": "eligible",
+     "x6": "pass",
+     "primary": true,
+     "selectedSuites": 15,
+     "selectedByArm": {
+      "A": 5,
+      "B": 5,
+      "C": 5
+     },
+     "screeningSuitesRun": [
+      15,
+      15
+     ],
+     "stages": {
+      "screenTests": 45,
+      "screenClasses": {
+       "PASS/PASS": 7,
+       "FAIL/FAIL": 38
+      },
+      "screenCandidatesByArm": {},
+      "patchedFailByArm": {
+       "A": 10,
+       "B": 15,
+       "C": 13
+      },
+      "patchedEvaluableByArm": {
+       "A": 15,
+       "B": 15,
+       "C": 15
+      },
+      "screenCandidateTests": [],
+      "screenClassesByArm": {
+       "A": {
+        "PASS/PASS": 5,
+        "FAIL/FAIL": 10
+       },
+       "B": {
+        "FAIL/FAIL": 15
+       },
+       "C": {
+        "FAIL/FAIL": 13,
+        "PASS/PASS": 2
+       }
+      },
+      "versionDifferingTests": [],
+      "fullRun": false
+     },
+     "candidates": []
+    },
+    "podman#13986": {
+     "status": "eligible",
+     "x6": "pass",
+     "primary": true,
+     "selectedSuites": 46,
+     "selectedByArm": {
+      "A": 15,
+      "B": 13,
+      "C": 18
+     },
+     "screeningSuitesRun": [
+      46,
+      46
+     ],
+     "stages": {
+      "screenTests": 138,
+      "screenClasses": {
+       "PASS/PASS": 32,
+       "FAIL/FAIL": 85,
+       "ERROR_TEST/ERROR_TEST": 21
+      },
+      "screenCandidatesByArm": {},
+      "patchedFailByArm": {
+       "A": 28,
+       "B": 19,
+       "C": 38
+      },
+      "patchedEvaluableByArm": {
+       "A": 35,
+       "B": 31,
+       "C": 51
+      },
+      "screenCandidateTests": [],
+      "screenClassesByArm": {
+       "A": {
+        "PASS/PASS": 7,
+        "FAIL/FAIL": 28,
+        "ERROR_TEST/ERROR_TEST": 10
+       },
+       "B": {
+        "PASS/PASS": 12,
+        "FAIL/FAIL": 19,
+        "ERROR_TEST/ERROR_TEST": 8
+       },
+       "C": {
+        "PASS/PASS": 13,
+        "FAIL/FAIL": 38,
+        "ERROR_TEST/ERROR_TEST": 3
+       }
+      },
+      "versionDifferingTests": [],
+      "fullRun": false
+     },
+     "candidates": []
+    },
+    "podman#14208": {
+     "status": "eligible",
+     "x6": "pass",
+     "primary": true,
+     "selectedSuites": 104,
+     "selectedByArm": {
+      "A": 35,
+      "B": 35,
+      "C": 34
+     },
+     "screeningSuitesRun": [
+      104,
+      104
+     ],
+     "stages": {
+      "screenTests": 312,
+      "screenClasses": {
+       "FAIL/FAIL": 236,
+       "PASS/PASS": 55,
+       "ERROR_TEST/ERROR_TEST": 21
+      },
+      "screenCandidatesByArm": {},
+      "patchedFailByArm": {
+       "A": 75,
+       "B": 76,
+       "C": 85
+      },
+      "patchedEvaluableByArm": {
+       "A": 97,
+       "B": 95,
+       "C": 99
+      },
+      "screenCandidateTests": [],
+      "screenClassesByArm": {
+       "A": {
+        "FAIL/FAIL": 75,
+        "PASS/PASS": 22,
+        "ERROR_TEST/ERROR_TEST": 8
+       },
+       "B": {
+        "PASS/PASS": 19,
+        "FAIL/FAIL": 76,
+        "ERROR_TEST/ERROR_TEST": 10
+       },
+       "C": {
+        "FAIL/FAIL": 85,
+        "PASS/PASS": 14,
+        "ERROR_TEST/ERROR_TEST": 3
+       }
+      },
+      "versionDifferingTests": [],
+      "fullRun": false
+     },
+     "candidates": []
+    },
+    "podman#14647": {
+     "status": "eligible",
+     "x6": "pass",
+     "primary": true,
+     "selectedSuites": 46,
+     "selectedByArm": {
+      "A": 15,
+      "B": 13,
+      "C": 18
+     },
+     "screeningSuitesRun": [
+      46,
+      46
+     ],
+     "stages": {
+      "screenTests": 138,
+      "screenClasses": {
+       "PASS/PASS": 32,
+       "FAIL/FAIL": 85,
+       "ERROR_TEST/ERROR_TEST": 21
+      },
+      "screenCandidatesByArm": {},
+      "patchedFailByArm": {
+       "A": 28,
+       "B": 19,
+       "C": 38
+      },
+      "patchedEvaluableByArm": {
+       "A": 35,
+       "B": 31,
+       "C": 51
+      },
+      "screenCandidateTests": [],
+      "screenClassesByArm": {
+       "A": {
+        "PASS/PASS": 7,
+        "FAIL/FAIL": 28,
+        "ERROR_TEST/ERROR_TEST": 10
+       },
+       "B": {
+        "PASS/PASS": 12,
+        "FAIL/FAIL": 19,
+        "ERROR_TEST/ERROR_TEST": 8
+       },
+       "C": {
+        "PASS/PASS": 13,
+        "FAIL/FAIL": 38,
+        "ERROR_TEST/ERROR_TEST": 3
+       }
+      },
+      "versionDifferingTests": [],
+      "fullRun": false
+     },
+     "candidates": []
+    },
+    "podman#15720": {
+     "status": "eligible",
+     "x6": "pass",
+     "primary": true,
+     "selectedSuites": 46,
+     "selectedByArm": {
+      "A": 15,
+      "B": 15,
+      "C": 16
+     },
+     "screeningSuitesRun": [
+      46,
+      46
+     ],
+     "stages": {
+      "screenTests": 138,
+      "screenClasses": {
+       "FAIL/FAIL": 60,
+       "ERROR_TEST/ERROR_TEST": 17,
+       "PASS/PASS": 61
+      },
+      "screenCandidatesByArm": {},
+      "patchedFailByArm": {
+       "A": 22,
+       "B": 19,
+       "C": 19
+      },
+      "patchedEvaluableByArm": {
+       "A": 38,
+       "B": 42,
+       "C": 41
+      },
+      "screenCandidateTests": [],
+      "screenClassesByArm": {
+       "A": {
+        "FAIL/FAIL": 22,
+        "ERROR_TEST/ERROR_TEST": 7,
+        "PASS/PASS": 16
+       },
+       "B": {
+        "FAIL/FAIL": 19,
+        "PASS/PASS": 23,
+        "ERROR_TEST/ERROR_TEST": 3
+       },
+       "C": {
+        "PASS/PASS": 22,
+        "ERROR_TEST/ERROR_TEST": 7,
+        "FAIL/FAIL": 19
+       }
+      },
+      "versionDifferingTests": [],
+      "fullRun": false
+     },
+     "candidates": []
+    },
+    "podman#15828": {
+     "status": "eligible",
+     "x6": "pass",
+     "primary": true,
+     "selectedSuites": 32,
+     "selectedByArm": {
+      "A": 10,
+      "B": 12,
+      "C": 10
+     },
+     "screeningSuitesRun": [
+      32,
+      32
+     ],
+     "stages": {
+      "screenTests": 96,
+      "screenClasses": {
+       "FAIL/FAIL": 71,
+       "PASS/PASS": 19,
+       "ERROR_TEST/ERROR_TEST": 6
+      },
+      "screenCandidatesByArm": {},
+      "patchedFailByArm": {
+       "A": 26,
+       "B": 21,
+       "C": 24
+      },
+      "patchedEvaluableByArm": {
+       "A": 30,
+       "B": 30,
+       "C": 30
+      },
+      "screenCandidateTests": [],
+      "screenClassesByArm": {
+       "A": {
+        "FAIL/FAIL": 26,
+        "PASS/PASS": 4
+       },
+       "B": {
+        "PASS/PASS": 9,
+        "FAIL/FAIL": 21,
+        "ERROR_TEST/ERROR_TEST": 6
+       },
+       "C": {
+        "FAIL/FAIL": 24,
+        "PASS/PASS": 6
+       }
+      },
+      "versionDifferingTests": [],
+      "fullRun": false
+     },
+     "candidates": []
+    },
+    "podman#17204": {
+     "status": "eligible",
+     "x6": "fail",
+     "primary": true,
+     "selectedSuites": 153,
+     "selectedByArm": {
+      "A": 52,
+      "B": 41,
+      "C": 60
+     },
+     "screeningSuitesRun": [
+      153,
+      153
+     ],
+     "stages": {
+      "screenTests": 459,
+      "screenClasses": {
+       "FAIL/FAIL": 272,
+       "PASS/PASS": 117,
+       "ERROR_TEST/ERROR_TEST": 61,
+       "ERROR_INFRA/ERROR_INFRA": 9
+      },
+      "screenCandidatesByArm": {},
+      "patchedFailByArm": {
+       "A": 119,
+       "B": 52,
+       "C": 101
+      },
+      "patchedEvaluableByArm": {
+       "A": 147,
+       "B": 95,
+       "C": 147
+      },
+      "screenCandidateTests": [],
+      "screenClassesByArm": {
+       "A": {
+        "FAIL/FAIL": 119,
+        "PASS/PASS": 28,
+        "ERROR_INFRA/ERROR_INFRA": 1,
+        "ERROR_TEST/ERROR_TEST": 8
+       },
+       "B": {
+        "FAIL/FAIL": 52,
+        "PASS/PASS": 43,
+        "ERROR_TEST/ERROR_TEST": 22,
+        "ERROR_INFRA/ERROR_INFRA": 6
+       },
+       "C": {
+        "PASS/PASS": 46,
+        "FAIL/FAIL": 101,
+        "ERROR_INFRA/ERROR_INFRA": 2,
+        "ERROR_TEST/ERROR_TEST": 31
+       }
+      },
+      "versionDifferingTests": [],
+      "fullRun": false
+     },
+     "candidates": []
+    },
+    "podman#17524": {
+     "status": "eligible",
+     "x6": "pass",
+     "primary": true,
+     "selectedSuites": 16,
+     "selectedByArm": {
+      "A": 6,
+      "B": 5,
+      "C": 5
+     },
+     "screeningSuitesRun": [
+      16,
+      16
+     ],
+     "stages": {
+      "screenTests": 48,
+      "screenClasses": {
+       "FAIL/FAIL": 45,
+       "PASS/PASS": 3
+      },
+      "screenCandidatesByArm": {},
+      "patchedFailByArm": {
+       "A": 18,
+       "B": 12,
+       "C": 15
+      },
+      "patchedEvaluableByArm": {
+       "A": 18,
+       "B": 15,
+       "C": 15
+      },
+      "screenCandidateTests": [],
+      "screenClassesByArm": {
+       "A": {
+        "FAIL/FAIL": 18
+       },
+       "B": {
+        "PASS/PASS": 3,
+        "FAIL/FAIL": 12
+       },
+       "C": {
+        "FAIL/FAIL": 15
+       }
+      },
+      "versionDifferingTests": [],
+      "fullRun": false
+     },
+     "candidates": []
+    },
+    "podman#17542": {
+     "status": "eligible",
+     "x6": "pass",
+     "primary": true,
+     "selectedSuites": 45,
+     "selectedByArm": {
+      "C": 25,
+      "A": 10,
+      "B": 10
+     },
+     "screeningSuitesRun": [
+      45,
+      45
+     ],
+     "stages": {
+      "screenTests": 135,
+      "screenClasses": {
+       "ERROR_TEST/ERROR_TEST": 27,
+       "FAIL/FAIL": 88,
+       "PASS/PASS": 18,
+       "PASS/FAIL": 2
+      },
+      "screenCandidatesByArm": {},
+      "patchedFailByArm": {
+       "C": 45,
+       "A": 26,
+       "B": 19
+      },
+      "patchedEvaluableByArm": {
+       "C": 48,
+       "A": 30,
+       "B": 30
+      },
+      "screenCandidateTests": [],
+      "screenClassesByArm": {
+       "A": {
+        "FAIL/FAIL": 26,
+        "PASS/PASS": 4
+       },
+       "B": {
+        "FAIL/FAIL": 19,
+        "PASS/PASS": 11
+       },
+       "C": {
+        "ERROR_TEST/ERROR_TEST": 27,
+        "FAIL/FAIL": 43,
+        "PASS/PASS": 3,
+        "PASS/FAIL": 2
+       }
+      },
+      "versionDifferingTests": [
+       {
+        "test": "podman|C|3|POST /containers/{name}/stop#1",
+        "buggy": "PASS",
+        "patched": "FAIL"
+       },
+       {
+        "test": "podman|C|4|POST /containers/{name}/stop#0",
+        "buggy": "PASS",
+        "patched": "FAIL"
+       }
+      ],
+      "fullRun": false
+     },
+     "candidates": []
+    },
+    "podman#17585": {
+     "status": "eligible",
+     "x6": "pass",
+     "primary": true,
+     "selectedSuites": 49,
+     "selectedByArm": {
+      "A": 15,
+      "B": 15,
+      "C": 19
+     },
+     "screeningSuitesRun": [
+      49,
+      49
+     ],
+     "stages": {
+      "screenTests": 147,
+      "screenClasses": {
+       "FAIL/FAIL": 107,
+       "ERROR_TEST/ERROR_TEST": 10,
+       "PASS/PASS": 30
+      },
+      "screenCandidatesByArm": {},
+      "patchedFailByArm": {
+       "A": 39,
+       "B": 31,
+       "C": 37
+      },
+      "patchedEvaluableByArm": {
+       "A": 45,
+       "B": 41,
+       "C": 51
+      },
+      "screenCandidateTests": [],
+      "screenClassesByArm": {
+       "A": {
+        "FAIL/FAIL": 39,
+        "PASS/PASS": 6
+       },
+       "B": {
+        "ERROR_TEST/ERROR_TEST": 4,
+        "PASS/PASS": 10,
+        "FAIL/FAIL": 31
+       },
+       "C": {
+        "PASS/PASS": 14,
+        "FAIL/FAIL": 37,
+        "ERROR_TEST/ERROR_TEST": 6
+       }
+      },
+      "versionDifferingTests": [],
+      "fullRun": false
+     },
+     "candidates": []
+    },
+    "podman#17763": {
+     "status": "eligible",
+     "x6": "pass",
+     "primary": true,
+     "selectedSuites": 153,
+     "selectedByArm": {
+      "A": 52,
+      "B": 41,
+      "C": 60
+     },
+     "screeningSuitesRun": [
+      153,
+      153
+     ],
+     "stages": {
+      "screenTests": 459,
+      "screenClasses": {
+       "FAIL/FAIL": 272,
+       "PASS/PASS": 117,
+       "ERROR_TEST/ERROR_TEST": 61,
+       "ERROR_INFRA/ERROR_INFRA": 9
+      },
+      "screenCandidatesByArm": {},
+      "patchedFailByArm": {
+       "A": 119,
+       "B": 52,
+       "C": 101
+      },
+      "patchedEvaluableByArm": {
+       "A": 147,
+       "B": 95,
+       "C": 147
+      },
+      "screenCandidateTests": [],
+      "screenClassesByArm": {
+       "A": {
+        "FAIL/FAIL": 119,
+        "PASS/PASS": 28,
+        "ERROR_INFRA/ERROR_INFRA": 1,
+        "ERROR_TEST/ERROR_TEST": 8
+       },
+       "B": {
+        "FAIL/FAIL": 52,
+        "PASS/PASS": 43,
+        "ERROR_TEST/ERROR_TEST": 22,
+        "ERROR_INFRA/ERROR_INFRA": 6
+       },
+       "C": {
+        "PASS/PASS": 46,
+        "FAIL/FAIL": 101,
+        "ERROR_INFRA/ERROR_INFRA": 2,
+        "ERROR_TEST/ERROR_TEST": 31
+       }
+      },
+      "versionDifferingTests": [],
+      "fullRun": false
+     },
+     "candidates": []
+    },
+    "podman#17778": {
+     "status": "eligible",
+     "x6": "pass",
+     "primary": true,
+     "selectedSuites": 14,
+     "selectedByArm": {
+      "A": 5,
+      "C": 5,
+      "B": 4
+     },
+     "screeningSuitesRun": [
+      14,
+      14
+     ],
+     "stages": {
+      "screenTests": 42,
+      "screenClasses": {
+       "ERROR_TEST/ERROR_TEST": 4,
+       "FAIL/FAIL": 38
+      },
+      "screenCandidatesByArm": {},
+      "patchedFailByArm": {
+       "A": 11,
+       "C": 15,
+       "B": 12
+      },
+      "patchedEvaluableByArm": {
+       "A": 11,
+       "C": 15,
+       "B": 12
+      },
+      "screenCandidateTests": [],
+      "screenClassesByArm": {
+       "A": {
+        "ERROR_TEST/ERROR_TEST": 4,
+        "FAIL/FAIL": 11
+       },
+       "B": {
+        "FAIL/FAIL": 12
+       },
+       "C": {
+        "FAIL/FAIL": 15
+       }
+      },
+      "versionDifferingTests": [],
+      "fullRun": false
+     },
+     "candidates": []
+    },
+    "podman#17869": {
+     "status": "eligible",
+     "x6": "pass",
+     "primary": true,
+     "selectedSuites": 76,
+     "selectedByArm": {
+      "A": 20,
+      "B": 20,
+      "C": 36
+     },
+     "screeningSuitesRun": [
+      76,
+      76
+     ],
+     "stages": {
+      "screenTests": 228,
+      "screenClasses": {
+       "FAIL/FAIL": 142,
+       "PASS/PASS": 45,
+       "ERROR_TEST/ERROR_TEST": 41
+      },
+      "screenCandidatesByArm": {},
+      "patchedFailByArm": {
+       "A": 48,
+       "B": 38,
+       "C": 56
+      },
+      "patchedEvaluableByArm": {
+       "A": 55,
+       "B": 57,
+       "C": 75
+      },
+      "screenCandidateTests": [],
+      "screenClassesByArm": {
+       "A": {
+        "FAIL/FAIL": 48,
+        "PASS/PASS": 7,
+        "ERROR_TEST/ERROR_TEST": 5
+       },
+       "B": {
+        "FAIL/FAIL": 38,
+        "PASS/PASS": 19,
+        "ERROR_TEST/ERROR_TEST": 3
+       },
+       "C": {
+        "PASS/PASS": 19,
+        "FAIL/FAIL": 56,
+        "ERROR_TEST/ERROR_TEST": 33
+       }
+      },
+      "versionDifferingTests": [],
+      "fullRun": false
+     },
+     "candidates": []
+    },
+    "podman#18092": {
+     "status": "eligible",
+     "x6": "pass",
+     "primary": true,
+     "selectedSuites": 47,
+     "selectedByArm": {
+      "A": 15,
+      "B": 17,
+      "C": 15
+     },
+     "screeningSuitesRun": [
+      47,
+      47
+     ],
+     "stages": {
+      "screenTests": 141,
+      "screenClasses": {
+       "FAIL/FAIL": 104,
+       "PASS/PASS": 30,
+       "ERROR_TEST/ERROR_TEST": 7
+      },
+      "screenCandidatesByArm": {},
+      "patchedFailByArm": {
+       "A": 33,
+       "B": 33,
+       "C": 38
+      },
+      "patchedEvaluableByArm": {
+       "A": 45,
+       "B": 44,
+       "C": 45
+      },
+      "screenCandidateTests": [],
+      "screenClassesByArm": {
+       "A": {
+        "FAIL/FAIL": 33,
+        "PASS/PASS": 12
+       },
+       "B": {
+        "PASS/PASS": 11,
+        "FAIL/FAIL": 33,
+        "ERROR_TEST/ERROR_TEST": 7
+       },
+       "C": {
+        "FAIL/FAIL": 38,
+        "PASS/PASS": 7
+       }
+      },
+      "versionDifferingTests": [],
+      "fullRun": false
+     },
+     "candidates": []
+    },
+    "podman#18424": {
+     "status": "eligible",
+     "x6": "pass",
+     "primary": true,
+     "selectedSuites": 111,
+     "selectedByArm": {
+      "A": 33,
+      "B": 30,
+      "C": 48
+     },
+     "screeningSuitesRun": [
+      111,
+      111
+     ],
+     "stages": {
+      "screenTests": 333,
+      "screenClasses": {
+       "FAIL/FAIL": 211,
+       "PASS/PASS": 68,
+       "ERROR_TEST/ERROR_TEST": 54
+      },
+      "screenCandidatesByArm": {},
+      "patchedFailByArm": {
+       "A": 83,
+       "B": 60,
+       "C": 68
+      },
+      "patchedEvaluableByArm": {
+       "A": 93,
+       "B": 87,
+       "C": 99
+      },
+      "screenCandidateTests": [],
+      "screenClassesByArm": {
+       "A": {
+        "FAIL/FAIL": 83,
+        "PASS/PASS": 10,
+        "ERROR_TEST/ERROR_TEST": 6
+       },
+       "B": {
+        "FAIL/FAIL": 60,
+        "PASS/PASS": 27,
+        "ERROR_TEST/ERROR_TEST": 3
+       },
+       "C": {
+        "PASS/PASS": 31,
+        "FAIL/FAIL": 68,
+        "ERROR_TEST/ERROR_TEST": 45
+       }
+      },
+      "versionDifferingTests": [],
+      "fullRun": false
+     },
+     "candidates": []
+    },
+    "podman#19159": {
+     "status": "eligible",
+     "x6": "fail",
+     "primary": true,
+     "selectedSuites": 208,
+     "selectedByArm": {
+      "A": 40,
+      "B": 41,
+      "C": 127
+     },
+     "screeningSuitesRun": [
+      208,
+      208
+     ],
+     "stages": {
+      "screenTests": 624,
+      "screenClasses": {
+       "PASS/PASS": 88,
+       "FAIL/FAIL": 337,
+       "ERROR_TEST/ERROR_TEST": 197,
+       "ERROR_INFRA/ERROR_INFRA": 2
+      },
+      "screenCandidatesByArm": {},
+      "patchedFailByArm": {
+       "A": 93,
+       "B": 74,
+       "C": 170
+      },
+      "patchedEvaluableByArm": {
+       "A": 108,
+       "B": 113,
+       "C": 204
+      },
+      "screenCandidateTests": [],
+      "screenClassesByArm": {
+       "A": {
+        "PASS/PASS": 15,
+        "FAIL/FAIL": 93,
+        "ERROR_TEST/ERROR_TEST": 12
+       },
+       "B": {
+        "PASS/PASS": 39,
+        "FAIL/FAIL": 74,
+        "ERROR_TEST/ERROR_TEST": 10
+       },
+       "C": {
+        "PASS/PASS": 34,
+        "FAIL/FAIL": 170,
+        "ERROR_TEST/ERROR_TEST": 175,
+        "ERROR_INFRA/ERROR_INFRA": 2
+       }
+      },
+      "versionDifferingTests": [],
+      "fullRun": false
+     },
+     "candidates": []
+    },
+    "podman#19368": {
+     "status": "eligible",
+     "x6": "pass",
+     "primary": true,
+     "selectedSuites": 88,
+     "selectedByArm": {
+      "A": 25,
+      "B": 25,
+      "C": 38
+     },
+     "screeningSuitesRun": [
+      88,
+      88
+     ],
+     "stages": {
+      "screenTests": 264,
+      "screenClasses": {
+       "FAIL/FAIL": 169,
+       "PASS/PASS": 54,
+       "ERROR_TEST/ERROR_TEST": 41
+      },
+      "screenCandidatesByArm": {},
+      "patchedFailByArm": {
+       "A": 61,
+       "B": 40,
+       "C": 68
+      },
+      "patchedEvaluableByArm": {
+       "A": 70,
+       "B": 72,
+       "C": 81
+      },
+      "screenCandidateTests": [],
+      "screenClassesByArm": {
+       "A": {
+        "FAIL/FAIL": 61,
+        "PASS/PASS": 9,
+        "ERROR_TEST/ERROR_TEST": 5
+       },
+       "B": {
+        "FAIL/FAIL": 40,
+        "PASS/PASS": 32,
+        "ERROR_TEST/ERROR_TEST": 3
+       },
+       "C": {
+        "PASS/PASS": 13,
+        "FAIL/FAIL": 68,
+        "ERROR_TEST/ERROR_TEST": 33
+       }
+      },
+      "versionDifferingTests": [],
+      "fullRun": false
+     },
+     "candidates": []
+    },
+    "podman#20013": {
+     "status": "eligible",
+     "x6": "pass",
+     "primary": true,
+     "selectedSuites": 32,
+     "selectedByArm": {
+      "A": 10,
+      "B": 12,
+      "C": 10
+     },
+     "screeningSuitesRun": [
+      32,
+      32
+     ],
+     "stages": {
+      "screenTests": 96,
+      "screenClasses": {
+       "FAIL/FAIL": 73,
+       "PASS/PASS": 16,
+       "FAIL/PASS": 1,
+       "ERROR_TEST/ERROR_TEST": 6
+      },
+      "screenCandidatesByArm": {
+       "C": 1
+      },
+      "patchedFailByArm": {
+       "A": 26,
+       "B": 22,
+       "C": 25
+      },
+      "patchedEvaluableByArm": {
+       "A": 30,
+       "B": 30,
+       "C": 30
+      },
+      "screenCandidateTests": [
+       "podman|C|4|POST /images/create#1"
+      ],
+      "screenClassesByArm": {
+       "A": {
+        "FAIL/FAIL": 26,
+        "PASS/PASS": 4
+       },
+       "B": {
+        "PASS/PASS": 8,
+        "FAIL/FAIL": 22,
+        "ERROR_TEST/ERROR_TEST": 6
+       },
+       "C": {
+        "FAIL/FAIL": 25,
+        "PASS/PASS": 4,
+        "FAIL/PASS": 1
+       }
+      },
+      "versionDifferingTests": [
+       {
+        "test": "podman|C|4|POST /images/create#1",
+        "buggy": "FAIL",
+        "patched": "PASS"
+       }
+      ],
+      "fullRun": true,
+      "fullRerunTests": 3,
+      "fullFlakyByArm": {},
+      "afterFull": [
+       "podman|C|4|POST /images/create#1"
+      ],
+      "afterIsolated": [
+       "podman|C|4|POST /images/create#1"
+      ]
+     },
+     "candidates": [
+      {
+       "candidateId": "K-b3714b9c41",
+       "callId": "podman|C|4|POST /images/create",
+       "index": 1,
+       "arm": "C",
+       "seed": 4,
+       "strategy": "C1",
+       "assertionClass": "MEANINGFUL",
+       "attribution": "Attributed"
+      }
+     ]
+    },
+    "podman#20375": {
+     "status": "eligible",
+     "x6": "pass",
+     "primary": true,
+     "selectedSuites": 68,
+     "selectedByArm": {
+      "A": 23,
+      "B": 22,
+      "C": 23
+     },
+     "screeningSuitesRun": [
+      68,
+      68
+     ],
+     "stages": {
+      "screenTests": 204,
+      "screenClasses": {
+       "FAIL/FAIL": 151,
+       "PASS/PASS": 41,
+       "PASS/FAIL": 3,
+       "ERROR_TEST/ERROR_TEST": 8,
+       "FAIL/PASS": 1
+      },
+      "screenCandidatesByArm": {
+       "C": 1
+      },
+      "patchedFailByArm": {
+       "A": 48,
+       "B": 44,
+       "C": 62
+      },
+      "patchedEvaluableByArm": {
+       "A": 68,
+       "B": 59,
+       "C": 69
+      },
+      "screenCandidateTests": [
+       "podman|C|4|POST /images/create#1"
+      ],
+      "screenClassesByArm": {
+       "A": {
+        "FAIL/FAIL": 48,
+        "PASS/PASS": 20,
+        "ERROR_TEST/ERROR_TEST": 1
+       },
+       "B": {
+        "PASS/PASS": 15,
+        "FAIL/FAIL": 43,
+        "PASS/FAIL": 1,
+        "ERROR_TEST/ERROR_TEST": 7
+       },
+       "C": {
+        "FAIL/FAIL": 60,
+        "PASS/FAIL": 2,
+        "PASS/PASS": 6,
+        "FAIL/PASS": 1
+       }
+      },
+      "versionDifferingTests": [
+       {
+        "test": "podman|C|2|DELETE /images/{name}#1",
+        "buggy": "PASS",
+        "patched": "FAIL"
+       },
+       {
+        "test": "podman|B|3|DELETE /images/{name}#1",
+        "buggy": "PASS",
+        "patched": "FAIL"
+       },
+       {
+        "test": "podman|C|5|DELETE /images/{name}#1",
+        "buggy": "PASS",
+        "patched": "FAIL"
+       },
+       {
+        "test": "podman|C|4|POST /images/create#1",
+        "buggy": "FAIL",
+        "patched": "PASS"
+       }
+      ],
+      "fullRun": true,
+      "fullRerunTests": 3,
+      "fullFlakyByArm": {},
+      "afterFull": [
+       "podman|C|4|POST /images/create#1"
+      ],
+      "afterIsolated": [
+       "podman|C|4|POST /images/create#1"
+      ]
+     },
+     "candidates": [
+      {
+       "candidateId": "K-0396dcf39a",
+       "callId": "podman|C|4|POST /images/create",
+       "index": 1,
+       "arm": "C",
+       "seed": 4,
+       "strategy": "C1",
+       "assertionClass": "MEANINGFUL",
+       "attribution": "Attributed"
+      }
+     ]
+    },
+    "podman#22071": {
+     "status": "eligible",
+     "x6": "pass",
+     "primary": true,
+     "selectedSuites": 15,
+     "selectedByArm": {
+      "A": 5,
+      "B": 5,
+      "C": 5
+     },
+     "screeningSuitesRun": [
+      15,
+      15
+     ],
+     "stages": {
+      "screenTests": 45,
+      "screenClasses": {
+       "PASS/PASS": 7,
+       "FAIL/FAIL": 38
+      },
+      "screenCandidatesByArm": {},
+      "patchedFailByArm": {
+       "A": 10,
+       "B": 15,
+       "C": 13
+      },
+      "patchedEvaluableByArm": {
+       "A": 15,
+       "B": 15,
+       "C": 15
+      },
+      "screenCandidateTests": [],
+      "screenClassesByArm": {
+       "A": {
+        "PASS/PASS": 5,
+        "FAIL/FAIL": 10
+       },
+       "B": {
+        "FAIL/FAIL": 15
+       },
+       "C": {
+        "FAIL/FAIL": 13,
+        "PASS/PASS": 2
+       }
+      },
+      "versionDifferingTests": [],
+      "fullRun": false
+     },
+     "candidates": []
+    },
+    "podman#23981": {
+     "status": "eligible",
+     "x6": "pass",
+     "primary": true,
+     "selectedSuites": 77,
+     "selectedByArm": {
+      "A": 21,
+      "B": 20,
+      "C": 36
+     },
+     "screeningSuitesRun": [
+      77,
+      77
+     ],
+     "stages": {
+      "screenTests": 231,
+      "screenClasses": {
+       "FAIL/FAIL": 149,
+       "PASS/PASS": 41,
+       "ERROR_TEST/ERROR_TEST": 41
+      },
+      "screenCandidatesByArm": {},
+      "patchedFailByArm": {
+       "A": 52,
+       "B": 38,
+       "C": 59
+      },
+      "patchedEvaluableByArm": {
+       "A": 58,
+       "B": 57,
+       "C": 75
+      },
+      "screenCandidateTests": [],
+      "screenClassesByArm": {
+       "A": {
+        "FAIL/FAIL": 52,
+        "PASS/PASS": 6,
+        "ERROR_TEST/ERROR_TEST": 5
+       },
+       "B": {
+        "FAIL/FAIL": 38,
+        "PASS/PASS": 19,
+        "ERROR_TEST/ERROR_TEST": 3
+       },
+       "C": {
+        "PASS/PASS": 16,
+        "FAIL/FAIL": 59,
+        "ERROR_TEST/ERROR_TEST": 33
+       }
+      },
+      "versionDifferingTests": [],
+      "fullRun": false
+     },
+     "candidates": []
+    },
+    "podman#24886": {
+     "status": "eligible",
+     "x6": "pass",
+     "primary": true,
+     "selectedSuites": 101,
+     "selectedByArm": {
+      "A": 11,
+      "B": 11,
+      "C": 79
+     },
+     "screeningSuitesRun": [
+      101,
+      101
+     ],
+     "stages": {
+      "screenTests": 303,
+      "screenClasses": {
+       "PASS/PASS": 32,
+       "FAIL/FAIL": 125,
+       "ERROR_TEST/ERROR_TEST": 144,
+       "ERROR_INFRA/ERROR_INFRA": 2
+      },
+      "screenCandidatesByArm": {},
+      "patchedFailByArm": {
+       "A": 23,
+       "B": 17,
+       "C": 85
+      },
+      "patchedEvaluableByArm": {
+       "A": 26,
+       "B": 26,
+       "C": 105
+      },
+      "screenCandidateTests": [],
+      "screenClassesByArm": {
+       "A": {
+        "PASS/PASS": 3,
+        "FAIL/FAIL": 23,
+        "ERROR_TEST/ERROR_TEST": 7
+       },
+       "B": {
+        "PASS/PASS": 9,
+        "FAIL/FAIL": 17,
+        "ERROR_TEST/ERROR_TEST": 7
+       },
+       "C": {
+        "PASS/PASS": 20,
+        "FAIL/FAIL": 85,
+        "ERROR_TEST/ERROR_TEST": 130,
+        "ERROR_INFRA/ERROR_INFRA": 2
+       }
+      },
+      "versionDifferingTests": [],
+      "fullRun": false
+     },
+     "candidates": []
+    },
+    "podman#25881": {
+     "status": "X7",
+     "x6": "pending",
+     "primary": true,
+     "selectedSuites": 31,
+     "selectedByArm": {
+      "A": 10,
+      "B": 10,
+      "C": 11
+     },
+     "screeningSuitesRun": [
+      null,
+      null
+     ],
+     "stages": null,
+     "candidates": []
+    }
+   },
+   "review": {
+    "groups": 2,
+    "reviewer1": {
+     "Unrelated": 1,
+     "Confirmed": 1
+    },
+    "reviewer2": {
+     "Unrelated": 1,
+     "Confirmed": 1
+    },
+    "kappa": 1.0,
+    "confirmedByBoth": 1,
+    "expandedRows": 2
+   }
+  },
+  "nocodb": {
+   "generation": {
+    "A": {
+     "calls": 630,
+     "schemaValidCalls": 616,
+     "cutAtCap": 14,
+     "promptTokens": 1290635,
+     "outputTokens": 440030,
+     "modelMs": 10161967,
+     "testsGenerated": 1848,
+     "testsStructurallyValid": 1587,
+     "rt4_STATUS_ONLY": 301,
+     "rt4_MEANINGFUL": 1274,
+     "rt4_NONE": 12
+    },
+    "B": {
+     "calls": 630,
+     "schemaValidCalls": 622,
+     "cutAtCap": 8,
+     "promptTokens": 1582377,
+     "outputTokens": 393399,
+     "modelMs": 9148391,
+     "testsGenerated": 1866,
+     "testsStructurallyValid": 1657,
+     "rt4_MEANINGFUL": 1362,
+     "rt4_STATUS_ONLY": 292,
+     "rt4_NONE": 3
+    },
+    "C": {
+     "calls": 630,
+     "schemaValidCalls": 612,
+     "cutAtCap": 18,
+     "promptTokens": 1586294,
+     "outputTokens": 469736,
+     "modelMs": 10935069,
+     "testsGenerated": 1836,
+     "testsStructurallyValid": 1565,
+     "rt4_MEANINGFUL": 1370,
+     "rt4_STATUS_ONLY": 119,
+     "rt4_NONE": 76
+    }
+   },
+   "defaultSlots": {
+    "B": {
+     "default": 15,
+     "slots": 1890
+    },
+    "C": {
+     "default": 420,
+     "slots": 1890
+    }
+   },
+   "executedTestRunsByArm": {
+    "A": {
+     "FAIL": 1010,
+     "PASS": 228,
+     "INVALID": 134,
+     "SETUP_ERROR": 2
+    },
+    "B": {
+     "FAIL": 672,
+     "PASS": 156,
+     "INVALID": 78
+    },
+    "C": {
+     "FAIL": 1304,
+     "PASS": 268,
+     "INVALID": 102
+    }
+   },
+   "screeningRunsByArm": {
+    "A": {
+     "FAIL": 1010,
+     "PASS": 228,
+     "INVALID": 134,
+     "SETUP_ERROR": 2
+    },
+    "B": {
+     "FAIL": 672,
+     "PASS": 156,
+     "INVALID": 78
+    },
+    "C": {
+     "FAIL": 1304,
+     "PASS": 268,
+     "INVALID": 102
+    }
+   },
+   "rt4ExecutedBuggyS1": {
+    "A": {
+     "STATUS_ONLY": 117,
+     "MEANINGFUL": 501,
+     "NONE": 2
+    },
+    "B": {
+     "MEANINGFUL": 377,
+     "STATUS_ONLY": 36,
+     "NONE": 1
+    },
+    "C": {
+     "MEANINGFUL": 654,
+     "STATUS_ONLY": 78,
+     "NONE": 54
+    }
+   },
+   "suiteRuns": 1318,
+   "executedTestRunsTotal": 3954,
+   "selectedSuitesByArm": {
+    "A": 229,
+    "C": 279,
+    "B": 151
+   },
+   "selectedSuitesTotal": 659,
+   "defects": {
+    "nocodb#1756": {
+     "status": "eligible",
+     "x6": "not-established",
+     "primary": false,
+     "selectedSuites": 159,
+     "selectedByArm": {
+      "A": 53,
+      "C": 75,
+      "B": 31
+     },
+     "screeningSuitesRun": [
+      159,
+      159
+     ],
+     "stages": {
+      "screenTests": 477,
+      "screenClasses": {
+       "FAIL/FAIL": 371,
+       "PASS/PASS": 68,
+       "ERROR_TEST/ERROR_TEST": 38
+      },
+      "screenCandidatesByArm": {},
+      "patchedFailByArm": {
+       "A": 126,
+       "C": 180,
+       "B": 65
+      },
+      "patchedEvaluableByArm": {
+       "A": 146,
+       "C": 212,
+       "B": 81
+      },
+      "screenCandidateTests": [],
+      "screenClassesByArm": {
+       "A": {
+        "FAIL/FAIL": 126,
+        "PASS/PASS": 20,
+        "ERROR_TEST/ERROR_TEST": 13
+       },
+       "B": {
+        "ERROR_TEST/ERROR_TEST": 12,
+        "FAIL/FAIL": 65,
+        "PASS/PASS": 16
+       },
+       "C": {
+        "FAIL/FAIL": 180,
+        "PASS/PASS": 32,
+        "ERROR_TEST/ERROR_TEST": 13
+       }
+      },
+      "versionDifferingTests": [],
+      "fullRun": false
+     },
+     "candidates": []
+    },
+    "nocodb#1866": {
+     "status": "eligible",
+     "x6": "not-established",
+     "primary": true,
+     "selectedSuites": 159,
+     "selectedByArm": {
+      "A": 53,
+      "C": 75,
+      "B": 31
+     },
+     "screeningSuitesRun": [
+      159,
+      159
+     ],
+     "stages": {
+      "screenTests": 477,
+      "screenClasses": {
+       "FAIL/FAIL": 371,
+       "PASS/PASS": 68,
+       "ERROR_TEST/ERROR_TEST": 38
+      },
+      "screenCandidatesByArm": {},
+      "patchedFailByArm": {
+       "A": 126,
+       "C": 180,
+       "B": 65
+      },
+      "patchedEvaluableByArm": {
+       "A": 146,
+       "C": 212,
+       "B": 81
+      },
+      "screenCandidateTests": [],
+      "screenClassesByArm": {
+       "A": {
+        "FAIL/FAIL": 126,
+        "PASS/PASS": 20,
+        "ERROR_TEST/ERROR_TEST": 13
+       },
+       "B": {
+        "ERROR_TEST/ERROR_TEST": 12,
+        "FAIL/FAIL": 65,
+        "PASS/PASS": 16
+       },
+       "C": {
+        "FAIL/FAIL": 180,
+        "PASS/PASS": 32,
+        "ERROR_TEST/ERROR_TEST": 13
+       }
+      },
+      "versionDifferingTests": [],
+      "fullRun": false
+     },
+     "candidates": []
+    },
+    "nocodb#1981": {
+     "status": "eligible",
+     "x6": "not-established",
+     "primary": true,
+     "selectedSuites": 151,
+     "selectedByArm": {
+      "A": 50,
+      "B": 32,
+      "C": 69
+     },
+     "screeningSuitesRun": [
+      151,
+      151
+     ],
+     "stages": {
+      "screenTests": 453,
+      "screenClasses": {
+       "FAIL/FAIL": 330,
+       "PASS/PASS": 83,
+       "ERROR_TEST/ERROR_TEST": 40
+      },
+      "screenCandidatesByArm": {},
+      "patchedFailByArm": {
+       "A": 105,
+       "B": 71,
+       "C": 154
+      },
+      "patchedEvaluableByArm": {
+       "A": 133,
+       "B": 90,
+       "C": 190
+      },
+      "screenCandidateTests": [],
+      "screenClassesByArm": {
+       "A": {
+        "FAIL/FAIL": 105,
+        "PASS/PASS": 28,
+        "ERROR_TEST/ERROR_TEST": 17
+       },
+       "B": {
+        "FAIL/FAIL": 71,
+        "PASS/PASS": 19,
+        "ERROR_TEST/ERROR_TEST": 6
+       },
+       "C": {
+        "FAIL/FAIL": 154,
+        "PASS/PASS": 36,
+        "ERROR_TEST/ERROR_TEST": 17
+       }
+      },
+      "versionDifferingTests": [],
+      "fullRun": false
+     },
+     "candidates": []
+    },
+    "nocodb#2242": {
+     "status": "eligible",
+     "x6": "not-established",
+     "primary": true,
+     "selectedSuites": 145,
+     "selectedByArm": {
+      "A": 58,
+      "B": 42,
+      "C": 45
+     },
+     "screeningSuitesRun": [
+      145,
+      145
+     ],
+     "stages": {
+      "screenTests": 435,
+      "screenClasses": {
+       "FAIL/FAIL": 333,
+       "PASS/PASS": 80,
+       "ERROR_TEST/ERROR_TEST": 22
+      },
+      "screenCandidatesByArm": {},
+      "patchedFailByArm": {
+       "A": 121,
+       "B": 103,
+       "C": 109
+      },
+      "patchedEvaluableByArm": {
+       "A": 158,
+       "B": 122,
+       "C": 133
+      },
+      "screenCandidateTests": [],
+      "screenClassesByArm": {
+       "A": {
+        "FAIL/FAIL": 121,
+        "PASS/PASS": 37,
+        "ERROR_TEST/ERROR_TEST": 16
+       },
+       "B": {
+        "FAIL/FAIL": 103,
+        "PASS/PASS": 19,
+        "ERROR_TEST/ERROR_TEST": 4
+       },
+       "C": {
+        "FAIL/FAIL": 109,
+        "PASS/PASS": 24,
+        "ERROR_TEST/ERROR_TEST": 2
+       }
+      },
+      "versionDifferingTests": [],
+      "fullRun": false
+     },
+     "candidates": []
+    },
+    "nocodb#2776": {
+     "status": "eligible",
+     "x6": "fail",
+     "primary": true,
+     "selectedSuites": 0,
+     "selectedByArm": {},
+     "screeningSuitesRun": [
+      null,
+      null
+     ],
+     "stages": null,
+     "candidates": []
+    },
+    "nocodb#7535": {
+     "status": "eligible",
+     "x6": "not-established",
+     "primary": true,
+     "selectedSuites": 45,
+     "selectedByArm": {
+      "A": 15,
+      "B": 15,
+      "C": 15
+     },
+     "screeningSuitesRun": [
+      45,
+      45
+     ],
+     "stages": {
+      "screenTests": 135,
+      "screenClasses": {
+       "PASS/PASS": 27,
+       "FAIL/FAIL": 88,
+       "ERROR_TEST/ERROR_TEST": 20
+      },
+      "screenCandidatesByArm": {},
+      "patchedFailByArm": {
+       "A": 27,
+       "B": 32,
+       "C": 29
+      },
+      "patchedEvaluableByArm": {
+       "A": 36,
+       "B": 40,
+       "C": 39
+      },
+      "screenCandidateTests": [],
+      "screenClassesByArm": {
+       "A": {
+        "PASS/PASS": 9,
+        "FAIL/FAIL": 27,
+        "ERROR_TEST/ERROR_TEST": 9
+       },
+       "B": {
+        "FAIL/FAIL": 32,
+        "ERROR_TEST/ERROR_TEST": 5,
+        "PASS/PASS": 8
+       },
+       "C": {
+        "FAIL/FAIL": 29,
+        "ERROR_TEST/ERROR_TEST": 6,
+        "PASS/PASS": 10
+       }
+      },
+      "versionDifferingTests": [],
+      "fullRun": false
+     },
+     "candidates": []
+    }
+   }
+  }
+ },
+ "analysis": {
+  "primary-main": {
+   "defects": 20,
+   "byProject": {
+    "podman": 20
+   },
+   "rateByArm": {
+    "A": 0.0,
+    "B": 0.0,
+    "C": 0.02
+   },
+   "rateByArmProject": {
+    "podman": {
+     "A": 0.0,
+     "B": 0.0,
+     "C": 0.02
+    }
+   },
+   "detectedAnySeed": {
+    "A": [],
+    "B": [],
+    "C": [
+     "podman#20013",
+     "podman#20375"
+    ]
+   },
+   "comparisons": {
+    "RQ1 B-A": {
+     "meanD": 0.0,
+     "nonzero": 0,
+     "signFlipExactP": 1.0,
+     "bootstrap95": [
+      0.0,
+      0.0
+     ],
+     "perProjectMeanD": {
+      "podman": 0.0
+     },
+     "projectBalancedMeanD": 0.0,
+     "pairedEffect_dz": null,
+     "mcnemar": {
+      "only_B": 0,
+      "only_A": 0,
+      "p": 1.0
+     },
+     "holmP": 1.0
+    },
+    "RQ2 C-B": {
+     "meanD": 0.02,
+     "nonzero": 2,
+     "signFlipExactP": 0.5,
+     "bootstrap95": [
+      0.0,
+      0.05
+     ],
+     "perProjectMeanD": {
+      "podman": 0.02
+     },
+     "projectBalancedMeanD": 0.02,
+     "pairedEffect_dz": 0.325,
+     "mcnemar": {
+      "only_C": 2,
+      "only_B": 0,
+      "p": 0.5
+     },
+     "holmP": 1.0
+    },
+    "C-A (descriptive, \u00a710)": {
+     "meanD": 0.02,
+     "nonzero": 2,
+     "signFlipExactP": 0.5,
+     "bootstrap95": [
+      0.0,
+      0.05
+     ],
+     "perProjectMeanD": {
+      "podman": 0.02
+     },
+     "projectBalancedMeanD": 0.02,
+     "pairedEffect_dz": 0.325,
+     "mcnemar": {
+      "only_C": 2,
+      "only_A": 0,
+      "p": 0.5
+     }
+    }
+   }
+  },
+  "primary-sens": {
+   "defects": 24,
+   "byProject": {
+    "podman": 20,
+    "nocodb": 4
+   },
+   "rateByArm": {
+    "A": 0.0,
+    "B": 0.0,
+    "C": 0.0167
+   },
+   "rateByArmProject": {
+    "nocodb": {
+     "A": 0.0,
+     "B": 0.0,
+     "C": 0.0
+    },
+    "podman": {
+     "A": 0.0,
+     "B": 0.0,
+     "C": 0.02
+    }
+   },
+   "detectedAnySeed": {
+    "A": [],
+    "B": [],
+    "C": [
+     "podman#20013",
+     "podman#20375"
+    ]
+   },
+   "comparisons": {
+    "RQ1 B-A": {
+     "meanD": 0.0,
+     "nonzero": 0,
+     "signFlipExactP": 1.0,
+     "bootstrap95": [
+      0.0,
+      0.0
+     ],
+     "perProjectMeanD": {
+      "nocodb": 0.0,
+      "podman": 0.0
+     },
+     "projectBalancedMeanD": 0.0,
+     "pairedEffect_dz": null,
+     "mcnemar": {
+      "only_B": 0,
+      "only_A": 0,
+      "p": 1.0
+     },
+     "holmP": 1.0
+    },
+    "RQ2 C-B": {
+     "meanD": 0.0167,
+     "nonzero": 2,
+     "signFlipExactP": 0.5,
+     "bootstrap95": [
+      0.0,
+      0.0417
+     ],
+     "perProjectMeanD": {
+      "nocodb": 0.0,
+      "podman": 0.02
+     },
+     "projectBalancedMeanD": 0.01,
+     "pairedEffect_dz": 0.295,
+     "mcnemar": {
+      "only_C": 2,
+      "only_B": 0,
+      "p": 0.5
+     },
+     "holmP": 1.0
+    },
+    "C-A (descriptive, \u00a710)": {
+     "meanD": 0.0167,
+     "nonzero": 2,
+     "signFlipExactP": 0.5,
+     "bootstrap95": [
+      0.0,
+      0.0417
+     ],
+     "perProjectMeanD": {
+      "nocodb": 0.0,
+      "podman": 0.02
+     },
+     "projectBalancedMeanD": 0.01,
+     "pairedEffect_dz": 0.295,
+     "mcnemar": {
+      "only_C": 2,
+      "only_A": 0,
+      "p": 0.5
+     }
+    }
+   }
+  },
+  "secondary-main": {
+   "defects": 20,
+   "byProject": {
+    "podman": 20
+   },
+   "rateByArm": {
+    "A": 0.0,
+    "B": 0.0,
+    "C": 0.01
+   },
+   "rateByArmProject": {
+    "podman": {
+     "A": 0.0,
+     "B": 0.0,
+     "C": 0.01
+    }
+   },
+   "detectedAnySeed": {
+    "A": [],
+    "B": [],
+    "C": [
+     "podman#20013"
+    ]
+   },
+   "comparisons": {
+    "RQ1 B-A": {
+     "meanD": 0.0,
+     "nonzero": 0,
+     "signFlipExactP": 1.0,
+     "bootstrap95": [
+      0.0,
+      0.0
+     ],
+     "perProjectMeanD": {
+      "podman": 0.0
+     },
+     "projectBalancedMeanD": 0.0,
+     "pairedEffect_dz": null,
+     "mcnemar": {
+      "only_B": 0,
+      "only_A": 0,
+      "p": 1.0
+     },
+     "holmP": 1.0
+    },
+    "RQ2 C-B": {
+     "meanD": 0.01,
+     "nonzero": 1,
+     "signFlipExactP": 1.0,
+     "bootstrap95": [
+      0.0,
+      0.03
+     ],
+     "perProjectMeanD": {
+      "podman": 0.01
+     },
+     "projectBalancedMeanD": 0.01,
+     "pairedEffect_dz": 0.224,
+     "mcnemar": {
+      "only_C": 1,
+      "only_B": 0,
+      "p": 1.0
+     },
+     "holmP": 1.0
+    },
+    "C-A (descriptive, \u00a710)": {
+     "meanD": 0.01,
+     "nonzero": 1,
+     "signFlipExactP": 1.0,
+     "bootstrap95": [
+      0.0,
+      0.03
+     ],
+     "perProjectMeanD": {
+      "podman": 0.01
+     },
+     "projectBalancedMeanD": 0.01,
+     "pairedEffect_dz": 0.224,
+     "mcnemar": {
+      "only_C": 1,
+      "only_A": 0,
+      "p": 1.0
+     }
+    }
+   }
+  },
+  "secondary-sens": {
+   "defects": 24,
+   "byProject": {
+    "podman": 20,
+    "nocodb": 4
+   },
+   "rateByArm": {
+    "A": 0.0,
+    "B": 0.0,
+    "C": 0.0083
+   },
+   "rateByArmProject": {
+    "nocodb": {
+     "A": 0.0,
+     "B": 0.0,
+     "C": 0.0
+    },
+    "podman": {
+     "A": 0.0,
+     "B": 0.0,
+     "C": 0.01
+    }
+   },
+   "detectedAnySeed": {
+    "A": [],
+    "B": [],
+    "C": [
+     "podman#20013"
+    ]
+   },
+   "comparisons": {
+    "RQ1 B-A": {
+     "meanD": 0.0,
+     "nonzero": 0,
+     "signFlipExactP": 1.0,
+     "bootstrap95": [
+      0.0,
+      0.0
+     ],
+     "perProjectMeanD": {
+      "nocodb": 0.0,
+      "podman": 0.0
+     },
+     "projectBalancedMeanD": 0.0,
+     "pairedEffect_dz": null,
+     "mcnemar": {
+      "only_B": 0,
+      "only_A": 0,
+      "p": 1.0
+     },
+     "holmP": 1.0
+    },
+    "RQ2 C-B": {
+     "meanD": 0.0083,
+     "nonzero": 1,
+     "signFlipExactP": 1.0,
+     "bootstrap95": [
+      0.0,
+      0.025
+     ],
+     "perProjectMeanD": {
+      "nocodb": 0.0,
+      "podman": 0.01
+     },
+     "projectBalancedMeanD": 0.005,
+     "pairedEffect_dz": 0.204,
+     "mcnemar": {
+      "only_C": 1,
+      "only_B": 0,
+      "p": 1.0
+     },
+     "holmP": 1.0
+    },
+    "C-A (descriptive, \u00a710)": {
+     "meanD": 0.0083,
+     "nonzero": 1,
+     "signFlipExactP": 1.0,
+     "bootstrap95": [
+      0.0,
+      0.025
+     ],
+     "perProjectMeanD": {
+      "nocodb": 0.0,
+      "podman": 0.01
+     },
+     "projectBalancedMeanD": 0.005,
+     "pairedEffect_dz": 0.204,
+     "mcnemar": {
+      "only_C": 1,
+      "only_A": 0,
+      "p": 1.0
+     }
+    }
+   }
+  }
+ },
+ "a4": {
+  "podman": {
+   "seed": 4547,
+   "kappa": 0.7895,
+   "disagreements": 16,
+   "B": {
+    "n": 60,
+    "adherentBoth": 29,
+    "share": 0.4833,
+    "wilson95": [
+     0.3618,
+     0.6069
+    ],
+    "coder1Share": 0.5333,
+    "coder2Share": 0.5,
+    "codesBoth": {
+     "Adherent|Adherent": 29,
+     "Partial|Partial": 20,
+     "Not adherent|Not adherent": 4,
+     "Adherent|Partial": 3,
+     "Partial|Not adherent": 3,
+     "Partial|Adherent": 1
+    }
+   },
+   "C": {
+    "n": 60,
+    "adherentBoth": 20,
+    "share": 0.3333,
+    "wilson95": [
+     0.2273,
+     0.4594
+    ],
+    "coder1Share": 0.4667,
+    "coder2Share": 0.3333,
+    "codesBoth": {
+     "Adherent|Adherent": 20,
+     "Not adherent|Not adherent": 17,
+     "Partial|Partial": 14,
+     "Adherent|Partial": 8,
+     "Partial|Not adherent": 1
+    }
+   }
+  },
+  "nocodb": {
+   "seed": 4547,
+   "kappa": 0.7818,
+   "disagreements": 17,
+   "B": {
+    "n": 60,
+    "adherentBoth": 22,
+    "share": 0.3667,
+    "wilson95": [
+     0.2562,
+     0.4932
+    ],
+    "coder1Share": 0.4167,
+    "coder2Share": 0.3667,
+    "codesBoth": {
+     "Partial|Partial": 30,
+     "Adherent|Adherent": 22,
+     "Not adherent|Not adherent": 4,
+     "Adherent|Partial": 3,
+     "Not adherent|Partial": 1
+    }
+   },
+   "C": {
+    "n": 60,
+    "adherentBoth": 15,
+    "share": 0.25,
+    "wilson95": [
+     0.1578,
+     0.3723
+    ],
+    "coder1Share": 0.3,
+    "coder2Share": 0.25,
+    "codesBoth": {
+     "Not adherent|Not adherent": 18,
+     "Adherent|Adherent": 15,
+     "Partial|Partial": 14,
+     "Not adherent|Partial": 8,
+     "Adherent|Partial": 3,
+     "Partial|Not adherent": 2
+    }
+   }
+  }
+ },
+ "exploratory": {
+  "main": {
+   "byArm": {
+    "A": {
+     "screenedTests": 1038,
+     "classes": {
+      "PASS/PASS": 175,
+      "FAIL/FAIL": 786,
+      "ERROR_TEST/ERROR_TEST": 76,
+      "ERROR_INFRA/ERROR_INFRA": 1
+     },
+     "errorTest": 76,
+     "errorInfra": 1,
+     "patchedEvaluable": 961,
+     "failOnPatched": 786,
+     "passOnBoth": 175,
+     "failOnBoth": 786,
+     "failOnPatchedShare": 0.8179
+    },
+    "B": {
+     "screenedTests": 990,
+     "classes": {
+      "FAIL/FAIL": 601,
+      "PASS/PASS": 282,
+      "ERROR_TEST/ERROR_TEST": 100,
+      "ERROR_INFRA/ERROR_INFRA": 6,
+      "PASS/FAIL": 1
+     },
+     "errorTest": 100,
+     "errorInfra": 6,
+     "patchedEvaluable": 884,
+     "failOnPatched": 602,
+     "passOnBoth": 282,
+     "failOnBoth": 601,
+     "failOnPatchedShare": 0.681
+    },
+    "C": {
+     "screenedTests": 1515,
+     "classes": {
+      "FAIL/FAIL": 900,
+      "PASS/PASS": 251,
+      "ERROR_TEST/ERROR_TEST": 354,
+      "PASS/FAIL": 4,
+      "ERROR_INFRA/ERROR_INFRA": 4,
+      "FAIL/PASS": 2
+     },
+     "errorTest": 354,
+     "errorInfra": 4,
+     "patchedEvaluable": 1157,
+     "failOnPatched": 904,
+     "passOnBoth": 251,
+     "failOnBoth": 900,
+     "failOnPatchedShare": 0.7813
+    }
+   },
+   "versionDifferingTests": [
+    {
+     "test": "podman|C|3|POST /containers/{name}/stop#1",
+     "buggy": "PASS",
+     "patched": "FAIL",
+     "defect": "podman#17542"
+    },
+    {
+     "test": "podman|C|4|POST /containers/{name}/stop#0",
+     "buggy": "PASS",
+     "patched": "FAIL",
+     "defect": "podman#17542"
+    },
+    {
+     "test": "podman|C|4|POST /images/create#1",
+     "buggy": "FAIL",
+     "patched": "PASS",
+     "defect": "podman#20013"
+    },
+    {
+     "test": "podman|C|2|DELETE /images/{name}#1",
+     "buggy": "PASS",
+     "patched": "FAIL",
+     "defect": "podman#20375"
+    },
+    {
+     "test": "podman|B|3|DELETE /images/{name}#1",
+     "buggy": "PASS",
+     "patched": "FAIL",
+     "defect": "podman#20375"
+    },
+    {
+     "test": "podman|C|5|DELETE /images/{name}#1",
+     "buggy": "PASS",
+     "patched": "FAIL",
+     "defect": "podman#20375"
+    },
+    {
+     "test": "podman|C|4|POST /images/create#1",
+     "buggy": "FAIL",
+     "patched": "PASS",
+     "defect": "podman#20375"
+    }
+   ]
+  },
+  "sens": {
+   "byArm": {
+    "A": {
+     "screenedTests": 1566,
+     "classes": {
+      "PASS/PASS": 269,
+      "FAIL/FAIL": 1165,
+      "ERROR_TEST/ERROR_TEST": 131,
+      "ERROR_INFRA/ERROR_INFRA": 1
+     },
+     "errorTest": 131,
+     "errorInfra": 1,
+     "patchedEvaluable": 1434,
+     "failOnPatched": 1165,
+     "passOnBoth": 269,
+     "failOnBoth": 1165,
+     "failOnPatchedShare": 0.8124
+    },
+    "B": {
+     "screenedTests": 1350,
+     "classes": {
+      "FAIL/FAIL": 872,
+      "PASS/PASS": 344,
+      "ERROR_TEST/ERROR_TEST": 127,
+      "ERROR_INFRA/ERROR_INFRA": 6,
+      "PASS/FAIL": 1
+     },
+     "errorTest": 127,
+     "errorInfra": 6,
+     "patchedEvaluable": 1217,
+     "failOnPatched": 873,
+     "passOnBoth": 344,
+     "failOnBoth": 872,
+     "failOnPatchedShare": 0.7173
+    },
+    "C": {
+     "screenedTests": 2127,
+     "classes": {
+      "FAIL/FAIL": 1372,
+      "PASS/PASS": 353,
+      "ERROR_TEST/ERROR_TEST": 392,
+      "PASS/FAIL": 4,
+      "ERROR_INFRA/ERROR_INFRA": 4,
+      "FAIL/PASS": 2
+     },
+     "errorTest": 392,
+     "errorInfra": 4,
+     "patchedEvaluable": 1731,
+     "failOnPatched": 1376,
+     "passOnBoth": 353,
+     "failOnBoth": 1372,
+     "failOnPatchedShare": 0.7949
+    }
+   },
+   "versionDifferingTests": [
+    {
+     "test": "podman|C|3|POST /containers/{name}/stop#1",
+     "buggy": "PASS",
+     "patched": "FAIL",
+     "defect": "podman#17542"
+    },
+    {
+     "test": "podman|C|4|POST /containers/{name}/stop#0",
+     "buggy": "PASS",
+     "patched": "FAIL",
+     "defect": "podman#17542"
+    },
+    {
+     "test": "podman|C|4|POST /images/create#1",
+     "buggy": "FAIL",
+     "patched": "PASS",
+     "defect": "podman#20013"
+    },
+    {
+     "test": "podman|C|2|DELETE /images/{name}#1",
+     "buggy": "PASS",
+     "patched": "FAIL",
+     "defect": "podman#20375"
+    },
+    {
+     "test": "podman|B|3|DELETE /images/{name}#1",
+     "buggy": "PASS",
+     "patched": "FAIL",
+     "defect": "podman#20375"
+    },
+    {
+     "test": "podman|C|5|DELETE /images/{name}#1",
+     "buggy": "PASS",
+     "patched": "FAIL",
+     "defect": "podman#20375"
+    },
+    {
+     "test": "podman|C|4|POST /images/create#1",
+     "buggy": "FAIL",
+     "patched": "PASS",
+     "defect": "podman#20375"
+    }
+   ]
+  }
+ },
+ "analysisSet": {
+  "main": [
+   "podman:podman#13831",
+   "podman:podman#13986",
+   "podman:podman#14208",
+   "podman:podman#14647",
+   "podman:podman#15720",
+   "podman:podman#15828",
+   "podman:podman#17524",
+   "podman:podman#17542",
+   "podman:podman#17585",
+   "podman:podman#17763",
+   "podman:podman#17778",
+   "podman:podman#17869",
+   "podman:podman#18092",
+   "podman:podman#18424",
+   "podman:podman#19368",
+   "podman:podman#20013",
+   "podman:podman#20375",
+   "podman:podman#22071",
+   "podman:podman#23981",
+   "podman:podman#24886"
+  ],
+  "sens": [
+   "podman:podman#13831",
+   "podman:podman#13986",
+   "podman:podman#14208",
+   "podman:podman#14647",
+   "podman:podman#15720",
+   "podman:podman#15828",
+   "podman:podman#17524",
+   "podman:podman#17542",
+   "podman:podman#17585",
+   "podman:podman#17763",
+   "podman:podman#17778",
+   "podman:podman#17869",
+   "podman:podman#18092",
+   "podman:podman#18424",
+   "podman:podman#19368",
+   "podman:podman#20013",
+   "podman:podman#20375",
+   "podman:podman#22071",
+   "podman:podman#23981",
+   "podman:podman#24886",
+   "nocodb:nocodb#1866",
+   "nocodb:nocodb#1981",
+   "nocodb:nocodb#2242",
+   "nocodb:nocodb#7535"
+  ]
+ },
+ "issues": []
+}

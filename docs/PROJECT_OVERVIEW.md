@@ -2,9 +2,11 @@
 
 ## Working title (provisional)
 
-**Improving Real-World REST API Defect Detection Through Taxonomy-Guided LLM Test Generation**
+**Evaluating Taxonomy-Guided Testing Strategies for LLM-Based REST API Defect Detection: A Controlled Empirical Study** (D66, 3 Dec 2026).
 
-The title is provisional (D0.2). Keep it unless implementation evidence or the focused novelty check justifies a change. Do not call the contribution novel or proven.
+*Superseded title (D0.2):* "Improving Real-World REST API Defect Detection Through Taxonomy-Guided LLM Test Generation" — replaced because the held-out results (E100) show no improvement. Research questions and outcomes are unchanged.
+
+The title is provisional (D0.2, D66). Keep it unless implementation evidence or the focused novelty check justifies a change. Do not call the contribution novel or proven.
 
 ## Research question
 

@@ -4,6 +4,16 @@ All notable changes to project documentation, decisions, design and code. Newest
 
 ## [Unreleased]
 
+### 2026-12-04 — Independent audit of the held-out results (E102); paper title (D66)
+
+**Added**
+- `analysis/audit/heldout_audit.py`: independent recomputation of all held-out results from the owner's raw records (no project analysis code imported); output `docs/paper/audit/heldout_audit.json` (aggregates only).
+- `docs/paper/RESULTS_AUDIT.md`: consolidated, traceable results; audit verdict (0 numerical mismatches); record inconsistencies; honest assessment; evidence package for the paper.
+- RESEARCH_LOG E102; DECISIONS D66 (paper title).
+
+**Changed**
+- PROJECT_OVERVIEW title (D66). RESEARCH_LOG E94 (commit count) and E100 (C − A) annotated, not rewritten.
+
 ### 2026-12-03 — Held-out A4 adherence (E101)
 
 **Added**
