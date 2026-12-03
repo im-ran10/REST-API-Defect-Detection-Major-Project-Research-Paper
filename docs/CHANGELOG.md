@@ -4,6 +4,14 @@ All notable changes to project documentation, decisions, design and code. Newest
 
 ## [Unreleased]
 
+### 2026-12-04 — Paper draft 1 (IEEEtran)
+
+**Added**
+- `paper/main.tex` (full first draft, all sections, 5 pages), `paper/refs.bib` (only references recorded in RESEARCH_LOG; incomplete entries carry a `todo` field), `paper/OUTLINE.md` (outline, evidence map, open items). Every number has a source comment (RESULTS_AUDIT section, E-entry or decision). Build: `cd paper && latexmk -pdf main.tex` (needs `texlive-publishers`); build outputs are git-ignored.
+
+**Changed**
+- RESULTS_AUDIT: prompt-length difference corrected to 23–27%.
+
 ### 2026-12-04 — Independent audit of the held-out results (E102); paper title (D66)
 
 **Added**

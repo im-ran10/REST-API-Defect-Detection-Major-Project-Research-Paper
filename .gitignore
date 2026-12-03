@@ -20,3 +20,11 @@ g1-*/
 .restdd/
 .restdd_snapshot/
 __pycache__/
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.log
+paper/*.out
+paper/*.fls
+paper/*.fdb_latexmk
+paper/main.pdf

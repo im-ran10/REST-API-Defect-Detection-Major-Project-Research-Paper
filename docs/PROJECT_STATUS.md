@@ -157,7 +157,7 @@ Paper sections (introduction, related work, approach, design, threats) are draft
 
 ## Next task
 
-**4 Dec 2026 — Independent audit DONE (E102, `docs/paper/RESULTS_AUDIT.md`): 0 numerical mismatches; record inconsistencies annotated. Title D66 adopted. Paper drafting in `paper/` (IEEEtran) started.**
+**4 Dec 2026 — Independent audit DONE (E102, `docs/paper/RESULTS_AUDIT.md`): 0 numerical mismatches; record inconsistencies annotated. Title D66 adopted. Paper draft 1 written: `paper/main.tex` (5 pages, compiles), outline and evidence map in `paper/OUTLINE.md`.** *Open before submission:* venue and page limit; authors and affiliations; AI-use wording; complete `todo` references from publisher pages; refresh and record the prior-art check (RESEARCH_LOG §5) before keeping the positioning sentence; supervisor and friend review.
 
 *Before:* **3 Dec 2026 20:10 IST — EXPERIMENT COMPLETE.** All held-out data collected and analysed (E93–E101). Heads-up given as a report with six owner decisions (title, venue and page limit, draft format, framing, further experiments, authors and AI disclosure): https://claude.ai/artifact/6cT9YvGjz7ahxLkhWKgp97 . Next: the owner decides; then prior-art refresh and the paper draft from the recorded results only.
 

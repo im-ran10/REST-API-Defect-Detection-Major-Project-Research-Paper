@@ -188,8 +188,10 @@ The key is read from the environment variable named by `--auth-env`, sent as a h
 | [docs/DECISIONS.md](docs/DECISIONS.md) | Decision log with FINAL / PROVISIONAL / PROPOSED status |
 | [docs/RESEARCH_LOG.md](docs/RESEARCH_LOG.md) | Evidence table, benchmark findings, risks, literature, novelty-check status |
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Provisional system design and stack |
-| [docs/EXPERIMENT_PROTOCOL.md](docs/EXPERIMENT_PROTOCOL.md) | Draft (not frozen) experiment design |
+| [docs/EXPERIMENT_PROTOCOL.md](docs/EXPERIMENT_PROTOCOL.md) | Experiment design, frozen at `freeze-v1`; post-freeze changes in §14 |
 | [docs/CHANGELOG.md](docs/CHANGELOG.md) | Dated history of changes |
+| [docs/paper/RESULTS_AUDIT.md](docs/paper/RESULTS_AUDIT.md) | Consolidated, independently audited held-out results (E102) |
+| [paper/](paper/) | IEEE paper draft (`main.tex`, `refs.bib`, `OUTLINE.md`); build: `cd paper && latexmk -pdf main.tex` (needs `texlive-publishers`) |
 
 ## Repository conventions
 

@@ -77,7 +77,7 @@ suites = executed screening suites for every defect (checked, no mismatch).
 C 1.88 M (2,277); output A 0.43 M (517), B 0.45 M (542), C 0.59 M (711); model time A 2.62 h, B 2.79 h, C 3.66 h.
 nocodb prompt A 1.29 M (2,049), B 1.58 M (2,512), C 1.59 M (2,518); output A 0.44 M (698), B 0.39 M (624),
 C 0.47 M (746). The budget held equal across arms is the number of calls, slots per call and token caps (§4), not
-tokens: B and C prompts are ≈ 23–26% longer than A’s (the strategy text) and within 1% of each other (catalogue
+tokens: B and C prompts are ≈ 23–27% longer than A’s (the strategy text) and within 1% of each other (catalogue
 parity, D36); C writes ≈ 7–37% more output tokens than A. Source: `AUD.projects.*.generation.{promptTokens,outputTokens,modelMs}`.
 
 **D64 selection imbalance [D]:** arm C had 1.6× (Podman) and 1.2× (nocodb) as many suite–defect selections as A,

@@ -1,0 +1,456 @@
+% Draft 1 (4 Dec 2026). Every number has a source comment: [A§n] = docs/paper/RESULTS_AUDIT.md section n,
+% [En] = docs/RESEARCH_LOG.md entry, [Dn] = docs/DECISIONS.md, [P§n] = docs/EXPERIMENT_PROTOCOL.md section n.
+% Labels: primary / secondary / descriptive / exploratory as defined in paper/OUTLINE.md.
+\documentclass[conference]{IEEEtran}
+\usepackage{cite}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{url}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+
+\begin{document}
+
+\title{Evaluating Taxonomy-Guided Testing Strategies for LLM-Based REST API Defect Detection: A Controlled Empirical Study}
+
+\author{\IEEEauthorblockN{TODO: authors}
+\IEEEauthorblockA{TODO: affiliation \\ TODO: e-mail}}
+
+\maketitle
+
+% ------------------------------------------------------------------------------------------------------------
+\begin{abstract}
+Large language models (LLMs) are increasingly used to generate tests for REST APIs, and recent work steers them with
+catalogues of testing strategies. Whether such guidance helps find real defects is rarely tested under controlled
+conditions. We report a pre-registered, three-arm comparison under equal generation budgets: plain LLM generation
+(A), strategies drawn from general testing principles (B), and strategies derived from an empirical taxonomy of REST
+API defects (C). A deterministic selector assigns strategies per operation from features of the API specification;
+a 4-billion-parameter local model generates the tests; detection is a stable buggy-versus-fixed differential failure
+attributed to the defect's triggering endpoint, with a blinded AI review as a secondary outcome. The methodology was
+frozen before any held-out data were used. Across two held-out projects (13,242 test executions), 20 real defects of
+Podman from Defects4REST could be validated and analysed; on them, arms A, B and C detected 0, 0 and 2 defects; neither research question shows a significant difference
+(taxonomy versus general guidance: mean difference 0.02, exact $p = 0.50$, Holm-adjusted $p = 1.0$), and only one
+detection was confirmed by both reviewers. Two measured factors limit what any arm could detect: 68--82\% of
+evaluable tests fail on the fixed versions, and the guided tests follow their assigned strategy in only 25--48\% of
+cases. We contribute the system, the controlled protocol, an audited null result with its diagnosis, and practical
+lessons on reproducing benchmark defects.
+\end{abstract}
+% [A§6, A§7, A§8.2, A§8.3, A§2.1]
+
+\begin{IEEEkeywords}
+REST API testing, large language models, test generation, defect taxonomy, controlled experiment, negative result
+\end{IEEEkeywords}
+
+% ------------------------------------------------------------------------------------------------------------
+\section{Introduction}
+
+REST APIs are a common interface of web services, and automated tools generate tests for them from OpenAPI
+specifications. Large language models (LLMs) now take part in this generation, either to produce input values or to
+write whole test cases. A natural refinement is to tell the model \emph{what kind} of defect to look for: recent work
+embeds an established robustness taxonomy in the prompt and reports more failure modes on microservice systems than
+zero-shot prompting~\cite{tigulla2026}.
+
+Two gaps make such results hard to interpret. First, most evaluations count failures (for example HTTP~5xx
+responses) on systems without a list of known defects, so it is unknown whether the failures are the defects that
+matter. Benchmarks of real defects with buggy and fixed versions now exist: Defects4REST provides 607 curated REST
+API defects from 50 projects, 110 of them executable in 12 projects~\cite{defects4rest}. Its authors found that four
+established tools jointly detected only 3 of 30 sampled defects under a lenient criterion~\cite{defects4rest}.
+% [E1, E3, E6]
+Second, guided and unguided generation are rarely compared under equal budgets, and the guidance itself is rarely
+separated into ``any structured strategy'' and ``a defect-taxonomy-derived strategy''.
+
+We therefore ask, under equal generation budgets:
+\begin{itemize}
+\item \textbf{RQ1:} Do strategies selected from general testing principles (B) detect more real defects than plain
+LLM generation (A)?
+\item \textbf{RQ2:} Do strategies derived from an empirical REST defect taxonomy (C) detect more than general
+principles (B), with the same selector, budget and prompt format?
+\end{itemize}
+% [P§1]
+
+We built a test-generation system with a deterministic, feature-based strategy selector and ran the three arms on
+the held-out projects of Defects4REST with a methodology frozen before any held-out data were used. The answer is
+negative for both questions at the scale we could afford: no arm detected more than 2 of 20 validated defects, and no
+comparison is significant. We consider the diagnosis of this null result as informative as the result itself.
+
+\textbf{Contributions.}
+(1) A REST API test-generation system that conditions an LLM on strategies chosen deterministically from
+specification features, with two strategy catalogues of matched size and format.
+(2) A controlled, pre-registered evaluation protocol on real defects: differential buggy-versus-fixed oracle with
+re-runs and isolation, endpoint attribution, blinded secondary review, and frozen statistics.
+(3) An audited null result for RQ1 and RQ2 together with measurements that explain it: the validity of the generated
+oracles on fixed versions and the adherence of the tests to their assigned strategies.
+(4) Practical observations on reproducing benchmark defects, which affect any study that uses them.
+
+% ------------------------------------------------------------------------------------------------------------
+\section{Related Work}
+
+\textbf{REST API test generation and empirical studies.} Black-box tools generate requests from OpenAPI
+specifications and check generic oracles such as server errors and schema conformance, for example the checks of
+Schemathesis~\cite{schemathesis} and the checkers of RESTler~\cite{atlidakis2020}. Kim et al.\ compared ten tools on
+twenty services~\cite{notimetorest}, and Marculescu et al.\ classified the faults found by automated generation in
+REST APIs~\cite{marculescu2022}. Metamorphic relations provide oracles without a reference
+implementation~\cite{segura2018}, and differential testing across API versions exposes regressions but must handle
+non-determinism~\cite{difftest2020}.
+
+\textbf{LLMs for REST API testing.} LLMs have been used to infer constraints from specification
+text~\cite{nlptorest}, to generate inputs with small fine-tuned models~\cite{llamaresttest}, to drive multi-agent
+logical testing with business-logic oracles~\cite{logiagent}, and to mine response-body oracles from
+specifications~\cite{rbctest}; AutoRestTest combines reinforcement learning, dependency graphs and LLM-generated
+values~\cite{autoresttest}. FDRRestTest uses logical oracles and confirms most of its findings manually, on subjects
+without a list of known defects~\cite{fdrresttest}.
+
+\textbf{Taxonomy-guided generation.} Closest to our work, Tigulla and Vieira embed Vieira et al.'s robustness
+mutation operators~\cite{vieira2007} in LLM prompts and compare guided with zero-shot generation on two microservice
+systems, using an HTTP~$\geq 500$ oracle and running every strategy on every system~\cite{tigulla2026}. In the works
+we examined (Section~\ref{sec:threats}), we did not find an evaluation on known defects with buggy and fixed versions
+that selects strategies deterministically from specification features, derives a catalogue from an empirical REST
+defect taxonomy, and compares it with an equally structured catalogue of general principles.
+% Positioning sentence only; no novelty claim until the prior-art refresh is recorded (CLAUDE.md, RESEARCH_LOG §5, E38).
+
+\textbf{Benchmarks.} Defects4REST supplies real defects with buggy and fixed versions, replication instructions and
+a taxonomy~\cite{defects4rest}. RESTestBench provides services with requirements and seeded
+faults~\cite{restestbench}, and RESTberus benchmarks tools on microservices with trace awareness~\cite{restberus}.
+
+% ------------------------------------------------------------------------------------------------------------
+\section{Approach and Architecture}
+\label{sec:approach}
+
+Fig.~\ref{fig:pipeline} shows the pipeline. Only allow-listed inputs reach the system side: the project-level
+specification, a read-only exploration record and the run configuration. Benchmark ground truth is used only by
+researcher-side scripts, never by the generator or the selector.
+% [P§5, D5.1]
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[node distance=3mm, every node/.style={font=\scriptsize}, box/.style={draw, rounded corners,
+  align=center, minimum width=2.4cm, minimum height=6mm}, >={Stealth}]
+\node[box] (spec) {OpenAPI spec};
+\node[box, right=4mm of spec] (expl) {GET-only\\exploration};
+\node[box, below=of $(spec)!0.5!(expl)$] (feat) {Deterministic features\\per operation};
+\node[box, below=of feat] (sel) {Selector: predicates $\rightarrow$\\strategy slots (B or C)};
+\node[box, below=of sel] (llm) {One LLM call per operation\\(JSON test DSL)};
+\node[box, below=of llm] (val) {Static validation};
+\node[box, below=of val] (rep) {Differential replay:\\buggy vs.\ fixed, re-runs, isolation};
+\node[box, below=of rep] (ver) {Verdicts, attribution,\\blinded review};
+\draw[->] (spec) -- (feat); \draw[->] (expl) -- (feat); \draw[->] (feat) -- (sel); \draw[->] (sel) -- (llm);
+\draw[->] (llm) -- (val); \draw[->] (val) -- (rep); \draw[->] (rep) -- (ver);
+\end{tikzpicture}
+\caption{Pipeline. Arm A skips the selector: its prompt asks for tests likely to reveal defects, without strategies.}
+\label{fig:pipeline}
+\end{figure}
+
+\textbf{Features and selection.} From the specification and a GET-only exploration of a reference deployment, a
+deterministic extractor computes per-operation features (for example, presence of filter or pagination parameters,
+an input body, path parameters, an action sub-resource). Each catalogue entry has a boolean predicate over these
+features. For each operation, the fired strategies fill $s=3$ slots round-robin in catalogue order, starting at an
+index that rotates with the seed; if nothing fires, a default strategy is used. Every assignment is logged with its
+predicate and features before any model call.
+% [P§3, D56]
+
+\textbf{Catalogues.} Catalogue~B (15 entries) contains only strategies from named general sources: Schemathesis
+checks, RESTler checkers, Vieira et al.'s mutation operators, Segura et al.'s six metamorphic output patterns and HTTP
+method semantics~\cite{schemathesis,atlidakis2020,vieira2007,segura2018,rfc9110}. Catalogue~C (10 entries) is
+derived from the Defects4REST taxonomy and its documented tool limitations~\cite{defects4rest}: for example,
+payload validation at boundaries, filter and search semantics, persistence round-trips, cross-view consistency,
+domain plausibility, workflow and state transitions, session and role variation, representation variation, runtime
+error surface and file handling. Entries share one format (name, applicability, probe, oracle template, an example on
+a fictional API, source), and the catalogues' token lengths differ by 8\% (C/B 1.08). On the development projects, 34.8\% of
+C's slot assignments had no overlapping entry in B.
+% [docs/frozen/CATALOGUES.md, FREEZE_MANIFEST (parity 1.080), E69 (Div_C 365/1050), D36]
+
+\textbf{Generation.} One call per operation asks for $s=3$ tests in a JSON test language (requests with method, path,
+parameters, body and authentication mode; assertions on status, headers, body paths and schema conformance). Arm~A
+receives the same system prompt and format without strategy slots. A static validator checks well-formedness only;
+there is no repair or regeneration.
+
+\textbf{Differential replay and verdicts.} Each test runs on a defect's buggy and fixed versions, after restoring a
+snapshot of a generic fixture before every suite. A test that fails on the buggy version and passes on the fixed one
+in the screening run is re-run with its whole suite twice more per version from fresh snapshots and then three times
+in isolation; it becomes a candidate only if the buggy-fail/fixed-pass pattern holds in every run. Invalid tests and
+infrastructure errors are never candidates.
+% [P§8–§9, D4.1]
+
+% ------------------------------------------------------------------------------------------------------------
+\section{Experimental Design}
+\label{sec:design}
+
+\textbf{Arms and budgets.} The three arms share the specification, exploration record, model, decoding settings,
+system prompt, test format, one call per operation, $s=3$ tests per call and token caps; they differ only in the
+strategy text of the prompt. The budget is equal in calls and slots, not in tokens: strategy text makes B and C
+prompts about 23--27\% longer than A's, and C's outputs were 7--37\% longer than A's.
+% [A§2.1 tokens]
+
+\textbf{Model and gates.} The model is Qwen3~4B Instruct-2507 (4-bit quantised) on a local Ollama server and a 6~GB
+laptop GPU (temperature 0.7, top-p 0.8, top-k 20, presence penalty 1.5, context 16,384 tokens, output cap 2,048
+tokens, five seeds). Before the freeze, candidate models had to pass a quality gate (G2) that included a 60\%
+threshold for tests with a non-trivial assertion beyond the status code. \textbf{No candidate passed}: Qwen reached
+54.9\% and 52.9\% in two evaluations, and Gemma~3~4B failed specification validity (5.0\%). Qwen was selected under
+the protocol's escalation clause as the only candidate producing valid, executable tests.
+% [D55, E60, E65, E66, FM]
+A second gate required that at least 50\% of B and C tests follow their assigned strategy, coded by two AI coders.
+\textbf{It failed twice} on development data (B 35.0\% and 28.3\%; C 33.3\% and 21.7\%). The protocol then kept all
+three arms and made adherence a descriptive measure.
+% [E74, E80, D60]
+
+\textbf{Subjects.} Following the benchmark's project split, the development projects (RESTCountries, Dolibarr) were
+used to build and check the system; the held-out projects were Podman (23 defects) and nocodb (6 defects). Before
+analysis, each held-out defect's own replication steps were run on its buggy and fixed versions (validation X6); the
+validator could apply one minimal mechanical correction (for example, a missing image, a port or object identifier
+copied from the README author's machine, a missing build file), under a rule fixed before any corrected output was
+seen. Defects needing an environment we could not provide were set aside (X7).
+% [D7.1, D30, E94]
+
+\textbf{Execution scope.} Running every suite on every defect version was infeasible (projected at about 510 hours
+for Podman). For each defect, only suites with at least one request that may reach a triggering endpoint listed in
+the benchmark's replication README were executed, whole, identically for all arms. This scope cannot create
+detections, but it can miss defects whose effects appear only through other endpoints.
+% [E88, D64]
+
+\textbf{Outcomes.} The \emph{primary outcome} is endpoint-attributed differential detection: a candidate counts for
+defect $d$ if a diagnostic failing assertion lies on a step whose path matches one of $d$'s triggering endpoints. The
+\emph{secondary outcome} is a blinded review of evidence groups by two AI reviewers (Claude Sonnet~5.5 and Claude
+Opus~5.5), who see the defect description, the failing request and both responses but not the arm, seed, strategy or
+test title; a detection is \emph{confirmed} only if both say Confirmed. This is AI review, not human validation.
+% [D62, E97]
+
+\textbf{Analysis.} For each defect $d$, arm $a$ and seed $j$, $Y(d,a,j)=1$ if a detection exists. The estimand is the
+mean per-defect difference in detection rate over seeds; the test is a two-sided exact sign-flip test, with Holm
+correction over RQ1 and RQ2 and a defect-level percentile bootstrap interval. The protocol stated before the runs
+that Holm's first step needs at least seven consistent non-zero differences and that a descriptive outcome was likely;
+a planning simulation estimated power at 0.19 or less if 30\% of defects were reachable.
+% [P§10, E89]
+The configuration, catalogues, prompts, selector and analysis scripts were frozen and tagged before any held-out
+generation; changes after the freeze concerned execution mechanics only and are logged.
+% [FM, P§14]
+
+% ------------------------------------------------------------------------------------------------------------
+\section{Results}
+\label{sec:results}
+
+\textbf{Scale.} The three arms made 4,365 generation calls and produced 12,909 tests in schema-valid calls (11,735
+structurally valid); 2,232 suite--defect selections led to 13,242 test executions (Table~\ref{tab:scale}).
+% [A§2.1]
+
+\begin{table}[t]
+\caption{Generation and execution per arm (descriptive)}
+\label{tab:scale}
+\centering\footnotesize\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{llrrrr}
+\toprule
+Project & Arm & Calls & Valid tests & Selected suites & Executions \\
+\midrule
+\multirow{3}{*}{Podman} & A & 825 & 2,296 & 448 & 2,628 \\
+ & B & 825 & 2,340 & 422 & 2,472 \\
+ & C & 825 & 2,290 & 703 & 4,188 \\
+\midrule
+\multirow{3}{*}{nocodb} & A & 630 & 1,587 & 229 & 1,374 \\
+ & B & 630 & 1,657 & 151 & 906 \\
+ & C & 630 & 1,565 & 279 & 1,674 \\
+\bottomrule
+\end{tabular}
+\end{table}
+% [A§2.1] Valid tests = structurally valid tests in schema-valid calls; executions = all stages, both versions.
+
+\textbf{Defects analysed.} Of 23 Podman defects, 20 passed validation (10 as written, 10 after one corrected probe),
+2 failed and 1 needed a rootless setup (Table~\ref{tab:defects}). None of the six nocodb defects could be validated:
+the replication steps rely on tokens and object identifiers created on the authors' machine, another port, or an API
+absent from the deployed versions. The main analysis therefore covers 20 Podman defects; a sensitivity analysis adds
+the four nocodb defects whose validation was not established.
+% [A§3, E95, E99]
+
+\begin{table}[t]
+\caption{Held-out defect accounting}
+\label{tab:defects}
+\centering\footnotesize\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lrrrrr}
+\toprule
+Project & Total & Analysed & Failed X6 & Set aside & Sensitivity only \\
+\midrule
+Podman & 23 & 20 & 2 & 1 (X7) & 0 \\
+nocodb & 6 & 0 & 1 & 1 (hook) & 4 \\
+\bottomrule
+\end{tabular}
+\end{table}
+% [A§3]
+
+\textbf{Candidates.} Of 3,543 screened tests in the main set, two passed every differential stage, both in arm C
+(Table~\ref{tab:funnel}). They are the same generated test (seed 4, strategy C1), which differentiates two defects
+whose fix ranges overlap; both were endpoint-attributed.
+% [A§4]
+
+\begin{table}[t]
+\caption{Candidate pipeline, main set (20 defects)}
+\label{tab:funnel}
+\centering\footnotesize
+\begin{tabular}{lrrr}
+\toprule
+Stage & A & B & C \\
+\midrule
+Tests screened (both versions) & 1,038 & 990 & 1,515 \\
+Fail on buggy, pass on fixed (screening) & 0 & 0 & 2 \\
+\ldots\ after full and isolated re-runs & 0 & 0 & 2 \\
+Endpoint-attributed (primary) & 0 & 0 & 2 \\
+Confirmed by both AI reviewers (secondary) & 0 & 0 & 1 \\
+\bottomrule
+\end{tabular}
+\end{table}
+% [A§4, A§5]
+
+\textbf{RQ1 and RQ2.} Arms A, B and C detected 0, 0 and 2 of the 20 defects under the primary outcome (per-defect
+detection rates 0.00, 0.00 and 0.02) and 0, 0 and 1 under the secondary outcome (Table~\ref{tab:rq}). Neither
+comparison is significant. With only one or two non-zero paired differences, the smallest attainable exact $p$ is
+0.50, so the study could not have shown an effect at this detection level.
+% [A§6.1, A§7]
+
+\begin{table}[t]
+\caption{RQ1 and RQ2, main set ($n=20$ defects, 5 seeds)}
+\label{tab:rq}
+\centering\footnotesize\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{llrrrrr}
+\toprule
+Comparison & Outcome & Mean $D$ & 95\% CI & Non-zero & $p$ & $p_{\text{Holm}}$ \\
+\midrule
+RQ1: B$-$A & Primary & 0.000 & [0, 0] & 0 & 1.00 & 1.00 \\
+RQ2: C$-$B & Primary & 0.020 & [0, 0.05] & 2 & 0.50 & 1.00 \\
+RQ1: B$-$A & Secondary & 0.000 & [0, 0] & 0 & 1.00 & 1.00 \\
+RQ2: C$-$B & Secondary & 0.010 & [0, 0.03] & 1 & 1.00 & 1.00 \\
+\bottomrule
+\end{tabular}
+\end{table}
+% [A§7]; McNemar on detected-by-any-seed: C 2 vs B 0, p = 0.50 (primary).
+
+The pre-registered descriptive comparison C$-$A gives the same numbers as C$-$B, because A and B detected nothing.
+Adding the four nocodb defects (24 defects) leaves every test unchanged: their differences are all zero.
+% [A§7]
+
+\textbf{Reviewer verdicts.} The two reviewers agreed on both evidence groups: Confirmed for podman\#20013 and
+Unrelated for podman\#20375. No group was judged Related, Spurious or Inconclusive.
+% [A§5]
+
+\textbf{Case studies.} \emph{podman\#20013 (confirmed).} A C1 test pulls a non-existent image through
+\texttt{POST /images/create} and asserts that the error body has a top-level \texttt{message} field. The buggy version
+returns only \texttt{error} and \texttt{errorDetail}; the fixed version adds \texttt{message}. Both reviewers judged
+this to be exactly the reported schema non-conformance.
+\emph{podman\#20375 (attributed but unrelated).} The same test distinguishes this defect's versions because its fix
+range contains the change of \#20013, and its replication steps list the image pull as a setup step. The endpoint rule
+therefore counted it, while both reviewers judged it unrelated to the reported image-history defect.
+% [A§10.2, E97]
+
+\textbf{Descriptive measures.} Table~\ref{tab:quality} summarises strategy adherence and assertion quality. Fewer
+than half of the guided tests followed their assigned strategy in either project. Tests in arm C carried more
+non-trivial assertions than tests in A, but also produced more invalid or failed-setup tests (23.4\% of screened tests
+versus 7.3\% in A and 10.1\% in B).
+% [A§8.1, A§8.2, A§8.3]
+
+\begin{table}[t]
+\caption{Descriptive measures: adherence (both AI coders agree) and non-trivial assertions (R-T4, structurally valid tests)}
+\label{tab:quality}
+\centering\footnotesize\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{llrrr}
+\toprule
+Measure & Project & A & B & C \\
+\midrule
+\multirow{2}{*}{Adherence} & Podman & -- & 48.3\% & 33.3\% \\
+ & nocodb & -- & 36.7\% & 25.0\% \\
+\midrule
+\multirow{2}{*}{Non-trivial assertions} & Podman & 70.3\% & 76.2\% & 84.7\% \\
+ & nocodb & 80.3\% & 82.2\% & 87.5\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+% [A§8.1, A§8.2]; adherence n = 60 per arm and project; kappa 0.79 (Podman), 0.78 (nocodb).
+
+\textbf{Validity of the generated oracles (exploratory).} On the fixed versions, which serve as the reference,
+81.8\% (A), 68.1\% (B) and 78.1\% (C) of the evaluable screened tests failed. Only 7 of 3,543 screened tests behaved
+differently on the buggy and the fixed version: the one candidate test (counted for two defects) and five tests that
+passed on the buggy version and failed on the fix, that is, tests that reached the changed behaviour but asserted the
+buggy behaviour as correct. Flakiness was observed in none of the six tests that were re-run.
+% [A§8.3] exploratory aggregation of pre-registered descriptive metrics; triage of fixed-version failures not performed.
+
+% ------------------------------------------------------------------------------------------------------------
+\section{Discussion}
+
+\textbf{What the null result means.} The data neither support nor refute an effect of strategy guidance. Two
+detections in 300 primary defect--arm--seed cells cannot separate the arms, and the planning simulation had already
+shown low power. The single confirmed detection came from arm C, from one seed; it is a case, not a trend.
+% [A§9]
+
+\textbf{Why so few detections.} The dominant constraint was oracle validity, not strategy choice. Most generated
+tests failed on the fixed, correct versions, so they could not pass the differential criterion regardless of their
+strategy. Detection requires a test to be right about the fixed version and wrong about the buggy one; a 4B model
+writing assertions from a specification rarely achieved the first condition, and almost never at the changed
+behaviour. Strategy guidance did change the tests---C produced more non-trivial assertions and more multi-step
+setups---but adherence was low, so the arms differed less in what the tests did than in what the prompts asked.
+% [A§8]
+
+\textbf{Endpoint attribution versus semantic review.} The mechanical primary outcome counted a detection that both
+reviewers rejected, because benchmark replication steps list setup endpoints together with the defect's own endpoint
+and because fix ranges can overlap. Studies that attribute by endpoint should report a semantic check alongside.
+
+\textbf{Reproducing benchmark defects.} Half of the analysed Podman defects needed one mechanical correction of the
+replication steps, and none of the nocodb steps ran as written. Some fixed versions referenced commits that the
+benchmark's own update step does not fetch. Benchmark-based studies should budget for this validation and report it.
+% [E94, E95, E99, A§8.4]
+
+\textbf{What would be needed.} With the pre-stated threshold of seven consistent non-zero differences for Holm's
+first step, a decisive comparison needs a generator whose tests pass on fixed versions far more often, more validated
+defects across several projects, or both. Enforcing strategy adherence (for example by checking the generated test
+against the strategy's probe and oracle before execution) would strengthen the manipulation itself.
+% [P§10]
+
+% ------------------------------------------------------------------------------------------------------------
+\section{Threats to Validity}
+\label{sec:threats}
+
+\textbf{Internal validity.} The model failed its quality gate and was selected under an escalation clause; the
+adherence gate failed twice and adherence became descriptive. Ten of the 20 analysed defects needed a corrected
+validation probe, applied by a single validator under a rule fixed in advance. The nocodb validation was judged after
+it was known that nocodb had no candidates; it affects only the sensitivity set, whose differences are all zero.
+Tests with infrastructure errors (11 in the main set) counted as non-detections instead of being redeployed, which
+can only lower detection counts.
+% [D55, D60, E94, E99, A§8.4]
+
+\textbf{Construct validity.} The primary outcome is endpoint attribution, which over-counted at least once. The
+secondary outcome and the adherence coding rely on two AI models of one family, whose errors may correlate; this is
+not human validation. The execution scope (D64) may miss defects visible only through other endpoints, equally for
+all arms; arm C had more selected suites, which favours C. Non-trivial assertions are classified automatically.
+% [D62, D58, D64, A§9]
+
+\textbf{Conclusion validity.} Power was low by design and lower in practice; with at most two non-zero paired
+differences no significant result was attainable. Non-significance is not evidence of no effect.
+% [E89, A§7]
+
+\textbf{External validity.} All analysed defects come from one project (Podman), one specification and one quantised
+4B model on consumer hardware. nocodb ran with a generic fixture without the benchmark's per-defect setup.
+Results may differ for larger models, other APIs and other defect samples.
+% [A§3, D65]
+
+\textbf{Reliability.} All records, scripts, checksums, decisions and post-freeze changes are kept in the project
+repository; an independent re-analysis of the raw records reproduced every reported number.
+% [E102]
+
+% ------------------------------------------------------------------------------------------------------------
+\section{Conclusion and Future Work}
+
+We compared plain, principle-guided and taxonomy-guided LLM test generation for REST APIs in a controlled,
+pre-registered experiment on real defects. With a 4B local model, the arms detected 0, 0 and 2 of 20 validated
+Podman defects, and neither research question shows a significant difference. The measurements point to oracle
+validity and strategy adherence as the factors that must improve before the effect of taxonomy guidance can be
+measured. Future work: stronger models under the same protocol, adherence checks before execution, oracle
+repair against reference versions, and larger validated defect samples across several projects.
+
+% ------------------------------------------------------------------------------------------------------------
+\section*{Use of AI Tools}
+TODO (authors to confirm wording): the LLM under study (Qwen3~4B Instruct-2507) generated all evaluated tests; two
+AI models (Claude Sonnet~5.5 and Claude Opus~5.5) served as blinded secondary reviewers and as adherence coders; an
+AI assistant (Claude) helped design, implement and document the system, ran the benchmark validation as the
+validator, and drafted this paper under the authors' direction. All numbers were checked against the experimental
+records.
+% [D62 S5, D58, owner decision 6 pending]
+
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+
+\end{document}
