@@ -4,6 +4,11 @@ All notable changes to project documentation, decisions, design and code. Newest
 
 ## [Unreleased]
 
+### 2026-12-03 — Held-out A4 adherence (E101)
+
+**Added**
+- RESEARCH_LOG E101: held-out adherence (both coders agree): Podman B 48.3%, C 33.3%; nocodb B 36.7%, C 25.0%; κ 0.79 / 0.78. Descriptive.
+
 ### 2026-12-03 — Held-out confirmatory analysis (E100)
 
 **Added**
