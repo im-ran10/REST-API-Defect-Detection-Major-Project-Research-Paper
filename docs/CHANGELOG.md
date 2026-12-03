@@ -4,6 +4,11 @@ All notable changes to project documentation, decisions, design and code. Newest
 
 ## [Unreleased]
 
+### 2026-12-03 — nocodb mirror: pin the benchmark's commits
+
+**Added**
+- `check_shas.py --project nocodb [--fetch] [--pin]`: checks the benchmark's buggy and patched nocodb commits in the local mirror, fetches missing ones by SHA, and pins each as `refs/heads/restdd-pin/<sha>`, because a clone copies branches and tags only — a commit reachable only from a pull-request ref was missing from the benchmark's clone ("git checkout d6b01988…" failed, 3 Dec 2026).
+
 ### 2026-12-03 — nocodb X6: step timeouts retried; local mirror of the nocodb repository
 
 **Fixed**

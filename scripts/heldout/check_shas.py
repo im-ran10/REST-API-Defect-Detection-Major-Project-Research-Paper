@@ -24,19 +24,29 @@ CLONE = "/home/imran123/Defects4REST/defects4rest/data/temp_project_data/podman"
 
 
 def in_distro(script, distro):
+    if distro is None:  # nocodb: the local mirror in the main Ubuntu
+        return subprocess.run(["bash", "-c", script], capture_output=True, text=True, stdin=subprocess.DEVNULL)
     return subprocess.run(["wsl.exe", "-d", distro, "--cd", "/", "-u", "root", "--", "bash", "-lc", script],
                           capture_output=True, text=True, stdin=subprocess.DEVNULL)
 
 
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument("--record", default="~/restdd-validator/x6x7-podman.json")
+    p.add_argument("--project", choices=["podman", "nocodb"], default="podman")
+    p.add_argument("--record", help="default ~/restdd-validator/x6x7-<project>.json")
+    p.add_argument("--pin", action="store_true", help="nocodb mirror: add a branch refs/heads/restdd-pin/<sha> for "
+                   "every commit, so a clone of the mirror contains it (clones copy branches and tags only)")
     p.add_argument("--d4r-dir", default="~/tools/Defects4REST", help="benchmark checkout in the main Ubuntu (lookups)")
-    p.add_argument("--clone", default=CLONE)
+    p.add_argument("--clone", help="default: the Podman clone in Ubuntu-24.04, or ~/mirrors/nocodb.git for nocodb")
     p.add_argument("--distro", default="Ubuntu-24.04")
     p.add_argument("--fetch", action="store_true")
     p.add_argument("--only", action="append")
     a = p.parse_args()
+    a.record = a.record or f"~/restdd-validator/x6x7-{a.project}.json"
+    if a.project == "nocodb":
+        a.clone, distro = str(Path(a.clone or "~/mirrors/nocodb.git").expanduser()), None
+    else:
+        a.clone, distro = a.clone or CLONE, a.distro
     sys.path.insert(0, str(Path(a.d4r_dir).expanduser()))
     from defects4rest.src.utils.issue_metadata import get_bug_info  # benchmark's own lookup
 
@@ -47,18 +57,20 @@ def main():
     git = f"git -c safe.directory='*' -C {shlex.quote(a.clone)}"
     missing = 0
     for d in defects:
-        info = get_bug_info("podman", int(d.split("#", 1)[1])) or {}
+        info = get_bug_info(a.project, int(d.split("#", 1)[1])) or {}
         commits = [("buggy", info.get("buggy"))] + [(f"patched{i}", s) for i, s in enumerate(info.get("patched") or [], 1)]
         states = []
         for name, sha in commits:
             if not sha:
                 states.append(f"{name}=none")
                 continue
-            ok = in_distro(f"{git} cat-file -e {shlex.quote(sha)}^{{commit}}", a.distro).returncode == 0
+            ok = in_distro(f"{git} cat-file -e {shlex.quote(sha)}^{{commit}}", distro).returncode == 0
             if not ok and a.fetch:
-                f = in_distro(f"{git} fetch -q origin {shlex.quote(sha)}", a.distro)
-                ok = in_distro(f"{git} cat-file -e {shlex.quote(sha)}^{{commit}}", a.distro).returncode == 0
+                f = in_distro(f"{git} fetch -q origin {shlex.quote(sha)}", distro)
+                ok = in_distro(f"{git} cat-file -e {shlex.quote(sha)}^{{commit}}", distro).returncode == 0
                 name += "(fetched)" if ok else f"(fetch failed: {f.stderr.strip().splitlines()[-1:] or ['?']})"
+            if ok and a.pin:
+                in_distro(f"{git} update-ref refs/heads/restdd-pin/{shlex.quote(sha)} {shlex.quote(sha)}", distro)
             missing += not ok
             states.append(f"{name}={'present' if ok else 'MISSING'}")
         print(f"{d}: patchIndex {record[d].get('patchIndex', 1)} | " + ", ".join(states))
