@@ -4,6 +4,35 @@ All notable changes to project documentation, decisions, design and code. Newest
 
 ## [Unreleased]
 
+### 2026-12-06 — Paper draft 4 committed; follow-up study approved (D67)
+
+**Changed**
+- Paper draft 4 (`paper/main.tex`, `paper/OUTLINE.md`) and the documentation edits of 4–5 Dec 2026 (E104–E106, draft 3/4 notes, future-directions note) committed on `t11-analysis` at the owner's request, separately from the follow-up work.
+- `docs/paper/ANALYSIS_PLAN_failure_profile.md` committed with status SUPERSEDED by D67 (never run).
+
+**Added**
+- DECISIONS: D67 (follow-up study; protocol Revision 9 approved for freezing subject to the Day-1 checks). The protocol text is held in the claude.ai Project until the Day-1 freeze commit; follow-up work continues on branch `followup-diagnosis`.
+
+### 2026-12-05 — Paper draft 4 (approved revision plan; committed 6 Dec 2026)
+
+**Changed (`paper/main.tex`)**
+- "pre-registered" (5×) → "pre-specified" / "pre-specified, frozen protocol" (no public registry was used; the protocol was frozen as git tag `freeze-v1`).
+- Planned versus exploratory analyses listed explicitly in Experimental Design; explanations in Discussion and Conclusion worded as possible explanations.
+- Abstract, Introduction and Conclusion framed around the investigation of detection, oracle validity and adherence; RQ1/RQ2 kept first.
+- Threats: per-defect exposure under D64 (E105); shared model family between the drafting/validation assistant and the AI reviewers/coders; no conventional (non-LLM) baseline; nocodb accounting consolidated in the Reproducibility subsection.
+- New "Data Availability" section; "Use of AI Tools" replaced by an IEEE-style Acknowledgment disclosing AI use (owner-approved).
+- To stay within 6 pages: Table VII (adherence, non-trivial assertions) and Table II (defect accounting) folded into text with the same numbers; "What would be needed" merged into the Conclusion; Related Work, Approach, Scale and Reliability shortened; Fig. 2 at 85% width.
+- RESEARCH_LOG: E105.
+
+### 2026-12-04 — Paper draft 3 after the co-author review (committed 6 Dec 2026 together with draft 4)
+
+**Changed**
+- `paper/main.tex`: abstract states that only Podman yielded validated defects, that both primary detections are one test and that #20375 was judged Unrelated; "negative" replaced by "insufficient to establish or rule out an effect"; four contributions rewritten; primary vs secondary outcome explained; per-defect table (Table V) and screening-outcome figure (Fig. 3) added; new subsection "Benchmark Reproducibility Findings"; fixed-version failure profile and strategy adherence discussed separately; Threats to Validity rewritten (sample and power, second project, unequal selection under D64, failed gates G2 and D45, same-family AI reviewers and coders, two-group κ, infrastructure errors as non-detections, attribution error); cautious conclusion. 7 pages including references.
+- RESEARCH_LOG: E104 (SHA-256 of the raw evidence archive).
+- Draft 3.3 (5 Dec 2026), after reviewing a published departmental paper for format: author block set up in the Vel Tech format with four placeholder slots (names and e-mails to be added by the authors; layout already accounts for them); frozen configuration moved from prose into Table I (values from FREEZE_MANIFEST and pom.xml); "Contributions" made a subsection; to stay within 6 pages, the catalogue examples, the subject/validation description (now pointing to the reproducibility subsection), the nocodb reasons in Results (same), the Benchmarks paragraph, the contribution items, one Discussion paragraph and the abstract's first sentence were shortened. No result, number, limitation or disclosure removed.
+- Draft 3.2 (5 Dec 2026), 6-page limit set by the owner: candidate-funnel figure removed and its exploratory stages added to Table III; pipeline figure made compact; case-study paragraph merged into "What the two detections are"; repeated passages in Discussion (reproducibility), Threats (gate figures) and Reviewer verdicts shortened. No content, number or disclosure removed. Now 6 pages including references.
+- Final corrections after the second co-author review: Table I header "Structurally valid tests"; Reliability states the recomputation was the project's own audit script, not an external researcher; nocodb sensitivity analysis labelled exploratory throughout (text and Table II); Table III caption and Table IV note state that C's two candidates are one test; Execution scope states that selected-suite counts differ between arms; OUTLINE page count (7) corrected.
+
 ### 2026-12-04 — Prior-art recheck and verified references (E103)
 
 **Changed**

@@ -3,7 +3,7 @@
 **Title (D66):** Evaluating Taxonomy-Guided Testing Strategies for LLM-Based REST API Defect Detection: A Controlled
 Empirical Study
 
-**Status:** first full draft in `paper/main.tex` (IEEEtran, conference). Every number carries a `% [source]` comment
+**Status:** draft 3 in `paper/main.tex` (IEEEtran, conference; 6 pages with references, the stated maximum), revised after the co-author review of 4 Dec 2026: cautious interpretation, four contributions, per-defect table, Fig. 3 (screening outcomes), reproducibility subsection, expanded threats. Every number carries a `% [source]` comment
 pointing to `docs/paper/RESULTS_AUDIT.md` (§n), a RESEARCH_LOG entry (E<n>) or a decision (D<n>). References are
 limited to works recorded in RESEARCH_LOG; all bibliographic data were verified on 4 Dec 2026 (E103).
 
@@ -27,8 +27,9 @@ the results (version-differing tests, aggregated validity profile, d_z), always 
 
 **Figures/tables in the draft:** Table I (arms), Table II (scale per arm and project), Table III (defect accounting),
 Table IV (candidate funnel), Table V (RQ results), Table VI (descriptive quality and adherence), Fig. 1 (pipeline,
-TikZ), Fig. 2 (candidate funnel, `docs/paper/figures/fig_a_funnel.pdf`). Optional figures with data: RESULTS_AUDIT §10.3.
+TikZ), Fig. 2 (screening outcomes, `docs/paper/figures/fig_b_outcomes.pdf`); the candidate-funnel figure (Fig. A) was
+replaced by extra rows in Table III to meet the 6-page limit. Optional figures with data: RESULTS_AUDIT §10.3.
 
-**Open items before submission:** venue and page limit (owner decision 2; draft is 6 pages including references);
+**Open items before submission:** venue (owner decision 2, open); page limit: at most 6 pages (owner rule, 5 Dec 2026), draft 4 is 6 pages including references with four reserved author slots;
 authors and affiliations (decision 6); AI-use wording; supervisor/friend review. *Done 4 Dec 2026:* references verified
 and prior-art recheck recorded (E103).
