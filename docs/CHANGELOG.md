@@ -4,6 +4,12 @@ All notable changes to project documentation, decisions, design and code. Newest
 
 ## [Unreleased]
 
+### 2026-12-07 — Third annotator confirmed
+
+**Changed**
+- `followup/protocol/SEPARATION_AUDIT.md`: item 4 DONE (third annotator Z; written confirmation received and kept by the owner, not committed).
+- DECISIONS: D71 added. PROJECT_STATUS updated. Not changed: protocol, guide, RESEARCH_LOG (no new evidence), EXPERIMENT_PROTOCOL, ARCHITECTURE, README.
+
 ### 2026-12-07 — Annotation guide v1.1; separation-audit item 1 closed
 
 **Changed**
