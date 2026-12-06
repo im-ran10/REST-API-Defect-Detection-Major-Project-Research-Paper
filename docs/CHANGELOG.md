@@ -4,6 +4,26 @@ All notable changes to project documentation, decisions, design and code. Newest
 
 ## [Unreleased]
 
+### 2026-12-07 — Follow-up protocol freeze (owner-delegated review)
+
+**Changed**
+- `followup/protocol/PROTOCOL.md`: Revision 9.1 FROZEN; changes marked [Freeze review]: freeze-review status line; the file governs from the freeze; S2 wording in §2.4 aligned with example g2; third-annotator fallback (§2.6, §6.1); development frame = Dolibarr Day-5 run (§3); sampling seed 20261207 with streams and draw procedure (§6.2, §6.3 (7), §6.4); ledger bullet for the 7 Dec count (§9); go/no-go A met and limitation wording (§10).
+- `followup/guide/ANNOTATION_GUIDE_v1.md`: frozen; step 3 S2 wording aligned with the S2 definition and example g2 (leak scan rerun: 0 hits).
+- `followup/protocol/DAY1_RECORD.md`: approved; audit-file row corrected (8 keys, not 9; union 250 unchanged); §6 items resolved.
+- `followup/protocol/FDR_FIDELITY.md`, `SEPARATION_AUDIT.md`: approved / frozen status; new guide hash; third-annotator deadline and fallback.
+- DECISIONS: D68 PROPOSED → PROVISIONAL; D69 (owner-delegated freeze decisions) added. RESEARCH_LOG: E108 (freeze review); ledger row (7 Dec aggregate count). PROJECT_STATUS updated.
+- Not changed: EXPERIMENT_PROTOCOL (frozen experiment), ARCHITECTURE, README.
+- Committed by Claude in a clean clone (owner's request, 7 Dec 2026, 01:22 IST); tag `followup-protocol-v1`. Claude's push was refused by the session proxy (HTTP 403, not retried); the owner pushes from WSL via a git bundle. Key files (`frame_units.txt`, `exclusions.txt`, `exclusion_sources.txt`) not committed (git-ignored; fingerprints only).
+
+### 2026-12-06 — Follow-up study Day 1 (uncommitted; awaiting owner review)
+
+**Added (branch `followup-diagnosis`, new folder `followup/`)**
+- `followup/analysis/frame_verify.py`: frame verification and exclusion audit over the held-out archive (aggregates only). Outputs in `followup/analysis/out/`: `frame_summary.json` (aggregates); `frame_units.txt` and `exclusions.txt` (keys; to stay out of git).
+- `followup/analysis/guide_leak_scan.py`: separation-audit scan of the annotation guide.
+- `followup/analysis/power/` (`simlib.py` unchanged; `sim4.py`; `null_check.py`; `sim4_results.txt`, `null_check_results.txt`): power rerun with the verified N_h and 10,000 permutations, and the declared type-I check.
+- `followup/protocol/PROTOCOL.md` (Revision 9.1 = Revision 9 + Day-1 results), `DAY1_RECORD.md`, `FDR_FIDELITY.md`, `SEPARATION_AUDIT.md`; `followup/guide/ANNOTATION_GUIDE_v1.md`.
+- RESEARCH_LOG: E107; two contamination-ledger rows (follow-up design exposure; Day-1 scripts). DECISIONS: D68 (PROPOSED). PROJECT_STATUS updated. EXPERIMENT_PROTOCOL: not changed (the frozen experiment's protocol; the follow-up has its own protocol in `followup/protocol/`).
+
 ### 2026-12-06 — Paper draft 4 committed; follow-up study approved (D67)
 
 **Changed**

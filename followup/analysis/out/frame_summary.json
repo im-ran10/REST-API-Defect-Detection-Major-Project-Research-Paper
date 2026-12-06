@@ -1,0 +1,55 @@
+{
+ "nocodb": {
+  "N": 820,
+  "alloc": {
+   "2xx3xx": 11,
+   "404": 6,
+   "field_missing": 24,
+   "other4xx": 18,
+   "rare": 3,
+   "schema": 6,
+   "value": 22
+  },
+  "frame": {
+   "2xx3xx": 92,
+   "404": 35,
+   "field_missing": 253,
+   "other4xx": 176,
+   "rare": 6,
+   "schema": 33,
+   "value": 225
+  },
+  "rare": {
+   "401_403": 5,
+   "SETUP_ERROR": 1
+  }
+ },
+ "podman": {
+  "N": 1310,
+  "alloc": {
+   "2xx3xx": 13,
+   "404": 31,
+   "5xx": 22,
+   "SETUP_ERROR": 17,
+   "field_missing": 33,
+   "other4xx": 7,
+   "rare": 4,
+   "schema": 6,
+   "value": 17
+  },
+  "frame": {
+   "2xx3xx": 108,
+   "404": 295,
+   "5xx": 200,
+   "SETUP_ERROR": 152,
+   "field_missing": 323,
+   "other4xx": 39,
+   "rare": 9,
+   "schema": 38,
+   "value": 146
+  },
+  "rare": {
+   "header": 9
+  }
+ }
+}

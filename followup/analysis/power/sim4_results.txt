@@ -1,0 +1,42 @@
+# sim4.py Day-1 rerun (sim4.py sha256 73f43568...; simlib.py 2d0e6f93...; frame_summary.json 03e5206f...)
+# part 1 = jobs 0-9 (run interrupted by the session), part 2 = jobs 10-33 rerun with the same per-job seeds
+frames {"podman": {"2xx3xx": 108, "404": 295, "5xx": 200, "SETUP": 152, "field_missing": 323, "other4xx": 39, "rare": 9, "schema": 38, "value": 146}, "nocodb": {"2xx3xx": 92, "404": 35, "field_missing": 253, "other4xx": 176, "rare": 6, "schema": 33, "value": 225}}
+allocation {"podman": {"2xx3xx": 13, "404": 31, "5xx": 22, "SETUP": 17, "field_missing": 33, "other4xx": 7, "rare": 4, "schema": 6, "value": 17}, "nocodb": {"2xx3xx": 11, "404": 6, "field_missing": 24, "other4xx": 18, "rare": 3, "schema": 6, "value": 22}}
+pooled sum_w 2130.0 | Podman share of pooled weight 0.615 | Podman share of sample 0.625
+equivalence H2 uniform a1=0.7: IDENTICAL
+equivalence H1 collapse a1=0.75: IDENTICAL
+equivalence H1 concentrated a1=0.7: IDENTICAL
+MAIN H2 uniform      acc 0.60->0.60 | est dF1(pooled,w)=-0.000 | eval n=204 | pooled_w a.025 0.030 [0.025,0.035] a.05 0.052 [0.046,0.058] | pooled_unw a.025 0.027 [0.023,0.032] | podman_w a.05 0.049 [0.043,0.055] | nocodb_w a.05 0.052 [0.046,0.058] | job 0 141s
+MAIN H2 uniform      acc 0.60->0.65 | est dF1(pooled,w)=+0.048 | eval n=204 | pooled_w a.025 0.236 [0.224,0.248] a.05 0.328 [0.315,0.341] | pooled_unw a.025 0.242 [0.231,0.254] | podman_w a.05 0.228 [0.216,0.239] | nocodb_w a.05 0.142 [0.133,0.152] | job 1 135s
+MAIN H2 uniform      acc 0.60->0.70 | est dF1(pooled,w)=+0.099 | eval n=204 | pooled_w a.025 0.698 [0.685,0.710] a.05 0.783 [0.772,0.794] | pooled_unw a.025 0.718 [0.705,0.730] | podman_w a.05 0.600 [0.586,0.613] | nocodb_w a.05 0.357 [0.343,0.370] | job 2 151s
+MAIN H2 uniform      acc 0.60->0.75 | est dF1(pooled,w)=+0.151 | eval n=204 | pooled_w a.025 0.937 [0.930,0.944] a.05 0.963 [0.957,0.968] | pooled_unw a.025 0.942 [0.935,0.948] | podman_w a.05 0.860 [0.851,0.870] | nocodb_w a.05 0.589 [0.575,0.602] | job 3 158s
+MAIN H2 uniform      acc 0.60->0.80 | est dF1(pooled,w)=+0.207 | eval n=204 | pooled_w a.025 0.991 [0.988,0.993] a.05 0.995 [0.993,0.997] | pooled_unw a.025 0.992 [0.989,0.994] | podman_w a.05 0.965 [0.959,0.969] | nocodb_w a.05 0.797 [0.785,0.808] | job 4 169s
+MAIN H2 concentrated acc 0.60->0.70 | est dF1(pooled,w)=+0.068 | eval n=204 | pooled_w a.025 0.469 [0.455,0.483] a.05 0.572 [0.559,0.586] | pooled_unw a.025 0.475 [0.461,0.489] | podman_w a.05 0.363 [0.350,0.376] | nocodb_w a.05 0.311 [0.299,0.324] | job 5 158s
+MAIN H2 concentrated acc 0.60->0.75 | est dF1(pooled,w)=+0.104 | eval n=204 | pooled_w a.025 0.785 [0.774,0.797] a.05 0.853 [0.843,0.863] | pooled_unw a.025 0.788 [0.776,0.799] | podman_w a.05 0.622 [0.609,0.636] | nocodb_w a.05 0.531 [0.518,0.545] | job 6 149s
+MAIN H2 collapse     acc 0.60->0.70 | est dF1(pooled,w)=+0.101 | eval n=204 | pooled_w a.025 0.567 [0.553,0.581] a.05 0.677 [0.664,0.690] | pooled_unw a.025 0.584 [0.570,0.598] | podman_w a.05 0.517 [0.503,0.531] | nocodb_w a.05 0.311 [0.298,0.324] | job 7 155s
+MAIN H2 collapse     acc 0.60->0.75 | est dF1(pooled,w)=+0.152 | eval n=204 | pooled_w a.025 0.860 [0.851,0.870] a.05 0.912 [0.903,0.919] | pooled_unw a.025 0.877 [0.868,0.886] | podman_w a.05 0.798 [0.786,0.809] | nocodb_w a.05 0.534 [0.521,0.548] | job 8 146s
+MAIN H1 uniform      acc 0.60->0.60 | est dF1(pooled,w)=-0.000 | eval n=204 | pooled_w a.025 0.025 [0.021,0.030] a.05 0.049 [0.043,0.055] | pooled_unw a.025 0.025 [0.021,0.030] | podman_w a.05 0.048 [0.042,0.054] | nocodb_w a.05 0.046 [0.041,0.052] | job 9 152s
+MAIN H1 uniform      acc 0.60->0.65 | est dF1(pooled,w)=+0.046 | eval n=204 | pooled_w a.025 0.203 [0.192,0.214] a.05 0.291 [0.278,0.304] | pooled_unw a.025 0.213 [0.202,0.225] | podman_w a.05 0.197 [0.187,0.209] | nocodb_w a.05 0.131 [0.122,0.140] | job 10 137s
+MAIN H1 uniform      acc 0.60->0.70 | est dF1(pooled,w)=+0.094 | eval n=204 | pooled_w a.025 0.618 [0.604,0.631] a.05 0.716 [0.704,0.729] | pooled_unw a.025 0.632 [0.618,0.645] | podman_w a.05 0.517 [0.504,0.531] | nocodb_w a.05 0.307 [0.295,0.320] | job 11 135s
+MAIN H1 uniform      acc 0.60->0.75 | est dF1(pooled,w)=+0.146 | eval n=204 | pooled_w a.025 0.902 [0.893,0.910] a.05 0.940 [0.933,0.946] | pooled_unw a.025 0.910 [0.902,0.918] | podman_w a.05 0.796 [0.785,0.807] | nocodb_w a.05 0.532 [0.518,0.546] | job 12 144s
+MAIN H1 uniform      acc 0.60->0.80 | est dF1(pooled,w)=+0.204 | eval n=204 | pooled_w a.025 0.983 [0.979,0.986] a.05 0.990 [0.987,0.993] | pooled_unw a.025 0.984 [0.980,0.987] | podman_w a.05 0.939 [0.932,0.945] | nocodb_w a.05 0.730 [0.718,0.743] | job 13 147s
+MAIN H1 concentrated acc 0.60->0.70 | est dF1(pooled,w)=+0.055 | eval n=204 | pooled_w a.025 0.351 [0.337,0.364] a.05 0.442 [0.428,0.456] | pooled_unw a.025 0.340 [0.327,0.354] | podman_w a.05 0.291 [0.279,0.304] | nocodb_w a.05 0.205 [0.194,0.216] | job 14 151s
+MAIN H1 concentrated acc 0.60->0.75 | est dF1(pooled,w)=+0.087 | eval n=204 | pooled_w a.025 0.646 [0.632,0.659] a.05 0.733 [0.720,0.745] | pooled_unw a.025 0.638 [0.624,0.651] | podman_w a.05 0.517 [0.503,0.530] | nocodb_w a.05 0.368 [0.355,0.381] | job 15 150s
+MAIN H1 collapse     acc 0.60->0.70 | est dF1(pooled,w)=+0.100 | eval n=204 | pooled_w a.025 0.413 [0.399,0.426] a.05 0.526 [0.512,0.539] | pooled_unw a.025 0.445 [0.431,0.459] | podman_w a.05 0.369 [0.356,0.382] | nocodb_w a.05 0.244 [0.232,0.256] | job 16 145s
+MAIN H1 collapse     acc 0.60->0.75 | est dF1(pooled,w)=+0.154 | eval n=204 | pooled_w a.025 0.734 [0.722,0.746] a.05 0.819 [0.808,0.830] | pooled_unw a.025 0.765 [0.753,0.777] | podman_w a.05 0.619 [0.605,0.632] | nocodb_w a.05 0.410 [0.397,0.424] | job 17 144s
+GRID H2 U=0.25     dAcc=0.10 est_dF1=+0.098 eval_n=180 pooled_w a.025=0.631 [0.618,0.644] a.05=0.728 | job 18 36s
+GRID H2 U=0.25     dAcc=0.15 est_dF1=+0.152 eval_n=180 pooled_w a.025=0.912 [0.904,0.920] a.05=0.946 | job 19 41s
+GRID H2 flattened  dAcc=0.10 est_dF1=+0.100 eval_n=204 pooled_w a.025=0.765 [0.753,0.777] a.05=0.846 | job 20 44s
+GRID H2 flattened  dAcc=0.15 est_dF1=+0.154 eval_n=204 pooled_w a.025=0.973 [0.968,0.977] a.05=0.987 | job 21 44s
+GRID H2 a0=0.50    dAcc=0.10 est_dF1=+0.093 eval_n=204 pooled_w a.025=0.756 [0.744,0.768] a.05=0.833 | job 22 42s
+GRID H2 a0=0.50    dAcc=0.15 est_dF1=+0.139 eval_n=204 pooled_w a.025=0.958 [0.952,0.963] a.05=0.976 | job 23 40s
+GRID H2 a0=0.70    dAcc=0.10 est_dF1=+0.108 eval_n=204 pooled_w a.025=0.645 [0.631,0.658] a.05=0.736 | job 24 44s
+GRID H2 a0=0.70    dAcc=0.15 est_dF1=+0.169 eval_n=204 pooled_w a.025=0.915 [0.907,0.922] a.05=0.948 | job 25 42s
+GRID H1 U=0.25     dAcc=0.10 est_dF1=+0.093 eval_n=180 pooled_w a.025=0.553 [0.539,0.567] a.05=0.648 | job 26 43s
+GRID H1 U=0.25     dAcc=0.15 est_dF1=+0.146 eval_n=180 pooled_w a.025=0.854 [0.844,0.864] a.05=0.904 | job 27 38s
+GRID H1 flattened  dAcc=0.10 est_dF1=+0.103 eval_n=204 pooled_w a.025=0.737 [0.725,0.749] a.05=0.823 | job 28 51s
+GRID H1 flattened  dAcc=0.15 est_dF1=+0.156 eval_n=204 pooled_w a.025=0.960 [0.954,0.965] a.05=0.979 | job 29 48s
+GRID H1 a0=0.50    dAcc=0.10 est_dF1=+0.083 eval_n=204 pooled_w a.025=0.644 [0.631,0.658] a.05=0.742 | job 30 49s
+GRID H1 a0=0.50    dAcc=0.15 est_dF1=+0.129 eval_n=204 pooled_w a.025=0.915 [0.907,0.922] a.05=0.948 | job 31 49s
+GRID H1 a0=0.70    dAcc=0.10 est_dF1=+0.111 eval_n=204 pooled_w a.025=0.608 [0.595,0.622] a.05=0.705 | job 32 50s
+GRID H1 a0=0.70    dAcc=0.15 est_dF1=+0.174 eval_n=204 pooled_w a.025=0.885 [0.876,0.894] a.05=0.934 | job 33 53s
