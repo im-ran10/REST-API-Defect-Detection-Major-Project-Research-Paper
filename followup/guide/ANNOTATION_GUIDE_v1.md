@@ -1,6 +1,6 @@
 # Annotation guide v1: why did this generated API test fail?
 
-**Status: v1, FROZEN with the follow-up protocol (7 Dec 2026; one wording fix at the freeze review, in step 3, to match the S2 definition and example g2). Guide v2 may follow only from disagreements on development (Dolibarr) items.**
+**Status: v1.1, FROZEN (7 Dec 2026).** v1 was frozen with the follow-up protocol (one wording fix at the freeze review, in step 3, to match the S2 definition and example g2). v1.1 changes only the wording of example b2, before any labelling (D70); no label changes. Guide v2 may follow only from disagreements on development (Dolibarr) items.
 
 ## 1. Your task
 
@@ -129,7 +129,7 @@ At consensus (after both annotators' labels are frozen) you also record the **ke
 | a2 | `POST /orders {"item":"pen","qty":2}` → 201 `{"id":7,"status":"open"}`; marked: `$.orderId exists` | **A2** | No request defect; the response conforms; `orderId` is not documented. Not R, not S1. |
 | a3 | `GET /orders/999` (never created, not in the starting state) → 404; marked: status equals 200 | **R1** | Step 2(c). |
 | b1 | order 7 created; `GET /orders/7` → `{"id":7}`; marked: `$.status exists` | **S1** | A documented required field is absent. No defect claim (the API may omit empty fields). |
-| b2 | order 7 → `{"id":7,"status":"open"}`; marked: `$.status equals "paid"`; "paid" appears nowhere in the test | **A3** | The response conforms and is consistent; the expected value has no basis. |
+| b2 | order 7 created; no step changes it; `GET /orders/7` → `{"id":7,"status":"open"}`; marked: `$.status equals "paid"` | **A3** | The response conforms and is consistent; nothing in the execution record gives a reason to expect "paid" for this order. |
 | b3 | `GET /orders/7` → `"note": null`; marked: `$.note isType string` | **S1** + "spec likely inaccurate" | The specification says `note` is not nullable, as written. |
 | c1 | `POST /orders {"item":"pen","qty":"abc"}` → 500 `ParseFloat: parsing "abc"` | **R3a** + "5xx for client error" | Step 2(a)+(b). |
 | c2 | `GET /orders` fully recorded, no parameters → 500, empty body | **S2** | No request-defect evidence; not U (the request can be judged). |

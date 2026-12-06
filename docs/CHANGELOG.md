@@ -4,6 +4,14 @@ All notable changes to project documentation, decisions, design and code. Newest
 
 ## [Unreleased]
 
+### 2026-12-07 — Annotation guide v1.1; separation-audit item 1 closed
+
+**Changed**
+- `followup/guide/ANNOTATION_GUIDE_v1.md` → v1.1: example b2 reworded to the meaning of A3 (no literal-search cue); label unchanged; leak scan 0 hits.
+- `followup/protocol/SEPARATION_AUDIT.md`: item 1 DONE (owner's decision after two independent AI leak checks).
+- DECISIONS: D70 added. RESEARCH_LOG: E109 (both checks, resolution, five clarity points for the Day-3 review). PROJECT_STATUS updated (third annotator agreed; confirmation pending).
+- Not changed: protocol (§2.5 keeps the v1 example wording for history), EXPERIMENT_PROTOCOL, ARCHITECTURE, README.
+
 ### 2026-12-07 — Follow-up protocol freeze (owner-delegated review)
 
 **Changed**
