@@ -131,3 +131,7 @@ The weakest case is the concentrated advantage.
   - Frame verification passed and the simulation rerun is recorded (§5).
 - Owner review of: this record, `PROTOCOL.md` (Rev. 9.1), `../guide/ANNOTATION_GUIDE_v1.md`, `SEPARATION_AUDIT.md`, the ledger entry, and the commit policy for the key files (recommendation: commit fingerprints and aggregates only; keep `frame_units.txt` and `exclusions.txt` with the held-out evidence).
 - Step 7 (frame, exclusion list, allocation and seed frozen by fingerprint): the **sampling seed is not yet chosen**. Recommendation: fix it in the freeze commit before any sample is drawn.
+
+## Annotation (7 Dec 2026; appended, nothing above changed)
+
+Section 6 (list of what remains) says the Dolibarr Day-5 run "is already in the repository". Precisely: the path `system/runs/dev-dolibarr/exec-day5.jsonl` exists on the owner's machine, but `runs/` is git-ignored, so the file is **not on GitHub**. A copy used for the Day-2 draw has SHA-256 `3c7be2f47be84f2e5403b9c78cb50457f88597bb59f9ca7304e6c5e4c9acd9e0` (3,799,565 bytes). See RESEARCH_LOG E111.

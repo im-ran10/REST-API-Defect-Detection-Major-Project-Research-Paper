@@ -109,6 +109,7 @@ docs/proposals/              dated, immutable reasoning documents (never edited 
 analysis/benchmark_audit/    researcher-side scripts; may read ground truth; system code must never import them
 system/                      system-side Java code (Maven, Java 21); currently the Phase 1 probe; never reads ground truth
 scripts/                     deployment helper scripts (e.g. Dolibarr unattended setup); never read benchmark ground truth
+followup/                    follow-up diagnosis study (D67): protocol, guide, analysis scripts; researcher-side; key and sheet files are git-ignored
 ```
 
 ## Source of truth

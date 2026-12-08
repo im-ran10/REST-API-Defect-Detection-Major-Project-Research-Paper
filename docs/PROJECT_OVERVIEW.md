@@ -93,6 +93,10 @@ The current hypothesis is a deliberate narrowing of an earlier broad "agentic, c
 
 Prevent hidden-label leakage (D0.6, D5); keep baseline and proposed budgets comparable; validate every detection; separate measured results from assumptions; never invent results; verify papers and benchmark statistics against primary sources. The binding version of these rules is in [CLAUDE.md](../CLAUDE.md).
 
+## Follow-up study (D67, 6 Dec 2026)
+
+A separate study, not a change of the research direction: after the frozen experiment, it asks whether evidence-guided diagnosis can explain why LLM-generated REST API tests fail on a working API version. Its protocol, guide and scripts are in `followup/` (protocol Rev. 9.1 frozen at tag `followup-protocol-v1`). The frozen main experiment and its results are unchanged.
+
 ## Where things are
 
 | Need | File |
@@ -103,3 +107,4 @@ Prevent hidden-label leakage (D0.6, D5); keep baseline and proposed budgets comp
 | Design (provisional) | [ARCHITECTURE.md](ARCHITECTURE.md) |
 | Experiment design (draft) | [EXPERIMENT_PROTOCOL.md](EXPERIMENT_PROTOCOL.md) |
 | History of changes | [CHANGELOG.md](CHANGELOG.md) |
+| Follow-up study protocol, guide, scripts | `followup/` |

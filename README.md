@@ -10,6 +10,8 @@ Final-year B.Tech IT major project and intended IEEE conference paper.
 
 ## Current status
 
+**7 Dec 2026.** The main experiment (three arms, Podman and nocodb held-out) is complete and frozen (tag `freeze-v1`); paper draft 4 is in `paper/`. A separate follow-up study on diagnosing failures of LLM-generated tests (D67) has a frozen protocol (tag `followup-protocol-v1`) and is on Day 2; see `docs/PROJECT_STATUS.md` and `followup/`. *Earlier status (16 Nov 2026), kept for history:*
+
 **Methodology provisionally approved (16 Nov 2026); Phase 1 (environment and feasibility checks) is in progress.** One defect of each development project has been reproduced locally (restcountries#235, dolibarr#23179). There is no application code yet and **no experimental results**. The novelty of the approach has **not** been established. See [docs/PROJECT_STATUS.md](docs/PROJECT_STATUS.md) for exactly what is and is not done.
 
 ## Approach (provisional)
@@ -191,6 +193,7 @@ The key is read from the environment variable named by `--auth-env`, sent as a h
 | [docs/EXPERIMENT_PROTOCOL.md](docs/EXPERIMENT_PROTOCOL.md) | Experiment design, frozen at `freeze-v1`; post-freeze changes in §14 |
 | [docs/CHANGELOG.md](docs/CHANGELOG.md) | Dated history of changes |
 | [docs/paper/RESULTS_AUDIT.md](docs/paper/RESULTS_AUDIT.md) | Consolidated, independently audited held-out results (E102) |
+| [followup/](followup/) | Follow-up diagnosis study: `protocol/` (frozen Rev. 9.1), `guide/` (annotation guide), `analysis/` (scripts; tests: `cd followup/analysis && python3 -m unittest test_evidence test_exclusion_check`, needs `numpy`). Key files and sheets are git-ignored |
 | [paper/](paper/) | IEEE paper draft (`main.tex`, `refs.bib`, `OUTLINE.md`); build: `cd paper && latexmk -pdf main.tex` (needs `texlive-publishers`) |
 
 ## Repository conventions

@@ -4,6 +4,39 @@ All notable changes to project documentation, decisions, design and code. Newest
 
 ## [Unreleased]
 
+### 2026-12-08 — WSL verification complete (E112, E113)
+
+**Fixed**
+- `exclusion_check.py`: wrong key-format assumption in the two named-test checks (found by the owner's WSL run); added a format control and a negative test; closed unclosed files. 33 tests.
+
+**Changed**
+- Sheet starting-state line now ends with the same-suite sentence (owner-approved, D72 (6)); D72 promoted to PROVISIONAL. Trial sheet-set fingerprint of the 40 development sheets with original titles: `92e865be8d77863350a90842f0edcbbccb9bd2e0a74050d1ba31f947b7568c71`.
+- Documentation: RESEARCH_LOG E112, E113; DECISIONS D72 part (5); PROJECT_STATUS next task; annotator roles recorded (owner = annotator 1, friend = annotator 2).
+- Not changed: protocol, guide, frozen experiment. Nothing committed.
+
+### 2026-12-07 (evening) — Owner decisions, documentation audit fixes, title masking, exclusion checker
+
+**Added**
+- `mask_title` / `catalogue_terms` in `followup/analysis/evidence.py` and `--mask-titles` in `build_sheets.py` (default OFF; every change logged); `followup/analysis/exclusion_check.py` and tests (32 tests in total).
+- DECISIONS D73 (titles), D74 (working copy); D72 amended. RESEARCH_LOG E111.
+
+**Changed (documentation only; no protocol, guide, frozen-experiment or result change)**
+- PROJECT_STATUS: new block "Where things stand (7 Dec 2026)"; the three 22–23 Nov blocks relabelled as historical (text kept); next task updated.
+- README (current status, `followup/` row, test command), CLAUDE.md (file map: `followup/`), PROJECT_OVERVIEW (follow-up paragraph, file row).
+- `followup/protocol/DAY1_RECORD.md`: dated annotation appended (the Day-5 run is not on GitHub); nothing above it changed.
+- DECISIONS §5 status log: D72, D73, D74 rows.
+- Not changed: PROTOCOL, guide, SEPARATION_AUDIT, EXPERIMENT_PROTOCOL, ARCHITECTURE. Nothing committed.
+
+### 2026-12-07 — Follow-up Day 2: development sampler, whitelist extractor/renderer, leak scan
+
+**Added**
+- `followup/analysis/evidence.py` (σ, anchor, whitelist extractor, renderer, leak scan), `dev_sampler.py`, `build_sheets.py`, `test_evidence.py` (23 tests, all pass).
+- Development sample of 40 Dolibarr items drawn once (stream 2); fingerprints in RESEARCH_LOG E110. Key and sheet files stay out of git (`followup/analysis/out/`).
+
+**Changed**
+- DECISIONS D72 (PROPOSED), RESEARCH_LOG E110, PROJECT_STATUS updated. SEPARATION_AUDIT items 2 and 5: tooling exists, not ticked (they apply to the issued sheets).
+- Not changed: protocol, guide, EXPERIMENT_PROTOCOL, ARCHITECTURE, README.
+
 ### 2026-12-07 — Third annotator confirmed
 
 **Changed**

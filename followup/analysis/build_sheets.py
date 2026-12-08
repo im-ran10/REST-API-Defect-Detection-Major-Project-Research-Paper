@@ -1,0 +1,67 @@
+"""Follow-up study, Day 2 step 2: build anonymised annotation sheets from a frozen sample (protocol 6.4).
+
+Opaque 4-digit IDs and the item order come from numpy default_rng([seed, 4]) (IDs first, then one order permutation
+per project). The private key file (ID -> unit key, stratum) is written to <out>/private/ and is for the data
+controller only. Sheets contain only whitelisted fields (evidence.py). A leak scan runs over every sheet; hits are
+reported and the script exits 1 so they are resolved before issue.
+
+Usage: python3 build_sheets.py <exec-day5.jsonl> <sample_keys.txt> --out <dir> [--project Dolibarr] [--seed 20261207]
+                               [--catalogues <system/src/main/resources/catalogues>] [--mask-titles]
+
+--mask-titles (default OFF; requires --catalogues) replaces catalogue entry names in titles by a placeholder and writes every
+change to <out>/private/title_mask_log.tsv. Development sheets use the original titles (owner decision, 7 Dec 2026).
+"""
+import argparse, os, sys
+import numpy as np
+from evidence import (load_first_episodes, frame_strata, build_item, render_sheet, leak_scan, whitelist_fingerprint, sha_lines,
+                      catalogue_terms, mask_title)
+
+
+def assign_ids(keys, seed):
+    """Deterministic opaque IDs and order (stream 4). keys: sorted list of unit keys of ONE project."""
+    rng = np.random.default_rng([seed, 4])
+    ids = [int(x) for x in rng.permutation(np.arange(1000, 10000))[:len(keys)]]
+    order = [int(x) for x in rng.permutation(len(keys))]
+    return {k: f'S{i}' for k, i in zip(keys, ids)}, [keys[i] for i in order]
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('exec_jsonl'); ap.add_argument('sample_keys'); ap.add_argument('--out', required=True)
+    ap.add_argument('--project', default='Dolibarr'); ap.add_argument('--seed', type=int, default=20261207)
+    ap.add_argument('--catalogues'); ap.add_argument('--mask-titles', action='store_true')
+    a = ap.parse_args()
+    keys = sorted((l.rstrip('\n') for l in open(a.sample_keys, encoding='utf-8') if l.strip()), key=lambda k: k.encode('utf-8'))
+    first = load_first_episodes(a.exec_jsonl)
+    missing = [k for k in keys if k not in first]
+    if missing: sys.exit(f'{len(missing)} sample keys not in the run file')
+    strata_of = frame_strata(first)
+    if a.mask_titles and not a.catalogues: sys.exit('--mask-titles needs --catalogues')
+    terms = catalogue_terms(a.catalogues) if a.mask_titles else None
+    mask_log = []
+    idmap, order = assign_ids(keys, a.seed)
+    os.makedirs(os.path.join(a.out, 'sheets'), exist_ok=True); os.makedirs(os.path.join(a.out, 'private'), exist_ok=True)
+    report, total = [], 0
+    for pos, k in enumerate(order, 1):
+        ctx, t = first[k]
+        if terms:
+            m, hit = mask_title(t.get('title', ''), terms)
+            if hit: mask_log.append(f'{idmap[k]}\t{t.get("title")}\t{m}\t{";".join(hit)}')
+        sheet = render_sheet(idmap[k], build_item(ctx, t, mask_terms=terms), project_label=a.project)
+        open(os.path.join(a.out, 'sheets', f'{idmap[k]}.md'), 'w', encoding='utf-8').write(sheet)
+        for name, m, c in leak_scan(sheet, a.catalogues):
+            report.append(f'{idmap[k]}\t{name}\t{m!r}\t...{c}...'); total += 1
+    open(os.path.join(a.out, 'index.md'), 'w', encoding='utf-8').write('# Sheet order\n\n' + '\n'.join(f'{i}. {idmap[k]}' for i, k in enumerate(order, 1)) + '\n')
+    open(os.path.join(a.out, 'private', 'id_key.csv'), 'w', encoding='utf-8').write(
+        'position,sheet_id,unit_key,stratum\n' + '\n'.join(f'{i},{idmap[k]},"{k}",{strata_of[k]}' for i, k in enumerate(order, 1)) + '\n')
+    open(os.path.join(a.out, 'leak_scan_report.tsv'), 'w', encoding='utf-8').write('\n'.join(report) + ('\n' if report else ''))
+    if terms:
+        open(os.path.join(a.out, 'private', 'title_mask_log.tsv'), 'w', encoding='utf-8').write('sheet_id\toriginal\tmasked\tterms\n' + '\n'.join(mask_log) + '\n')
+        print('titles masked:', len(mask_log), 'of', len(order), '(see private/title_mask_log.tsv)')
+    print(f'sheets built: {len(order)} | leak-scan hits: {total} (see leak_scan_report.tsv)')
+    print('whitelist fingerprint:', whitelist_fingerprint())
+    print('sheet-set fingerprint (sheet files, ID order):', sha_lines([open(os.path.join(a.out, "sheets", f"{idmap[k]}.md"), encoding="utf-8").read() for k in order]))
+    sys.exit(1 if total else 0)
+
+if __name__ == '__main__':
+    main()
