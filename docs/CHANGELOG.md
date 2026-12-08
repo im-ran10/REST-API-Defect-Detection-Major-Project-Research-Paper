@@ -4,6 +4,15 @@ All notable changes to project documentation, decisions, design and code. Newest
 
 ## [Unreleased]
 
+### 2026-12-08 (evening) — Day-2 development sheets issued (E114)
+
+**Added**
+- 40 development annotation sheets, combined file, per-annotator label CSVs and annotator README delivered to `restdd-repo\followup\day2-dev-sheets\` (not committed to git: they are run outputs; the code that builds them is).
+
+**Changed**
+- Documentation: RESEARCH_LOG E114; PROJECT_STATUS (Day 2 row, next task). `de6bcd6` confirmed on GitHub.
+- Not changed: protocol, guide, frozen experiment, code.
+
 ### 2026-12-08 — WSL verification complete (E112, E113)
 
 **Fixed**
