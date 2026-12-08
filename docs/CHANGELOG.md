@@ -4,6 +4,27 @@ All notable changes to project documentation, decisions, design and code. Newest
 
 ## [Unreleased]
 
+### 2026-12-09 (later) — Guide v2 DRAFT revised after the friend's review (E116)
+
+**Added**
+- `followup/analysis/section4_leak_scan.py` (leak scan whose terms come only from the extracted protocol §4) and `test_section4_leak_scan.py` (3 tests; 44 in total pass).
+
+**Changed**
+- `ANNOTATION_GUIDE_v2.md` (still DRAFT, not issued): synthetic `GET /orders/{id}` path parameter typed; a5 rationale; setup-error wording in the expected-rejection rule (A2 only for "nothing found"; non-JSON body unprescribed); status line.
+- Documentation: RESEARCH_LOG E116; DECISIONS D75 amended (still PROPOSED).
+- Not changed: guide v1.1, protocol, examples b2 and b3, frozen experiment.
+
+### 2026-12-09 — Day-3 development agreement (E115); guide v2 proposed (D75)
+
+**Added**
+- `followup/analysis/agreement.py` (two-annotator raw agreement, Cohen's κ, Gwet's AC1, per-category specific agreement, prevalence and bias indices, bootstrap CIs; fine and coarse scales; `--aggregate-only` for held-out use) and `test_agreement.py` (7 tests).
+- `followup/labels/dev-v1.1/`: the two frozen pre-discussion development label files with `SHA256SUMS`; `followup/analysis/out/dev_agreement_v1.1.json`.
+- `followup/guide/ANNOTATION_GUIDE_v2.md`: **DRAFT, not issued** (D75 PROPOSED); leak scan 0 hits.
+
+**Changed**
+- Documentation: RESEARCH_LOG E115; DECISIONS D75 (PROPOSED); PROJECT_STATUS (stage, Day-3 row, next task).
+- Not changed: protocol, guide v1.1, frozen experiment, sheets.
+
 ### 2026-12-08 (evening) — Day-2 development sheets issued (E114)
 
 **Added**

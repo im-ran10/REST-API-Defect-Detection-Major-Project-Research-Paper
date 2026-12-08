@@ -1,0 +1,41 @@
+sheet_id,primary_label,confidence_1to3,ambiguous_with,u_reason,secondary_causes,flags,rationale,minutes
+S6690,R3b,3,,,,,Step 2(b): POST /recruitment/candidature 400 'ref field missing' identifies a missing required field; body also omits the documented request_data wrapper; so $.id cannot be extracted,6
+S2854,A1,2,,,,,No request defect: limit is a documented integer with no minimum; 404 'No task found' names no request element; nothing in spec supports expecting 400 (only 200 documented; silence),7
+S6738,R1,3,A1,,,,Step 2(b)/(c): DELETE /thirdparties/2/categories/789 -> 404 'category not found'; category 789 never established in test or starting state,5
+S2184,S1,2,R3b,,,possible undocumented constraint,"Body {request_data:[strings]} matches the documented proposalsCreateLinesModel exactly, yet 400 with uninformative message 'Bad Request: , Array' that identifies no element (step 3 rule)",8
+S3215,R1,2,A2,,,,"Step 2(b)/(c): order 999999 never created; 404 'Order not found' (as the test itself asserted) has no $.id, so extraction of orderId fails",6
+S7348,A2,3,,,,,GET /invoices returns a top-level array (spec 200 = array); request fine and response conforms; $.id at root of an array is unsupported,7
+S8274,S1,2,A2,,,spec likely inaccurate,Spec 200 for PUT /thirdparties/{id}/merge/{idtodelete} is an integer; API returned a thirdparty object containing $.id (step 3(a)); no body is documented so no request defect,9
+S4750,R3a,3,A1,,,,Step 2(a)+(b): path id 'invalid' contradicts documented integer; 400 'invalid value specified for `id`' identifies it,5
+S8720,R3a,2,A2,,,,"Step 2(a)+(b): page= (empty) contradicts documented integer; 400 message identifies `page`. Error text is at $.error.message not $.message, so A2 also fits",7
+S7510,S1,2,A3,,,spec likely inaccurate,"Step 3(a): spec 200 for DELETE /proposals/{id}/lines/{lineid} is integer; API returned a full proposal object, not an integer",8
+S5569,A1,2,S1,,,,"No evidence line 999999 does not exist (no error, no setup step); 200 is a documented response, so expecting 404 is unsupported; S1 only if the line were shown absent",8
+S2820,R1,3,A2,,,,Step 2(b)/(c): PUT /partnershipapi/partnerships/123 -> 404 'Partnership not found'; partnership 123 never established,5
+S2648,A1,2,R2,,,,304 'Not Modified' is documented for POST /orders/{id}/validate; nothing in the record shows the request was defective or supports expecting 200,7
+S9234,E1,2,R3a,,,,Step 1: URL contains unresolved fixture placeholder {fixture.productId}; runner/fixture substitution failed and request was refused by injection protection,7
+S5365,R3b,2,A2,,,,"Step 2(a)+(b): step-2 body omits modulepart, documented as required; 400 '`modulepart` is required.' identifies it. Message is at $.error.message not $.message",8
+S3842,S1,3,,,,spec likely inaccurate,Step 3(a): spec 200 for DELETE /proposals/{id}/lines/{lineid} is integer; response is a proposal object ('body should be integer'),6
+S1522,A2,3,,,,,"POST /contacts 200 body is 5, an integer as the spec documents; $.id on an integer body is unsupported",8
+S3370,E1,2,R3a,,,,Step 1: URL contains unresolved fixture placeholders {fixture.invoiceId}/{fixture.lineId}; runner did not substitute them and the request was refused by injection protection,7
+S6089,R3b,2,A2,,,,Step 2(a)+(b): PUT /products/attributes/values/123 sent no body; request_data documented as required and 400 message identifies it. Expecting no Content-Type header is also unsupported,7
+S7730,R1,2,A3,,,,Step 2(b)/(c): GET /orders/ref/1 -> 404 'Order not found'; order ref 1 not established. Marked header charset difference is also evident normalisation,7
+S3624,R1,3,,,,,Step 2(b)/(c): GET /contracts/2/lines -> 404 'Contract not found'; contract 2 never established,5
+S7098,R3b,3,A1,,,,Step 2(a)+(b): no body sent though request_data is documented as required; 400 '`request_data` is required.' identifies it,6
+S7951,R3a,2,S1,,,,Step 2(a): path id '{invalid}' contradicts documented integer; request refused by injection protection (200 text/html),7
+S7355,R1,3,A1,,,,"Step 2(b)/(c): PUT /recruitment/candidature/2 -> 404 'candidature not found'; candidature 2 never established. Auth was default, so 401/403 not triggered",6
+S7574,R3a,2,E1,,,,Step 2(a): path ids 'strconv(123)'/'strconv(456)' contradict documented integers; injection protection returned non-JSON 200,8
+S4920,A3,3,,,,,GET /users/info 200 conforms; datec is a Unix timestamp and nothing in the record or spec supports expecting it to contain '2020',7
+S4944,A1,3,,,,,Spec documents idwarehouse with defaultValue -1 (so -1 is not invalid) and documents 304 for settodraft; expecting 400 is unsupported,7
+S1766,R1,3,,,,,Step 2(b)/(c): GET /members/thirdparty/barcode/2 -> 404 'thirdparty not found'; no thirdparty with barcode 2 established,6
+S5657,A2,3,,,,,"POST /contacts 200 body is 4, an integer as the spec documents; $.id on an integer body is unsupported",8
+S4717,R1,3,,,,,Step 2(b)/(c): DELETE /warehouses/1 -> 404 'warehouse not found'; warehouse 1 not established,5
+S7248,R1,3,,,,,Step 2(b)/(c): GET /supplierorders/12345 -> 404 'Supplier order not found'; order 12345 never established,5
+S9485,S1,3,,,,spec likely inaccurate,Step 3(a): spec 200 for GET /products/{id}/purchase_prices is type string; response is [] (array),6
+S1605,R1,3,,,,,Step 2(b)/(c): GET /subscriptions/1 -> 404 'Subscription not found'; subscription 1 not established,6
+S5703,R1,3,,,,,Step 2(b)/(c): DELETE /warehouses/1 -> 404 'warehouse not found'; warehouse 1 not established,5
+S6862,R3b,3,A1,,,,Step 2(b): 400 'Try to merge a thirdparty into itself' identifies id == idtodelete (2/2) as the invalid condition,6
+S4438,R3b,3,A1,,,,Step 2(a)+(b): no body though request_data is documented as required; 400 '`request_data` is required.' identifies it,6
+S8494,R1,2,S1,,,,Step 2(b): 404 'No extrafield found' identifies the missing condition; no adherent extrafields established in the record (params are documented and valid),8
+S8915,R1,2,A1,,,,"Step 2(b)/(c): step 2 GET /categories/1 -> 404 'category not found'; category 1 not established (step 1 400 was at validate stage, before lookup)",8
+S1061,R3a,3,A1,,,,Step 2(a)+(b): path id 'value' contradicts documented integer; 400 'invalid value specified for `id`' identifies it,5
+S9015,R1,3,,,"assertion 2 (responseSchema): 404 is not documented for DELETE /warehouses/{id}; spec silence, not S1",,Step 2(b)/(c): DELETE /warehouses/123 -> 404 'warehouse not found'; warehouse 123 never established,6

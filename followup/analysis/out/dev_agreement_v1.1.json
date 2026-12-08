@@ -1,0 +1,484 @@
+{
+ "files": {
+  "A": "labels_annotator1.xlsx",
+  "B": "labels_annotator2.csv"
+ },
+ "fine": {
+  "scale": "fine",
+  "n": 40,
+  "q": 13,
+  "raw": 0.875,
+  "kappa": 0.8460354118552733,
+  "ac1": 0.8659704576550414,
+  "ci95": {
+   "raw": [
+    0.775,
+    0.975
+   ],
+   "kappa": [
+    0.7109791768228986,
+    0.9665838218250133
+   ],
+   "ac1": [
+    0.7580844996098146,
+    0.9732270222990236
+   ]
+  },
+  "bootstrap_skipped": 0,
+  "per_category": [
+   {
+    "category": "R1",
+    "n_A": 13,
+    "n_B": 14,
+    "both": 13,
+    "specific_agreement": 0.9629629629629629,
+    "prevalence_index": 0.325,
+    "bias_index": 0.025
+   },
+   {
+    "category": "R3a",
+    "n_A": 7,
+    "n_B": 5,
+    "both": 5,
+    "specific_agreement": 0.8333333333333334,
+    "prevalence_index": 0.7,
+    "bias_index": 0.05
+   },
+   {
+    "category": "R3b",
+    "n_A": 4,
+    "n_B": 6,
+    "both": 4,
+    "specific_agreement": 0.8,
+    "prevalence_index": 0.75,
+    "bias_index": 0.05
+   },
+   {
+    "category": "A1",
+    "n_A": 4,
+    "n_B": 4,
+    "both": 4,
+    "specific_agreement": 1.0,
+    "prevalence_index": 0.8,
+    "bias_index": 0.0
+   },
+   {
+    "category": "A2",
+    "n_A": 6,
+    "n_B": 3,
+    "both": 3,
+    "specific_agreement": 0.6666666666666666,
+    "prevalence_index": 0.775,
+    "bias_index": 0.075
+   },
+   {
+    "category": "A3",
+    "n_A": 1,
+    "n_B": 1,
+    "both": 1,
+    "specific_agreement": 1.0,
+    "prevalence_index": 0.95,
+    "bias_index": 0.0
+   },
+   {
+    "category": "S1",
+    "n_A": 5,
+    "n_B": 5,
+    "both": 5,
+    "specific_agreement": 1.0,
+    "prevalence_index": 0.75,
+    "bias_index": 0.0
+   },
+   {
+    "category": "E1",
+    "n_A": 0,
+    "n_B": 2,
+    "both": 0,
+    "specific_agreement": 0.0,
+    "prevalence_index": 0.95,
+    "bias_index": 0.05
+   }
+  ],
+  "matrix": {
+   "rows_A": [
+    "R1",
+    "R2",
+    "R3a",
+    "R3b",
+    "R4",
+    "R5",
+    "A1",
+    "A2",
+    "A3",
+    "S1",
+    "S2",
+    "E1",
+    "U"
+   ],
+   "cols_B": [
+    "R1",
+    "R2",
+    "R3a",
+    "R3b",
+    "R4",
+    "R5",
+    "A1",
+    "A2",
+    "A3",
+    "S1",
+    "S2",
+    "E1",
+    "U"
+   ],
+   "counts": [
+    [
+     13,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     5,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     2,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     4,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     4,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     0,
+     0,
+     2,
+     0,
+     0,
+     0,
+     3,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     5,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  }
+ },
+ "coarse": {
+  "scale": "coarse",
+  "n": 40,
+  "q": 6,
+  "raw": 0.875,
+  "kappa": 0.774520856820744,
+  "ac1": 0.8594814866858709,
+  "ci95": {
+   "raw": [
+    0.775,
+    0.975
+   ],
+   "kappa": [
+    0.5631740023699308,
+    0.948051948051948
+   ],
+   "ac1": [
+    0.7425813371469432,
+    0.9718848400893249
+   ]
+  },
+  "bootstrap_skipped": 0,
+  "per_category": [
+   {
+    "category": "Request",
+    "n_A": 24,
+    "n_B": 25,
+    "both": 22,
+    "specific_agreement": 0.8979591836734694,
+    "prevalence_index": 0.225,
+    "bias_index": 0.025
+   },
+   {
+    "category": "Assertion",
+    "n_A": 11,
+    "n_B": 8,
+    "both": 8,
+    "specific_agreement": 0.8421052631578947,
+    "prevalence_index": 0.525,
+    "bias_index": 0.075
+   },
+   {
+    "category": "API",
+    "n_A": 5,
+    "n_B": 5,
+    "both": 5,
+    "specific_agreement": 1.0,
+    "prevalence_index": 0.75,
+    "bias_index": 0.0
+   },
+   {
+    "category": "Environment",
+    "n_A": 0,
+    "n_B": 2,
+    "both": 0,
+    "specific_agreement": 0.0,
+    "prevalence_index": 0.95,
+    "bias_index": 0.05
+   }
+  ],
+  "matrix": {
+   "rows_A": [
+    "Request",
+    "Assertion",
+    "API",
+    "Server",
+    "Environment",
+    "U"
+   ],
+   "cols_B": [
+    "Request",
+    "Assertion",
+    "API",
+    "Server",
+    "Environment",
+    "U"
+   ],
+   "counts": [
+    [
+     22,
+     0,
+     0,
+     0,
+     2,
+     0
+    ],
+    [
+     3,
+     8,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     5,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  }
+ },
+ "fine_soft_agreement": 1.0,
+ "annotator_A": {
+  "minutes_total": 270.0,
+  "minutes_median": 6.5,
+  "confidence_counts": {
+   "1": 4,
+   "2": 12,
+   "3": 24
+  },
+  "u_count": 0,
+  "ambiguous_with_count": 24
+ },
+ "annotator_B": {
+  "minutes_total": 264.0,
+  "minutes_median": 7.0,
+  "confidence_counts": {
+   "1": 0,
+   "2": 17,
+   "3": 23
+  },
+  "u_count": 0,
+  "ambiguous_with_count": 24
+ }
+}

@@ -1,8 +1,10 @@
 # Project Status
 
-**Last updated:** 8 Dec 2026 (Day 2 sheets issued; E114).
+**Last updated:** 9 Dec 2026 (Day 3 development agreement; E115, D75 PROPOSED).
 
 ## Current stage
+
+**9 Dec 2026, Day 3 (follow-up):** both development label files received and frozen by hash; **go/no-go B met on guide v1.1** (coarse κ .775, AC1 .859; fine κ .846, AC1 .866; 35/40 agree, E115). The 5 disagreements form two systematic patterns (expected rejection; placeholder text in the path). Guide v2 drafted with two clarifications (D75 PROPOSED, not issued); owner and friend decide between v2 + 20 fresh items and keeping v1.1. Consensus on the development items not yet held.
 
 **7 Dec 2026, Day 2 (follow-up):** development sample (40 Dolibarr items) drawn; extractor/renderer, sampler and leak scan built, 23 unit tests pass (E110, D72 PROPOSED). Development sheets are built but **not issued**: the leak scan flags 20 of 40 titles that contain a catalogue entry name (the disclosed title risk); owner decision needed. Development labelling not started. Key/sheet files are on Claude's workspace only, not in the repo.
 
@@ -60,6 +62,7 @@ No held-out labels exist; no annotation has started.
 | Main experiment (arms A, B, C; Podman and nocodb held-out) | **Complete and frozen** (tag `freeze-v1`); no Holm-significant RQ1/RQ2 result; Podman primary A 0, B 0, C 2 of 20 defects; nocodb none | E93–E101, D60–D66 |
 | Independent audit and paper | Audit: 0 numerical mismatches; paper draft 4 committed; title D66; author names and e-mails still to add | E102–E104, `5d8519e` |
 | Follow-up diagnosis study | Protocol Rev. 9.1 **frozen** (`5c3f80f`, tag `followup-protocol-v1`); guide v1.1; third annotator Z confirmed; Day 2: sheets issued, labelling pending | D67–D74, E107–E114 |
+| Follow-up Day 3 | Development labels frozen (hashes E115); agreement on v1.1: coarse κ .775, AC1 .859 → go/no-go B met; guide v2 drafted (D75 PROPOSED); consensus, fresh items (if v2), contract-check unit tests and FDR verification not started | D75, E115 |
 | Follow-up Day 2 | Development sample drawn (40 Dolibarr items); tools verified in WSL (E112, E113); commit `de6bcd6` on GitHub; 40 development sheets **built and delivered to `restdd-repo` (8 Dec 2026, E114)**; labelling by annotators 1 and 2 not yet started (start time TBD) | D72, D73, E110–E114 |
 | Working copy | WSL repo plus GitHub authoritative; `restdd-repo` and `REST API-major` are backups | D74 |
 
@@ -209,6 +212,8 @@ Handover §9 pre-implementation work:
 Paper sections (introduction, related work, approach, design, threats) are drafted in parallel on Days 1–8.
 
 ## Next task
+
+**9 Dec 2026 — Day 3 (E115, D75).** Agreement on the 40 development items with guide v1.1 meets go/no-go B. **Owner and friend decide D75:** adopt guide v2 (two clarifications; 20 fresh development items labelled by both on v2) or keep v1.1 and settle the two patterns at consensus. **Then:** consensus meeting on the 5 disagreements (and S8720 if v2), from the sheets only, key evidence recorded; Day-3 system work (contract checks + unit tests, protocol §4.6; FDR rules + verification, §5). **Risk to plan for:** at 6.2 min per item, 240 held-out items take ≈ 25 h per annotator (Days 5–8); any change to the held-out size is a protocol deviation and needs a recorded decision. Held-out title policy due by Day 4 (D73). Model: Opus 5.5, high, for consensus and guide; Sonnet 5.5, medium, for the contract-check code.
 
 **8 Dec 2026 (later) — Day 2 sheets issued (E114).** `de6bcd6` is on GitHub (owner pushed from WSL). The 40 development sheets (original titles, same-suite sentence; sheet-set fingerprint `92e865be…7c71`) were rebuilt from the committed code and delivered with `labels_annotator1.csv`, `labels_annotator2.csv`, a combined file and `README_ANNOTATORS.md` to `restdd-repo\followup\day2-dev-sheets\`. The leak scan reports 20 catalogue-name hits, all in titles (expected under D73 option C; the script exits 1 by design). **Open before labelling starts:** (1) owner to confirm that annotators have the exact Swagger file the Day-5 run used (the sheets link into it); (2) start time for annotators 1 and 2; (3) the id key (`private/id_key.csv`, shows strata) is **not** delivered; it stays with the data controller and is regenerable. **Next:** both annotators label with guide v1.1 and do not compare until both files are frozen; then Day 3 agreement review (five E109 points; κ or AC1 ≥ 0.5 after at most one revision). Model: Opus 5.5, high, for the agreement review.
 
