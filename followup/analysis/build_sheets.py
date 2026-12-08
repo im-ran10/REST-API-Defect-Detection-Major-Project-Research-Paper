@@ -6,7 +6,10 @@ controller only. Sheets contain only whitelisted fields (evidence.py). A leak sc
 reported and the script exits 1 so they are resolved before issue.
 
 Usage: python3 build_sheets.py <exec-day5.jsonl> <sample_keys.txt> --out <dir> [--project Dolibarr] [--seed 20261207]
-                               [--catalogues <system/src/main/resources/catalogues>] [--mask-titles]
+                               [--catalogues <system/src/main/resources/catalogues>] [--mask-titles] [--exclude-ids ids.txt]
+
+--exclude-ids: file with sheet IDs already issued (one per line, e.g. S6690); they are never reused (added 9 Dec 2026, D76:
+without it a second batch would get the same first IDs as the first batch).
 
 --mask-titles (default OFF; requires --catalogues) replaces catalogue entry names in titles by a placeholder and writes every
 change to <out>/private/title_mask_log.tsv. Development sheets use the original titles (owner decision, 7 Dec 2026).
@@ -17,10 +20,13 @@ from evidence import (load_first_episodes, frame_strata, build_item, render_shee
                       catalogue_terms, mask_title)
 
 
-def assign_ids(keys, seed):
-    """Deterministic opaque IDs and order (stream 4). keys: sorted list of unit keys of ONE project."""
+def assign_ids(keys, seed, exclude_ids=()):
+    """Deterministic opaque IDs and order (stream 4). keys: sorted list of unit keys of ONE project.
+    exclude_ids: sheet IDs already issued (e.g. 'S6690'); they are skipped in the same ID permutation, so a later
+    batch (the stream-3 fresh items) never reuses an earlier ID. Empty (default) = the original behaviour."""
     rng = np.random.default_rng([seed, 4])
-    ids = [int(x) for x in rng.permutation(np.arange(1000, 10000))[:len(keys)]]
+    used = set(exclude_ids)
+    ids = [int(x) for x in rng.permutation(np.arange(1000, 10000)) if f'S{int(x)}' not in used][:len(keys)]
     order = [int(x) for x in rng.permutation(len(keys))]
     return {k: f'S{i}' for k, i in zip(keys, ids)}, [keys[i] for i in order]
 
@@ -29,8 +35,10 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('exec_jsonl'); ap.add_argument('sample_keys'); ap.add_argument('--out', required=True)
     ap.add_argument('--project', default='Dolibarr'); ap.add_argument('--seed', type=int, default=20261207)
-    ap.add_argument('--catalogues'); ap.add_argument('--mask-titles', action='store_true')
+    ap.add_argument('--catalogues'); ap.add_argument('--mask-titles', action='store_true'); ap.add_argument('--exclude-ids')
     a = ap.parse_args()
+    excl = [l.strip() for l in open(a.exclude_ids, encoding='utf-8') if l.strip()] if a.exclude_ids else []
+    if excl: print('sheet IDs excluded (already issued):', len(excl))
     keys = sorted((l.rstrip('\n') for l in open(a.sample_keys, encoding='utf-8') if l.strip()), key=lambda k: k.encode('utf-8'))
     first = load_first_episodes(a.exec_jsonl)
     missing = [k for k in keys if k not in first]
@@ -39,7 +47,7 @@ def main():
     if a.mask_titles and not a.catalogues: sys.exit('--mask-titles needs --catalogues')
     terms = catalogue_terms(a.catalogues) if a.mask_titles else None
     mask_log = []
-    idmap, order = assign_ids(keys, a.seed)
+    idmap, order = assign_ids(keys, a.seed, excl)
     os.makedirs(os.path.join(a.out, 'sheets'), exist_ok=True); os.makedirs(os.path.join(a.out, 'private'), exist_ok=True)
     report, total = [], 0
     for pos, k in enumerate(order, 1):

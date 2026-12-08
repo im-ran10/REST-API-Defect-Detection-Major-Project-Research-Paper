@@ -104,11 +104,14 @@ def frame_strata(first):
     return {k: ('rare' if cnt[s] < MERGE_BELOW else s) for k, s in raw.items()}
 
 
-def allocate(frame, n):
-    """>= MIN_PER_STRATUM (or all) per stratum, remainder proportional to N_h, largest remainder (same rule as Day 1)."""
+def allocate(frame, n, min_per=MIN_PER_STRATUM):
+    """>= min_per (or all) per stratum, remainder proportional to N_h, largest remainder (same rule as Day 1).
+    min_per defaults to MIN_PER_STRATUM (3); the minimums must fit into n, otherwise ValueError (no silent over-draw)."""
     strata = sorted(frame)
-    alloc = {s: min(MIN_PER_STRATUM, frame[s]) for s in strata}
+    alloc = {s: min(min_per, frame[s]) for s in strata}
     rest = n - sum(alloc.values())
+    if rest < 0:
+        raise ValueError(f'minimum allocation {sum(alloc.values())} exceeds n={n}')
     tot = sum(frame.values())
     raw = {s: rest * frame[s] / tot for s in strata}
     for s in strata: alloc[s] += int(raw[s])
@@ -116,6 +119,8 @@ def allocate(frame, n):
     for s in sorted(strata, key=lambda s: (-(raw[s] - int(raw[s])), s))[:left]: alloc[s] += 1
     if any(alloc[s] > frame[s] for s in strata):
         raise ValueError('allocation exceeds stratum size')
+    if sum(alloc.values()) != n:
+        raise ValueError('allocation does not sum to n')
     return alloc
 
 

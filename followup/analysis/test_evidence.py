@@ -167,6 +167,21 @@ class Sampler(unittest.TestCase):
         self.assertTrue(all(al[s] >= min(3, fr[s]) and al[s] <= fr[s] for s in fr))
         self.assertEqual(al['d'], 2)
 
+    def test_minimums_that_do_not_fit_raise_instead_of_overdrawing(self):
+        # D76: 7 strata x 3 = 21 > 20; before 9 Dec 2026 allocate silently returned 27 items here
+        fr = {s: 100 for s in 'abcdefg'}
+        with self.assertRaises(ValueError):
+            ev.allocate(fr, 20)
+        with self.assertRaises(ValueError):
+            draw({f'{s}{i}': s for s in 'abcdefg' for i in range(100)}, 20, 20261207, 3)
+
+    def test_lower_minimum_gives_exactly_n(self):
+        fr = {'2xx3xx': 86, '404': 268, 'field_missing': 116, 'other4xx': 110, 'rare': 17, 'schema': 20, 'value': 88}
+        al = ev.allocate(fr, 20, 2)
+        self.assertEqual(sum(al.values()), 20)
+        self.assertTrue(all(2 <= al[s] <= fr[s] for s in fr))
+        self.assertEqual(ev.allocate(fr, 40), ev.allocate(fr, 40, 3))   # default unchanged
+
     def test_draw_deterministic_and_matches_spec(self):
         fr = self.frame()
         a, frame, alloc = draw(fr, 40, 20261207, 2)
@@ -245,6 +260,17 @@ class Ids(unittest.TestCase):
         self.assertEqual((ids, order), assign_ids(keys, 20261207))
         self.assertTrue(all(re.fullmatch(r'S[1-9]\d{3}', v) for v in ids.values()))
         self.assertNotEqual(order, keys)
+
+    def test_second_batch_never_reuses_issued_ids(self):
+        # D76: without exclusion a 20-key batch gets exactly the first 20 IDs of a 40-key batch
+        first, _ = assign_ids([f'k{i}' for i in range(40)], 20261207)
+        plain, _ = assign_ids([f'f{i}' for i in range(20)], 20261207)
+        self.assertTrue(set(plain.values()) <= set(first.values()))
+        fresh, order = assign_ids([f'f{i}' for i in range(20)], 20261207, set(first.values()))
+        self.assertFalse(set(fresh.values()) & set(first.values()))
+        self.assertEqual(len(set(fresh.values())), 20); self.assertEqual(sorted(order), sorted(fresh))
+        self.assertEqual((fresh, order), assign_ids([f'f{i}' for i in range(20)], 20261207, set(first.values())))
+        self.assertEqual(assign_ids([f'k{i}' for i in range(40)], 20261207, ()), assign_ids([f'k{i}' for i in range(40)], 20261207))
 
 
 if __name__ == '__main__':

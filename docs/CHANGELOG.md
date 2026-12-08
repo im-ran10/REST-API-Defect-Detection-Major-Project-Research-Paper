@@ -4,10 +4,25 @@ All notable changes to project documentation, decisions, design and code. Newest
 
 ## [Unreleased]
 
+### 2026-12-09 (Day 3, continued) — Guide v2 approval recorded (D75); stream-3 tooling (D76); consensus pack
+
+**Changed**
+- `followup/analysis/evidence.py`: `allocate()` takes the per-stratum minimum as an argument. It raises an error if the minimums exceed n or the total differs from n. Before, the D72 rule silently gave 27 items for n = 20 over 7 strata.
+- `followup/analysis/dev_sampler.py`: new option `--min-per-stratum` (default 3, so stream 2 is unchanged).
+- `followup/analysis/build_sheets.py`: new option `--exclude-ids`, so a second sheet batch never reuses issued sheet IDs. Without it, a 20-item batch would get the first 20 IDs of the 40 issued sheets.
+- `followup/analysis/test_evidence.py`: 3 new tests; 46 pass with `unittest`.
+- Documentation: DECISIONS D75 PROPOSED → PROVISIONAL (second reviewer: approve as drafted; no b2 revision; v2 not frozen, issued or tagged); D76 PROPOSED; RESEARCH_LOG E117; PROJECT_STATUS.
+
+**Fixed**
+- CHANGELOG (entry below) and RESEARCH_LOG E116: test count "44" corrected to "43 (unittest)".
+
+**Not changed**
+- Guide v2 file (byte-identical to the approved text `d42170d9…`), guide v1.1, protocol, frozen labels, frozen experiment. No stream-3 draw was made. The consensus pack for the 6 items is delivered to `restdd-repo` and not committed.
+
 ### 2026-12-09 (later) — Guide v2 DRAFT revised after the friend's review (E116)
 
 **Added**
-- `followup/analysis/section4_leak_scan.py` (leak scan whose terms come only from the extracted protocol §4) and `test_section4_leak_scan.py` (3 tests; 44 in total pass).
+- `followup/analysis/section4_leak_scan.py` (leak scan whose terms come only from the extracted protocol §4) and `test_section4_leak_scan.py` (3 tests; 43 in total pass with `unittest`. *Corrected 9 Dec 2026: this entry first said 44; pytest reports 44 because it also collects the helper `test()` in `test_evidence.py`, which is not a test.*)
 
 **Changed**
 - `ANNOTATION_GUIDE_v2.md` (still DRAFT, not issued): synthetic `GET /orders/{id}` path parameter typed; a5 rationale; setup-error wording in the expected-rejection rule (A2 only for "nothing found"; non-JSON body unprescribed); status line.
