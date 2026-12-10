@@ -4,6 +4,17 @@ All notable changes to project documentation, decisions, design and code. Newest
 
 ## [Unreleased]
 
+### 2026-12-10 — Consensus on the 6 discussed development items (E118)
+
+**Added**
+- `followup/labels/dev-consensus-v2/consensus_dev6.csv` (agreed labels and key evidence for S3215, S5365, S8720, S6089, S9234 and S3370; byte-identical to the owner's file, SHA-256 `8714ed45…5c32`) with `SHA256SUMS`.
+
+**Changed**
+- Documentation: RESEARCH_LOG E118; PROJECT_STATUS.
+
+**Not changed**
+- Pre-discussion labels, guide v2 (still not frozen, issued or tagged), protocol, D75/D76 status.
+
 ### 2026-12-09 (Day 3, continued) — Guide v2 approval recorded (D75); stream-3 tooling (D76); consensus pack
 
 **Changed**

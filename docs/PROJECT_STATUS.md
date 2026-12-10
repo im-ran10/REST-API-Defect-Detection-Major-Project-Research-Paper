@@ -1,8 +1,10 @@
 # Project Status
 
-**Last updated:** 9 Dec 2026, 01:45 IST (Day 3 continued: D75 PROVISIONAL, D76 PROPOSED, E117).
+**Last updated:** 10 Dec 2026, 20:30 IST (consensus on the 6 discussed development items, E118).
 
 ## Current stage
+
+**10 Dec 2026:** consensus on the 6 discussed development items is done and committed (E118): S3215 A2, S5365 A2, S8720 A2, S6089 R3b (ambiguous-with A2), S9234 R3a, S3370 R3a, all with key evidence. Still open: the D76 allocation choice (then the stream-3 draw), the v2 freeze, the issue of v2 and of the stream-3 sheets (each needs the owner's explicit approval), key evidence for the other 34 agreed items, and the Day-3 system work.
 
 **9 Dec 2026, Day 3 (continued):** the second reviewer **approved guide v2 as drafted** (`d42170d9…`; no b2 revision). D75 is PROVISIONAL; v2 is **not frozen, issued or tagged**, and each of those steps needs the owner's explicit approval. The consensus pack for the 6 discussed items (S3215, S5365, S8720, S6089, S9234, S3370) is delivered to `restdd-repo\followup\day3-consensus\`; the meeting has not been held. Preparation for stream 3 (20 fresh items) found two tooling defects before any draw (allocation over-draw; sheet-ID reuse). Both are fixed and tested (46 tests, `unittest`), and the stream-2 fingerprints are reproduced. **No stream-3 draw yet**: the owner chooses the allocation (D76; recommended: minimum 2 per stratum, n = 20).
 
@@ -64,7 +66,7 @@ No held-out labels exist; no annotation has started.
 | Main experiment (arms A, B, C; Podman and nocodb held-out) | **Complete and frozen** (tag `freeze-v1`); no Holm-significant RQ1/RQ2 result; Podman primary A 0, B 0, C 2 of 20 defects; nocodb none | E93–E101, D60–D66 |
 | Independent audit and paper | Audit: 0 numerical mismatches; paper draft 4 committed; title D66; author names and e-mails still to add | E102–E104, `5d8519e` |
 | Follow-up diagnosis study | Protocol Rev. 9.1 **frozen** (`5c3f80f`, tag `followup-protocol-v1`); guide v1.1; third annotator Z confirmed; Day 2: sheets issued, labelling pending | D67–D74, E107–E114 |
-| Follow-up Day 3 | Development labels frozen (hashes E115); agreement on v1.1: coarse κ .775, AC1 .859 → go/no-go B met; guide v2 **approved as drafted** by the second reviewer (D75 PROVISIONAL; not frozen, issued or tagged); consensus pack for 6 items delivered, meeting not held; stream-3 tooling fixed, no draw yet (D76 PROPOSED); contract-check unit tests and FDR verification not started | D75, D76, E115–E117 |
+| Follow-up Day 3 | Development labels frozen (hashes E115); agreement on v1.1: coarse κ .775, AC1 .859 → go/no-go B met; guide v2 **approved as drafted** by the second reviewer (D75 PROVISIONAL; not frozen, issued or tagged); consensus on the 6 discussed items done (E118); stream-3 tooling fixed, no draw yet (D76 PROPOSED); contract-check unit tests and FDR verification not started | D75, D76, E115–E118 |
 | Follow-up Day 2 | Development sample drawn (40 Dolibarr items); tools verified in WSL (E112, E113); commit `de6bcd6` on GitHub; 40 development sheets **built and delivered to `restdd-repo` (8 Dec 2026, E114)**; labelling by annotators 1 and 2 not yet started (start time TBD) | D72, D73, E110–E114 |
 | Working copy | WSL repo plus GitHub authoritative; `restdd-repo` and `REST API-major` are backups | D74 |
 
@@ -214,6 +216,8 @@ Handover §9 pre-implementation work:
 Paper sections (introduction, related work, approach, design, threats) are drafted in parallel on Days 1–8.
 
 ## Next task
+
+**10 Dec 2026 — after the consensus (E118).** **Owner:** push `restdd-repo\day3c.bundle` from WSL; choose the D76 allocation (A recommended). **Claude, after the choice:** draw stream 3, record fingerprints, build and deliver (not issue) the 20 sheets. Owner approvals still needed for the v2 freeze and for issuing v2 and the sheets. Model: Opus 5.5, high.
 
 **9 Dec 2026, 01:45 IST — Day 3 continued (E117, D75 PROVISIONAL, D76 PROPOSED).** **Owner:** (1) Push the bundle `restdd-repo\day3b.bundle` from WSL and rerun the tests (expected: 46, `unittest`). (2) Choose the stream-3 allocation (D76: A min 2, n = 20, recommended; B min 3, n = 21; C no minimum). (3) Hold the consensus meeting with the friend using `restdd-repo\followup\day3-consensus\CONSENSUS_MEETING_dev6.md`; fill `consensus_dev6.csv`, compute its SHA-256 and send both. (4) Approve, explicitly and separately, the v2 freeze and the issue of v2 and of the stream-3 sheets. **Claude, after (2):** draw stream 3 once, record the fingerprints, build the 20 sheets with `--exclude-ids`, run the leak scan, deliver (not issue) them. **Then:** both annotators label the 20 items on frozen v2 → post-revision agreement check → consensus on all 60 under v2 (key evidence for the remaining 34 agreed items as well). Day-3 system work (contract checks + unit tests, protocol §4.6; FDR verification, §5) is still open; held-out title policy is due by Day 4 (D73). Model: Opus 5.5, high, for the draw, consensus records and agreement; Sonnet 5.5, medium, for contract-check code.
 
