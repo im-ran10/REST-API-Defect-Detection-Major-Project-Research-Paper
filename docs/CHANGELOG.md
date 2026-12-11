@@ -4,6 +4,17 @@ All notable changes to project documentation, decisions, design and code. Newest
 
 ## [Unreleased]
 
+### 2026-12-11 — Stream-3 draw; 20 fresh development sheets built, not issued (E119, D76)
+
+**Added**
+- Nothing in the repository: the stream-3 key files stay git-ignored (D69); the sheet package is in `restdd-repo\followup\day3-stream3-sheets\` (not committed; it contains sheet content and is not yet issued).
+
+**Changed**
+- Documentation: RESEARCH_LOG E119 (input hash, stream-2 control, stream-3 fingerprints, sheet-set fingerprint, leak scan); DECISIONS D76 PROPOSED → PROVISIONAL (owner chose A: minimum 2 per stratum, n = 20); PROJECT_STATUS.
+
+**Not changed**
+- Code (`656da2a`), guide v2 (not frozen, issued or tagged), protocol, labels, consensus file.
+
 ### 2026-12-10 — Consensus on the 6 discussed development items (E118)
 
 **Added**

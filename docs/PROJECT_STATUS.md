@@ -1,8 +1,10 @@
 # Project Status
 
-**Last updated:** 10 Dec 2026, 20:30 IST (consensus on the 6 discussed development items, E118).
+**Last updated:** 11 Dec 2026, 22:30 IST (stream-3 draw; 20 fresh development sheets built and delivered, not issued; E119, D76 PROVISIONAL).
 
 ## Current stage
+
+**11 Dec 2026:** the owner chose D76 option A (minimum 2 per stratum, n = 20). Stream 3 was drawn once (frame 705, sample keys `ca7d9ba7…0618`, allocation 3/4/3/3/2/2/3) and the 20 fresh development sheets were built (sheet set `f8984a08…ddb`; no reused ID; leak scan 15 title-only catalogue-name hits, as expected) and delivered **but not issued** to `restdd-repo\followup\day3-stream3-sheets\` (E119). D76 PROVISIONAL. Still open: the v2 freeze and the issue of v2 and of these sheets (each needs the owner's explicit approval), key evidence for the other 34 agreed items, the Day-3 system work and the held-out title policy (D73, by Day 4).
 
 **10 Dec 2026:** consensus on the 6 discussed development items is done and committed (E118): S3215 A2, S5365 A2, S8720 A2, S6089 R3b (ambiguous-with A2), S9234 R3a, S3370 R3a, all with key evidence. Still open: the D76 allocation choice (then the stream-3 draw), the v2 freeze, the issue of v2 and of the stream-3 sheets (each needs the owner's explicit approval), key evidence for the other 34 agreed items, and the Day-3 system work.
 
@@ -216,6 +218,8 @@ Handover §9 pre-implementation work:
 Paper sections (introduction, related work, approach, design, threats) are drafted in parallel on Days 1–8.
 
 ## Next task
+
+**11 Dec 2026 — after the stream-3 draw (E119).** **Owner:** (1) push `restdd-repo\day3d.bundle` from WSL and rerun the tests (expected 46, `unittest`); optionally reproduce the stream-3 fingerprints in WSL (commands in the handoff). (2) Approve, explicitly and separately: the v2 freeze (with tag), the issue of v2, and the issue of the 20 stream-3 sheets. **Claude, after (2):** freeze v2 (hash, tag), add the frozen guide and the Swagger file to the package, issue. **Then:** both annotators label the 20 items on frozen v2 → post-revision agreement check → consensus on all 60 (key evidence for the other 34 agreed items too). Day-3 system work (§4.6, §5) and the held-out title policy (D73, by Day 4) remain open. Model: Opus 5.5, high, for the freeze, agreement and consensus; Sonnet 5.5, medium, for contract-check code.
 
 **10 Dec 2026 — after the consensus (E118).** **Owner:** push `restdd-repo\day3c.bundle` from WSL; choose the D76 allocation (A recommended). **Claude, after the choice:** draw stream 3, record fingerprints, build and deliver (not issue) the 20 sheets. Owner approvals still needed for the v2 freeze and for issuing v2 and the sheets. Model: Opus 5.5, high.
 
