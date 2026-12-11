@@ -1,8 +1,10 @@
 # Project Status
 
-**Last updated:** 11 Dec 2026, 22:30 IST (stream-3 draw; 20 fresh development sheets built and delivered, not issued; E119, D76 PROVISIONAL).
+**Last updated:** 11 Dec 2026 (guide v2 frozen and tagged `followup-guide-v2`; stream-3 sheets issued to annotators 1 and 2; E120).
 
 ## Current stage
+
+**11 Dec 2026 (later):** guide v2 **frozen** (`6d5b0637…`, only the status line changed) and tagged `followup-guide-v2`; the 20 stream-3 sheets and the frozen guide issued to annotators 1 and 2 (E120, D75). Both label separately, blind to each other and to the key and strata, until both files are frozen by hash. The 20-item check is the post-revision gate; it is not used to change the guide; if it fails, the protocol fallback (five groups + U) applies. Z is not yet issued v2.
 
 **11 Dec 2026:** the owner chose D76 option A (minimum 2 per stratum, n = 20). Stream 3 was drawn once (frame 705, sample keys `ca7d9ba7…0618`, allocation 3/4/3/3/2/2/3) and the 20 fresh development sheets were built (sheet set `f8984a08…ddb`; no reused ID; leak scan 15 title-only catalogue-name hits, as expected) and delivered **but not issued** to `restdd-repo\followup\day3-stream3-sheets\` (E119). D76 PROVISIONAL. Still open: the v2 freeze and the issue of v2 and of these sheets (each needs the owner's explicit approval), key evidence for the other 34 agreed items, the Day-3 system work and the held-out title policy (D73, by Day 4).
 
@@ -218,6 +220,8 @@ Handover §9 pre-implementation work:
 Paper sections (introduction, related work, approach, design, threats) are drafted in parallel on Days 1–8.
 
 ## Next task
+
+**11 Dec 2026 (later) — after the v2 freeze (E120).** **Owner:** push the freeze bundle (commit + tag); send each annotator their own zip; collect both label files and compute their SHA-256 before any comparison. **Claude:** freeze both files by hash, run `agreement.py` on the 20 items (gate: coarse κ or AC1 ≥ 0.5, with CIs), then consensus on all 60 (key evidence for the 34 agreed items not yet discussed). Still open: Z's guide issue (before Day 5), held-out title policy (D73, by Day 4), Day-3 system work (§4.6, §5). Model: Opus 5.5, high.
 
 **11 Dec 2026 — after the stream-3 draw (E119).** **Owner:** (1) push `restdd-repo\day3d.bundle` from WSL and rerun the tests (expected 46, `unittest`); optionally reproduce the stream-3 fingerprints in WSL (commands in the handoff). (2) Approve, explicitly and separately: the v2 freeze (with tag), the issue of v2, and the issue of the 20 stream-3 sheets. **Claude, after (2):** freeze v2 (hash, tag), add the frozen guide and the Swagger file to the package, issue. **Then:** both annotators label the 20 items on frozen v2 → post-revision agreement check → consensus on all 60 (key evidence for the other 34 agreed items too). Day-3 system work (§4.6, §5) and the held-out title policy (D73, by Day 4) remain open. Model: Opus 5.5, high, for the freeze, agreement and consensus; Sonnet 5.5, medium, for contract-check code.
 

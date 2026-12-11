@@ -4,6 +4,15 @@ All notable changes to project documentation, decisions, design and code. Newest
 
 ## [Unreleased]
 
+### 2026-12-11 — Guide v2 frozen and tagged; stream-3 sheets issued (E120, D75)
+
+**Changed**
+- `followup/guide/ANNOTATION_GUIDE_v2.md`: status line only (DRAFT → FROZEN); SHA-256 `d42170d9…` → `6d5b0637…`. Tag `followup-guide-v2`.
+- Documentation: DECISIONS D75 (freeze, issue, owner's conditions); RESEARCH_LOG E120 (sequencing, freeze record, scans, test counts by suite, issue package); PROJECT_STATUS.
+
+**Not changed**
+- Guide text other than the status line; guide v1.1; protocol; code; labels; consensus file.
+
 ### 2026-12-11 — Stream-3 draw; 20 fresh development sheets built, not issued (E119, D76)
 
 **Added**

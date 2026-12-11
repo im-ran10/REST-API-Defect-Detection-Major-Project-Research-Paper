@@ -1,6 +1,6 @@
 # Annotation guide v2: why did this generated API test fail?
 
-**Status: v2 DRAFT (9 Dec 2026), not issued; proposed in D75 from the development disagreements (E115).** Changes from v1.1: step 1 (placeholder-like request values), step 2 (expected rejection, including setup errors), worked examples a4 and a5, and the path parameter of `GET /orders/{id}` in the synthetic API (needed by a5). No label, group or flag changed.
+**Status: v2 FROZEN (11 Dec 2026); approved as drafted on 9 Dec 2026 (D75), from the development disagreements (E115).** Changes from v1.1: step 1 (placeholder-like request values), step 2 (expected rejection, including setup errors), worked examples a4 and a5, and the path parameter of `GET /orders/{id}` in the synthetic API (needed by a5). No label, group or flag changed.
 
 *v1.1 history:* **v1.1, FROZEN (7 Dec 2026).** v1 was frozen with the follow-up protocol (one wording fix at the freeze review, in step 3, to match the S2 definition and example g2). v1.1 changes only the wording of example b2, before any labelling (D70); no label changes. Guide v2 may follow only from disagreements on development (Dolibarr) items.
 
