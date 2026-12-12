@@ -1,0 +1,21 @@
+sheet_id,primary_label,confidence_1to3,ambiguous_with,u_reason,secondary_causes,flags,rationale,minutes
+S5332,E1,2,A2,,,,Step 1: the runner's own message 'compare: length not defined for array' is a runner error; steps 2-4 all returned 200 with 5-element arrays,6
+S2909,R3a,3,,,,,Step 2(a)+(b): path id 'default' is not an integer (documented type of id); 400 'invalid value specified for `id`'; error object is why $ is not a scalar,3
+S2971,R3b,3,,,,,Step 2(b): POST /bankaccounts 400 'ref field missing' identifies a missing required field; no passing status assertion for the 400,3
+S3126,A1,3,,,,,"Request sent with default credentials, no request defect; 200 is documented for POST /invoices/{id}/contact/{contactid}/{type}; expecting 401/403 is unsupported",5
+S3612,A2,2,R1,,,,404 'No extrafield found' does not explain why $ exists; an error body was returned and nothing documents an empty body; expecting $ to be absent is unsupported,5
+S8763,R3a,3,,,,,Step 2(a)+(b): path id 'value' is not an integer; 400 'invalid value specified for `id`' identifies it,3
+S1215,R1,2,A1,,assertion 2 (body contains): $.message not found; error text is at $.error.message (A2),,"Step 2(b)/(c): contract -1 never established; 404 'Contract not found' identifies it. -1 is an integer with no documented minimum, so not R3",4
+S2613,R3b,2,A1,,,,Step 2(b): 400 'subject field missing' identifies a missing required field; request sent with default credentials,4
+S7699,S1,3,,,,spec likely inaccurate,Step 3(a): spec 200 for GET /setup/dictionary/civilities is array of strings; response items are objects,4
+S3495,A2,2,R4,,,,"Expected rejection: status notEquals passed for 401, so the missing key was intended; error body is undocumented and its message is at $.error.message, not $.message",5
+S2084,R1,2,R3b,,,,Step 2(b): 404 'category not found' identifies category 1 as missing; type 'object-type' is also outside the values in the type description (weaker contract),5
+S4810,A2,3,,,,,"GET /invoices returns a top-level array (spec 200 = array), so there is no $.data; request fine and no inconsistency",4
+S7327,A1,2,E1,,,,Request sent with default credentials and is valid; 200 is a documented response; nothing on the sheet supports expecting 401. Title says 'without valid API key' (context only),5
+S7590,A1,3,,,,,POST /invoices/createfromorder/1 has a valid integer orderid; extra query param 'test' is undocumented (silence); 200 documented; expecting 400/422 is unsupported,6
+S8633,S1,2,A3,,,,Step 3(b): request for state id 75015 returned a record with id null and empty name; also an object where spec 200 documents an array of strings (3(a)),5
+S5805,S1,2,R3a,,,,"Step 3(a): spec 200 documents a JSON integer; response is text/html with a PHP warning before the JSON. request_data in the query is undocumented, not a contradiction",6
+S9575,R1,2,A1,,,,Step 2(b): 404 'This thirdparty does not have test-site gateway attached or does not exist' identifies the missing gateway; default credentials were sent,5
+S5750,A2,3,,,,,Step 2 GET /invoices/1 is valid and returned a documented 200 body; nothing ties invoice 1 to the failed createfromorder in step 1; expecting no body is unsupported,5
+S4851,R3b,3,,,,,"Step 2(b): POST /products 400 'ref field missing' identifies a missing required field, so no $.id to extract; no status assertion passed for the 400",3
+S6956,R1,3,A1,,,,Step 2(c): steps 1-2 show candidature 2 was never established (404 'Candidature not found'); step 3 GET returns the same 404,5

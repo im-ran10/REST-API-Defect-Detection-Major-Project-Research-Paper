@@ -1,8 +1,10 @@
 # Project Status
 
-**Last updated:** 11 Dec 2026 (guide v2 frozen and tagged `followup-guide-v2`; stream-3 sheets issued to annotators 1 and 2; E120).
+**Last updated:** 12 Dec 2026 (stream-3 labels frozen, agreement gate passed (E121); consensus on all 60 development items checked (E122); D75 FINAL).
 
 ## Current stage
+
+**12 Dec 2026:** the 20 stream-3 label files are frozen by hash and committed; agreement on frozen v2 passes the gate (coarse κ .697 [.370, .927], AC1 .770 [.547, .943]; 4 Request/Assertion disagreements; guide unchanged; E121). Annotators 1 and 2 held the consensus meeting on all 60 development items; the filled file and the readings file match the owner's hashes and pass every E118 check (0 problems; E122). One mismatch is reported and kept as recorded by the owner's decision: S2854 keeps a contract-silence pointer that reading (7) removed from S8494 (key evidence only; no label affected). D75 is FINAL. Still open: Z's guide issue (before Day 5), the held-out title policy (D73, by Day 4), the Day-3 system work (§4.6, §5).
 
 **11 Dec 2026 (later):** guide v2 **frozen** (`6d5b0637…`, only the status line changed) and tagged `followup-guide-v2`; the 20 stream-3 sheets and the frozen guide issued to annotators 1 and 2 (E120, D75). Both label separately, blind to each other and to the key and strata, until both files are frozen by hash. The 20-item check is the post-revision gate; it is not used to change the guide; if it fails, the protocol fallback (five groups + U) applies. Z is not yet issued v2.
 
@@ -70,7 +72,7 @@ No held-out labels exist; no annotation has started.
 | Main experiment (arms A, B, C; Podman and nocodb held-out) | **Complete and frozen** (tag `freeze-v1`); no Holm-significant RQ1/RQ2 result; Podman primary A 0, B 0, C 2 of 20 defects; nocodb none | E93–E101, D60–D66 |
 | Independent audit and paper | Audit: 0 numerical mismatches; paper draft 4 committed; title D66; author names and e-mails still to add | E102–E104, `5d8519e` |
 | Follow-up diagnosis study | Protocol Rev. 9.1 **frozen** (`5c3f80f`, tag `followup-protocol-v1`); guide v1.1; third annotator Z confirmed; Day 2: sheets issued, labelling pending | D67–D74, E107–E114 |
-| Follow-up Day 3 | Development labels frozen (hashes E115); agreement on v1.1: coarse κ .775, AC1 .859 → go/no-go B met; guide v2 **approved as drafted** by the second reviewer (D75 PROVISIONAL; not frozen, issued or tagged); consensus on the 6 discussed items done (E118); stream-3 tooling fixed, no draw yet (D76 PROPOSED); contract-check unit tests and FDR verification not started | D75, D76, E115–E118 |
+| Follow-up Day 3 | **12 Dec:** stream-3 labels frozen, gate passed (E121); consensus on all 60 checked (E122); D75 FINAL. Earlier: development labels frozen (hashes E115); agreement on v1.1: coarse κ .775, AC1 .859 → go/no-go B met; guide v2 **approved as drafted** by the second reviewer (D75 PROVISIONAL; not frozen, issued or tagged); consensus on the 6 discussed items done (E118); stream-3 tooling fixed, no draw yet (D76 PROPOSED); contract-check unit tests and FDR verification not started | D75, D76, E115–E118 |
 | Follow-up Day 2 | Development sample drawn (40 Dolibarr items); tools verified in WSL (E112, E113); commit `de6bcd6` on GitHub; 40 development sheets **built and delivered to `restdd-repo` (8 Dec 2026, E114)**; labelling by annotators 1 and 2 not yet started (start time TBD) | D72, D73, E110–E114 |
 | Working copy | WSL repo plus GitHub authoritative; `restdd-repo` and `REST API-major` are backups | D74 |
 
@@ -220,6 +222,8 @@ Handover §9 pre-implementation work:
 Paper sections (introduction, related work, approach, design, threats) are drafted in parallel on Days 1–8.
 
 ## Next task
+
+**12 Dec 2026 — after the 60-item consensus check (E121, E122).** **Owner:** push `followup-diagnosis` if Claude cannot. **Next work:** held-out title policy (D73, due Day 4); Z's guide v2 issue before Day 5; Day-3 system work (contract checks + unit tests, protocol §4.6; FDR verification, §5). Model: Opus 5.5, high, for D73 and the Z issue; Sonnet 5.5, medium, for contract-check code.
 
 **11 Dec 2026 (later) — after the v2 freeze (E120).** **Owner:** push the freeze bundle (commit + tag); send each annotator their own zip; collect both label files and compute their SHA-256 before any comparison. **Claude:** freeze both files by hash, run `agreement.py` on the 20 items (gate: coarse κ or AC1 ≥ 0.5, with CIs), then consensus on all 60 (key evidence for the 34 agreed items not yet discussed). Still open: Z's guide issue (before Day 5), held-out title policy (D73, by Day 4), Day-3 system work (§4.6, §5). Model: Opus 5.5, high.
 

@@ -4,6 +4,20 @@ All notable changes to project documentation, decisions, design and code. Newest
 
 ## [Unreleased]
 
+### 2026-12-12 — Stream-3 labels and agreement; consensus on all 60 development items (E121, E122, D75)
+
+**Added**
+- `followup/labels/dev-stream3-v2/`: `labels_annotator1.xlsx`, `labels_annotator1.csv` (derived), `labels_annotator2.csv`, `SHA256SUMS` (byte-identical to the files frozen by hash).
+- `followup/analysis/xlsx_to_csv.py` (deterministic .xlsx → CSV for annotator label files) and `followup/analysis/consensus_xlsx_to_csv.py` (same rules, 12 consensus columns; calls `xlsx_to_csv.py` unchanged).
+- `followup/analysis/out/dev_agreement_v2_stream3.json` (agreement on the 20 stream-3 items; gate passed).
+- `followup/labels/dev-consensus-v2/`: `consensus_dev60.xlsx`, `consensus_dev60.csv` (derived), `consensus_dev60_readings.md`; three lines added to `SHA256SUMS`.
+
+**Changed**
+- Documentation: RESEARCH_LOG E121 (label freeze, conversion, agreement, consensus pack) and E122 (60-item consensus check, one key-evidence mismatch in S2854 reported and kept as recorded); DECISIONS D75 PROVISIONAL → FINAL; PROJECT_STATUS.
+
+**Not changed**
+- Guide v2, protocol, `agreement.py`, system code; the pre-discussion labels (`dev-v1.1/`); `consensus_dev6.csv`.
+
 ### 2026-12-11 — Guide v2 frozen and tagged; stream-3 sheets issued (E120, D75)
 
 **Changed**

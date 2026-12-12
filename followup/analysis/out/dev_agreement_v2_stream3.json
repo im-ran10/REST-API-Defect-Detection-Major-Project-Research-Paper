@@ -1,0 +1,484 @@
+{
+ "files": {
+  "A": "labels_annotator1.csv",
+  "B": "labels_annotator2.csv"
+ },
+ "fine": {
+  "scale": "fine",
+  "n": 20,
+  "q": 13,
+  "raw": 0.8,
+  "kappa": 0.7647058823529412,
+  "ac1": 0.784873949579832,
+  "ci95": {
+   "raw": [
+    0.6,
+    0.95
+   ],
+   "kappa": [
+    0.530791788856305,
+    0.939209726443769
+   ],
+   "ac1": [
+    0.5715242133452354,
+    0.9465300211651999
+   ]
+  },
+  "bootstrap_skipped": 0,
+  "per_category": [
+   {
+    "category": "R1",
+    "n_A": 3,
+    "n_B": 4,
+    "both": 3,
+    "specific_agreement": 0.8571428571428571,
+    "prevalence_index": 0.65,
+    "bias_index": 0.05
+   },
+   {
+    "category": "R3a",
+    "n_A": 2,
+    "n_B": 2,
+    "both": 2,
+    "specific_agreement": 1.0,
+    "prevalence_index": 0.8,
+    "bias_index": 0.0
+   },
+   {
+    "category": "R3b",
+    "n_A": 1,
+    "n_B": 3,
+    "both": 1,
+    "specific_agreement": 0.5,
+    "prevalence_index": 0.8,
+    "bias_index": 0.1
+   },
+   {
+    "category": "R4",
+    "n_A": 1,
+    "n_B": 0,
+    "both": 0,
+    "specific_agreement": 0.0,
+    "prevalence_index": 0.95,
+    "bias_index": 0.05
+   },
+   {
+    "category": "A1",
+    "n_A": 5,
+    "n_B": 3,
+    "both": 3,
+    "specific_agreement": 0.75,
+    "prevalence_index": 0.6,
+    "bias_index": 0.1
+   },
+   {
+    "category": "A2",
+    "n_A": 4,
+    "n_B": 4,
+    "both": 3,
+    "specific_agreement": 0.75,
+    "prevalence_index": 0.6,
+    "bias_index": 0.0
+   },
+   {
+    "category": "S1",
+    "n_A": 3,
+    "n_B": 3,
+    "both": 3,
+    "specific_agreement": 1.0,
+    "prevalence_index": 0.7,
+    "bias_index": 0.0
+   },
+   {
+    "category": "E1",
+    "n_A": 1,
+    "n_B": 1,
+    "both": 1,
+    "specific_agreement": 1.0,
+    "prevalence_index": 0.9,
+    "bias_index": 0.0
+   }
+  ],
+  "matrix": {
+   "rows_A": [
+    "R1",
+    "R2",
+    "R3a",
+    "R3b",
+    "R4",
+    "R5",
+    "A1",
+    "A2",
+    "A3",
+    "S1",
+    "S2",
+    "E1",
+    "U"
+   ],
+   "cols_B": [
+    "R1",
+    "R2",
+    "R3a",
+    "R3b",
+    "R4",
+    "R5",
+    "A1",
+    "A2",
+    "A3",
+    "S1",
+    "S2",
+    "E1",
+    "U"
+   ],
+   "counts": [
+    [
+     3,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     2,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     0,
+     0,
+     1,
+     0,
+     0,
+     3,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     3,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     3,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  }
+ },
+ "coarse": {
+  "scale": "coarse",
+  "n": 20,
+  "q": 6,
+  "raw": 0.8,
+  "kappa": 0.6969696969696971,
+  "ac1": 0.7698504027617952,
+  "ci95": {
+   "raw": [
+    0.6,
+    0.95
+   ],
+   "kappa": [
+    0.37007874015748027,
+    0.9270139349701393
+   ],
+   "ac1": [
+    0.5469988674971688,
+    0.9431333522888825
+   ]
+  },
+  "bootstrap_skipped": 0,
+  "per_category": [
+   {
+    "category": "Request",
+    "n_A": 7,
+    "n_B": 9,
+    "both": 6,
+    "specific_agreement": 0.75,
+    "prevalence_index": 0.2,
+    "bias_index": 0.1
+   },
+   {
+    "category": "Assertion",
+    "n_A": 9,
+    "n_B": 7,
+    "both": 6,
+    "specific_agreement": 0.75,
+    "prevalence_index": 0.2,
+    "bias_index": 0.1
+   },
+   {
+    "category": "API",
+    "n_A": 3,
+    "n_B": 3,
+    "both": 3,
+    "specific_agreement": 1.0,
+    "prevalence_index": 0.7,
+    "bias_index": 0.0
+   },
+   {
+    "category": "Environment",
+    "n_A": 1,
+    "n_B": 1,
+    "both": 1,
+    "specific_agreement": 1.0,
+    "prevalence_index": 0.9,
+    "bias_index": 0.0
+   }
+  ],
+  "matrix": {
+   "rows_A": [
+    "Request",
+    "Assertion",
+    "API",
+    "Server",
+    "Environment",
+    "U"
+   ],
+   "cols_B": [
+    "Request",
+    "Assertion",
+    "API",
+    "Server",
+    "Environment",
+    "U"
+   ],
+   "counts": [
+    [
+     6,
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     3,
+     6,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     3,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  }
+ },
+ "fine_soft_agreement": 1.0,
+ "annotator_A": {
+  "minutes_total": 90.0,
+  "minutes_median": 5.0,
+  "confidence_counts": {
+   "1": 1,
+   "2": 10,
+   "3": 9
+  },
+  "u_count": 0,
+  "ambiguous_with_count": 12
+ },
+ "annotator_B": {
+  "minutes_total": 91.0,
+  "minutes_median": 5.0,
+  "confidence_counts": {
+   "1": 0,
+   "2": 10,
+   "3": 10
+  },
+  "u_count": 0,
+  "ambiguous_with_count": 11
+ }
+}
