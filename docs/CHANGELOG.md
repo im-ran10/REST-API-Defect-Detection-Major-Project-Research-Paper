@@ -4,6 +4,13 @@ All notable changes to project documentation, decisions, design and code. Newest
 
 ## [Unreleased]
 
+### 2026-12-13 (night) — §4.6 part 2: authored-assertion loader and SC rules (design rev. 3, owner-approved 22:23 IST)
+
+**Added**
+- `docs/proposals/2026-12-13_SC_rules_design.md` (revision 3; approved by the owner 13 Dec 2026, 22:23 IST).
+- `followup/analysis/authored_assertions.py`: whitelist-only loader of authored assertion fields from `calls.jsonl` (reads `callId` as join key, `project` as development-only guard, `response`; emits only `type, op, path, name, value, left, right` per executed assertion), join checks, identifier redaction, stop-pattern leak check, `authored_fingerprint()` (`dc323540…98e9d`), `diagnosis_input()` = `{item: method_item, authored}` (D79).
+- `followup/analysis/test_authored_assertions.py` (21 tests: canary record, exact keys, development-only guard, join checks, redaction, leak stop, pinned fingerprints; sheet whitelist fingerprint `a68e4e03…461c47` unchanged).
+
 ### 2026-12-13 (afternoon) — Podman/nocodb base URLs in the extractor (E127); Z's guide issued
 
 **Added**
