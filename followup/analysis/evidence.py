@@ -21,7 +21,12 @@ REQUEST_FIELDS = ('method', 'url', 'auth', 'headers', 'body')
 RESPONSE_FIELDS = ('status', 'headers', 'body', 'bodyBytes', 'bodyRecordedTruncated', 'bodyReadTruncated', 'bodyTimedOut', 'json', 'ms')
 ASSERTION_FIELDS = ('index', 'type', 'op', 'passed', 'detail')
 DROPPED_RESPONSE_HEADERS = {'date'}           # absolute timestamp (protocol 6.4); elapsed time 'ms' is kept
-BASE_URLS = ('http://localhost:8080/api/index.php', 'http://localhost:8080')   # longest first -> http://api.local
+# Base URLs of the three targets as the runner was configured (scripts/targets/*.example.json; nocodb: the default in
+# scripts/nocodb/nocodb_setup.py, also the baseUrl of the nocodb run targets). Each with its server root; all -> http://api.local.
+# Order matters: a URL with a base path must come before its server root.
+BASE_URLS = ('http://localhost:8080/api/index.php', 'http://localhost:8080',   # Dolibarr
+             'http://127.0.0.1:8082/v4.0.0', 'http://127.0.0.1:8082',         # Podman
+             'http://localhost:8090')                                         # nocodb (no base path)
 NEUTRAL_BASE = 'http://api.local'
 
 

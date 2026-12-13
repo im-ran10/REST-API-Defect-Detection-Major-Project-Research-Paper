@@ -4,6 +4,18 @@ All notable changes to project documentation, decisions, design and code. Newest
 
 ## [Unreleased]
 
+### 2026-12-13 (afternoon) — Podman/nocodb base URLs in the extractor (E127); Z's guide issued
+
+**Added**
+- `followup/analysis/test_base_urls.py` (3 tests over the three configured targets; synthetic records; base URLs read from the config files).
+
+**Changed**
+- `followup/analysis/evidence.py`: `BASE_URLS` now covers Podman (`http://127.0.0.1:8082/v4.0.0` and server root) and nocodb (`http://localhost:8090`), per protocol §6.4. Development builds byte-identical (E127).
+- `followup/guide/Z_QUESTION_LOG.md`: guide sent to Z 13 Dec 11:55 IST (WhatsApp), opening confirmed 12:00 IST, no earlier version sent.
+- RESEARCH_LOG E127; PROJECT_STATUS.
+
+**Tests:** Python `followup/analysis` 71 (68 + 3), `followup/fdr` 14; Java `mvn test` 83; all pass. No Java code changed.
+
 ### 2026-12-13 (11:47 IST onwards) — D73 B+ applied (DEV-1); DEV-2; D77 FINAL
 
 **Added**
