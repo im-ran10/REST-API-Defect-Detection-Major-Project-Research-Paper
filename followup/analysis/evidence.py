@@ -182,7 +182,7 @@ def catalogue_terms(catalogue_dir):
 
 
 def mask_title(title, terms):
-    """OPTIONAL transform (default OFF; held-out title policy is undecided, D72). Replaces every case-insensitive
+    """OPTIONAL transform (default OFF; development sheets keep original titles, D73; held-out titles use mask_title_heldout). Replaces every case-insensitive
     occurrence of a catalogue entry name by MASK_PLACEHOLDER and keeps the rest of the title. Longest term first.
     Returns (masked title, [terms replaced]); callers must log every change. Paraphrases of a strategy are NOT detected."""
     out, hit = title, []
@@ -194,9 +194,53 @@ def mask_title(title, terms):
     return out, hit
 
 
-def build_item(ctx, test, mask_terms=None):
+def mask_title_heldout(title, terms, max_passes=5):
+    """D73 option B+ (held-out titles). Rule 1: catalogue entry names -> MASK_PLACEHOLDER (mask_title, unchanged).
+    Rule 2: every remaining match of a BASE_LEAK_PATTERNS pattern in the title -> MASK_PLACEHOLDER, mechanically.
+    Repeats until the title has no leak-scan hit (catalogue names included). Returns (masked title, [what was replaced]:
+    catalogue names as themselves, base-pattern matches as 'pattern:<name>'); callers must log every change.
+    Paraphrases of a strategy are NOT detected."""
+    out, hit = mask_title(title, terms)
+    for _ in range(max_passes):
+        found = False
+        for name, pat in BASE_LEAK_PATTERNS.items():
+            rx = re.compile(pat)
+            if rx.search(out):
+                found = True
+                hit.append(f'pattern:{name}')
+                out = rx.sub(MASK_PLACEHOLDER, out)
+        if not found:
+            return out, hit
+    raise ValueError('title still matches a leak pattern after masking')
+
+
+def item_title(ctx, test, mask_terms=None, heldout=False):
+    """Title on an ANNOTATOR SHEET. mask_terms=None: unchanged (development sheets keep original titles, D73).
+    heldout=True: mask_title_heldout (requires mask_terms) -- the held-out sheets (DEV-1 rule 1).
+    Methods never call this with heldout=False: their inputs come only from method_item (DEV-1 rule 2)."""
+    run = test.get('run') or {}
+    title = _redact(test.get('title'), [ctx.get('callId'), ctx.get('label'), run.get('uid')])
+    if heldout:
+        if not mask_terms:
+            raise ValueError('held-out titles need the catalogue terms')
+        return mask_title_heldout(title, mask_terms)[0]
+    if mask_terms:
+        title, _ = mask_title(title, mask_terms)
+    return title
+
+
+def method_item(ctx, test, mask_terms):
+    """The ONLY way to build a diagnosis-method input (DEV-1 rule 2, parity). Same whitelist as the sheets, and always
+    the held-out title transform, on development and held-out items alike: there is deliberately no flag and no
+    unmasked variant. For a held-out item the result equals the held-out annotator sheet item exactly."""
+    if not mask_terms:
+        raise ValueError('method inputs need the catalogue terms (titles are always masked for methods)')
+    return build_item(ctx, test, mask_terms=mask_terms, heldout=True)
+
+
+def build_item(ctx, test, mask_terms=None, heldout=False):
     """Whitelisted, redacted evidence item for one failing episode (a plain dict; keys exactly ITEM_FIELDS).
-    mask_terms=None (default): the title is shown unchanged."""
+    mask_terms=None (default): the title is shown unchanged. heldout=True: D73 B+ title (item_title)."""
     run = test.get('run') or {}
     idents = [ctx.get('callId'), ctx.get('label'), run.get('uid')]
     st, a = anchor(test)
@@ -226,9 +270,7 @@ def build_item(ctx, test, mask_terms=None):
         marked = {'kind': 'assertion', 'step': failing_step, 'assertion': a['index'] + 1, 'type': a['type'], 'op': a['op']}
         other = [{'step': failing_step, 'assertion': x['index'] + 1, 'type': x['type'], 'op': x['op']}
                  for x in st.get('assertions', []) if not x['passed'] and x['index'] != a['index']]
-    title = _redact(test.get('title'), idents)
-    if mask_terms:
-        title, _ = mask_title(title, mask_terms)
+    title = item_title(ctx, test, mask_terms, heldout)
     return {
         'title': title,
         'operations': [o for o in test.get('operations', [])],
@@ -337,3 +379,30 @@ def leak_scan(text, catalogue_dir=None, context=30):
             a, b = max(0, m.start() - context), min(len(text), m.end() + context)
             hits.append((name, m.group(0), text[a:b].replace('\n', ' ')))
     return hits
+
+
+# ---- held-out leak report (D73 option B+, rule 3) ------------------------------------------------------
+# Patterns that can only come from our harness, never from a server response: any hit stops the held-out build.
+STOP_PATTERNS = ('call-id format', 'call-id arm segment', 'run uid format', 'catalogue entry name')
+TITLE_LINE_PREFIX = '**Test title:** '
+HELDOUT_TITLE_NOTE = ('Where a title shows [term removed], words were removed automatically; '
+                      'do not draw any conclusion from this.')
+
+
+def leak_counts(sheet, catalogue_dir=None):
+    """Aggregate leak report for one sheet: {(pattern, 'title' | 'exchange'): count}. No matched text or context is
+    returned, so nobody reads held-out content to resolve a hit. 'title' = the test-title line; 'exchange' = the rest
+    of the sheet (requests, responses, runner text), which stays verbatim (protocol 6.4)."""
+    title_lines = [l for l in sheet.splitlines() if l.startswith(TITLE_LINE_PREFIX)]
+    rest = '\n'.join(l for l in sheet.splitlines() if not l.startswith(TITLE_LINE_PREFIX))
+    counts = {}
+    for loc, text in (('title', '\n'.join(title_lines)), ('exchange', rest)):
+        for name, _m, _c in leak_scan(text, catalogue_dir):
+            counts[(name, loc)] = counts.get((name, loc), 0) + 1
+    return counts
+
+
+def heldout_stop(counts):
+    """True if the held-out build must stop: any hit in a title (impossible after masking; a safety net) or any
+    stop-pattern hit anywhere. Other exchange hits (e.g. 64-hex IDs returned by the server) are kept and counted."""
+    return any(loc == 'title' or name in STOP_PATTERNS for (name, loc) in counts)

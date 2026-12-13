@@ -1,8 +1,12 @@
 # Project Status
 
-**Last updated:** 12 Dec 2026 (stream-3 labels frozen, agreement gate passed (E121); consensus on all 60 development items checked (E122); D75 FINAL).
+**Last updated:** 13 Dec 2026 (D73 B+ FINAL and applied, DEV-1/DEV-2 recorded, D77 FINAL; FDR §5 verification PASS (E125); §4.6 part 1 (E126); test counts reconciled (E124); Z's guide package prepared, not sent).
 
 ## Current stage
+
+**13 Dec 2026, 11:47 IST:** owner approved **D73 B+** (FINAL for held-out), DEV-1, DEV-2 and D77. The owner found a parity gap in the first D73 patch (development method inputs unmasked); fixed with `evidence.method_item` plus regression and guard tests, then applied. **13 Dec 2026 (earlier):** D73 B+ patch and DEV-1 prepared. **FDR §5 verification PASS** on development (E125; r2b untested on real data). **§4.6 part 1** done (14 Java tests; suite 83 OK); it found protocol §4.2 wrong about `x-nullable` (DEV-2, approved; E126). Test counts reconciled (E124). **Open for Day-5 readiness:** §4.6 part 2 (SC rules + fixtures, input join), Podman/nocodb base-URL redaction in the extractor (it knows only Dolibarr URLs). Schedule unchanged; progress review on 15 Dec.
+
+**13 Dec 2026:** D73 held-out title options prepared from development evidence only (E123; `docs/proposals/2026-12-13_D73_heldout_titles.md`). On development, unmasked catalogue names give the arm exactly for 77% of B/C tests; arm-A titles never contain one; the title was never key evidence in the 60 consensus items. Recommendation **B+**: mask catalogue names, same title for every method that reads one, mechanical leak-hit rule without reading held-out sheets, one neutral README sentence; guide unchanged. (Owner chose B+ at 11:47 IST; see above.) Z's package (frozen guide v2 only, `6d5b0637…`) is prepared in `restdd-repo\followup\z-guide-v2\` and **not yet sent**; question log `followup/guide/Z_QUESTION_LOG.md`. Day-3 system work (§4.6, §5) not started. Follow-up analysis suite (Python): 49 tests OK; Java system suite not re-run (E124).
 
 **12 Dec 2026:** the 20 stream-3 label files are frozen by hash and committed; agreement on frozen v2 passes the gate (coarse κ .697 [.370, .927], AC1 .770 [.547, .943]; 4 Request/Assertion disagreements; guide unchanged; E121). Annotators 1 and 2 held the consensus meeting on all 60 development items; the filled file and the readings file match the owner's hashes and pass every E118 check (0 problems; E122). One mismatch is reported and kept as recorded by the owner's decision: S2854 keeps a contract-silence pointer that reading (7) removed from S8494 (key evidence only; no label affected). D75 is FINAL. Still open: Z's guide issue (before Day 5), the held-out title policy (D73, by Day 4), the Day-3 system work (§4.6, §5).
 
@@ -222,6 +226,8 @@ Handover §9 pre-implementation work:
 Paper sections (introduction, related work, approach, design, threats) are drafted in parallel on Days 1–8.
 
 ## Next task
+
+**13 Dec 2026 — next.** **Owner:** push the 13-Dec bundle from WSL; send Z `restdd-repo\followup\z-guide-v2\ANNOTATION_GUIDE_v2.md` (that file only, SHA-256 `6d5b0637…f065`) and give the date, time and channel. **Claude (before any held-out sheet):** (1) Podman/nocodb base-URL normalisation in the extractor, with tests; (2) §4.6 part 2: SC rules + positive/negative fixtures, whitelist-only loader (no arm, strategy or prompt in any method input); then Day 4 (LLM component, operating point, H2 comparator, development run). Progress review on 15 Dec; schedule unchanged.
 
 **12 Dec 2026 — after the 60-item consensus check (E121, E122).** **Owner:** push `followup-diagnosis` if Claude cannot. **Next work:** held-out title policy (D73, due Day 4); Z's guide v2 issue before Day 5; Day-3 system work (contract checks + unit tests, protocol §4.6; FDR verification, §5). Model: Opus 5.5, high, for D73 and the Z issue; Sonnet 5.5, medium, for contract-check code.
 

@@ -1,0 +1,26 @@
+{
+ "catalogue_terms": 25,
+ "per_arm": {
+  "A": {
+   "bare": 0,
+   "base_after": 0,
+   "cross": 0,
+   "n": 231,
+   "named": 0
+  },
+  "B": {
+   "bare": 149,
+   "base_after": 0,
+   "cross": 0,
+   "n": 253,
+   "named": 230
+  },
+  "C": {
+   "bare": 24,
+   "base_after": 0,
+   "cross": 0,
+   "n": 261,
+   "named": 166
+  }
+ }
+}

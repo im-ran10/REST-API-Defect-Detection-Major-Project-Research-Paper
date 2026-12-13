@@ -4,6 +4,42 @@ All notable changes to project documentation, decisions, design and code. Newest
 
 ## [Unreleased]
 
+### 2026-12-13 (11:47 IST onwards) — D73 B+ applied (DEV-1); DEV-2; D77 FINAL
+
+**Added**
+- `followup/protocol/DEVIATIONS.md` (the protocol's §10 deviation log): DEV-1 held-out titles (D73 B+), DEV-2 `x-nullable` correction. `PROTOCOL.md` unchanged.
+- `followup/analysis/test_d73_heldout.py` (19 tests: masking, parity regression, guard, leak report, CLI).
+
+**Changed**
+- `followup/analysis/evidence.py`: `mask_title_heldout`, `item_title`, `method_item` (the only builder of method inputs; always masked), `leak_counts`, `heldout_stop`, `STOP_PATTERNS`, `HELDOUT_TITLE_NOTE`. Development builds byte-identical.
+- `followup/analysis/build_sheets.py`: `--heldout` mode; development mode refuses non-Dolibarr units.
+- DECISIONS D73 (FINAL for held-out, B+), D77 (FINAL, synthetic-only limitation); RESEARCH_LOG E125 (three separate FDR claims), E126; PROJECT_STATUS.
+
+### 2026-12-13 (later) — FDR verification (E125); §4.6 part 1 (E126); test counts (E124)
+
+**Added**
+- `followup/fdr/`: `vendor/error_analyzer.py` (unchanged, hash-pinned), `vendor/LICENSE` (MIT), `vendor/SOURCE.md`, `fdr_rules.py`, `rule_table.py`, `verify_fdr.py`, `test_fdr.py` (14 tests), `out/fdr_verification_dev.json`.
+- `system/src/test/java/restdd/dsl/ContractCoverageTest.java` (14 tests; test only, no main code change).
+
+**Changed**
+- Documentation: RESEARCH_LOG E124–E126; DECISIONS D77 (PROPOSED); PROJECT_STATUS.
+
+**Not changed**
+- Protocol, guide v2, FDR_FIDELITY.md, main-experiment code.
+
+### 2026-12-13 — D73 held-out title options (E123); Z's guide package prepared
+
+**Added**
+- `docs/proposals/2026-12-13_D73_heldout_titles.md`: options A, B, B+ (recommended), C; leak risks; effect on protocol and paper.
+- `followup/analysis/title_arm_check.py` (aggregate per-arm title counts; development data only, refuses non-Dolibarr keys) and `test_title_arm_check.py` (3 tests; suite 49 OK); output `followup/analysis/out/d73_title_arm_dev.json`.
+- `followup/guide/Z_QUESTION_LOG.md`: issue record and question log for the third annotator (D71); issue fields TBD.
+
+**Changed**
+- Documentation: RESEARCH_LOG E123; DECISIONS D73 (options prepared; status unchanged, owner to decide) and a §5 history row; PROJECT_STATUS.
+
+**Not changed**
+- Protocol, guide v2 (frozen), `evidence.py`, `build_sheets.py`, system code. No held-out record was read.
+
 ### 2026-12-12 — Stream-3 labels and agreement; consensus on all 60 development items (E121, E122, D75)
 
 **Added**

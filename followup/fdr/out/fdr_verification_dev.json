@@ -1,0 +1,57 @@
+{
+ "base_path": "/api/index.php",
+ "dev_items": {
+  "category_C_only": {
+   "1": 17,
+   "5": 1,
+   "6": 3,
+   "7": 39
+  },
+  "category_with_r2b": {
+   "1": 17,
+   "5": 1,
+   "6": 3,
+   "7": 39
+  },
+  "counts": {
+   "agree_C_only": 60,
+   "agree_with_r2b": 60,
+   "r2b_changed_category": 0,
+   "r2b_fired": 0,
+   "route_ambiguous": 0,
+   "route_unmatched": 0,
+   "units": 60
+  },
+  "r2b_changes": {}
+ },
+ "frame": {
+  "category_C_only": {
+   "1": 315,
+   "3": 6,
+   "4": 9,
+   "5": 4,
+   "6": 55,
+   "7": 356
+  },
+  "category_with_r2b": {
+   "1": 315,
+   "3": 6,
+   "4": 9,
+   "5": 4,
+   "6": 55,
+   "7": 356
+  },
+  "counts": {
+   "agree_C_only": 745,
+   "agree_with_r2b": 745,
+   "r2b_changed_category": 0,
+   "r2b_fired": 0,
+   "route_ambiguous": 0,
+   "route_unmatched": 1,
+   "units": 745
+  },
+  "r2b_changes": {}
+ },
+ "operations": 392,
+ "operations_with_response_fields": 6
+}
