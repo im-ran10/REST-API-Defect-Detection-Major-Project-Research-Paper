@@ -10,6 +10,15 @@ All notable changes to project documentation, decisions, design and code. Newest
 - `docs/proposals/2026-12-13_SC_rules_design.md` (revision 3; approved by the owner 13 Dec 2026, 22:23 IST).
 - `followup/analysis/authored_assertions.py`: whitelist-only loader of authored assertion fields from `calls.jsonl` (reads `callId` as join key, `project` as development-only guard, `response`; emits only `type, op, path, name, value, left, right` per executed assertion), join checks, identifier redaction, stop-pattern leak check, `authored_fingerprint()` (`dc323540…98e9d`), `diagnosis_input()` = `{item: method_item, authored}` (D79).
 - `followup/analysis/test_authored_assertions.py` (21 tests: canary record, exact keys, development-only guard, join checks, redaction, leak stop, pinned fingerprints; sheet whitelist fingerprint `a68e4e03…461c47` unchanged).
+- `system/src/main/java/restdd/diagnose/` (new package): `ScEngine` (SC-S1–S3, SC-B1–B6, PV; P1–P4), `ScResult`, `ScInput` (Java-side input whitelist), `RouteMatcher` (§7 matching rule on the executed request; UNMATCHED/AMBIGUOUS), `SchemaPath` (path walk, L1 check).
+- `system/src/main/java/restdd/dsl/ContractChecks.java`, `system/src/main/java/restdd/exec/AssertionSemantics.java`: public delegation to `StaticValidator.checkValue`/`scalarProblem` and `AssertionEvaluator.apply` (no behaviour of their own; no existing class changed).
+- `system/src/test/java/restdd/diagnose/ScEngineTest.java` (69 tests: one positive and one negative fixture per rule row, edge cases, no-unique-operation pairs, routes, input whitelist, one test through `SpecNormaliser`). Java total 152.
+
+**Changed**
+- Design rev. 3 wording (owner, 14 Dec 2026, 15:36 IST, option A): SC-B6 fires only for an explicitly documented 2xx; the contradictory "range/default-documented status → EVIDENCE" phrase removed; D78 #10 reworded; D78 #13 added (reporting only: P1–P3 null when SC-S3 fires).
+
+**Fixed (before commit)**
+- SC-B4 CONTRA entailment used type subsumption instead of overlap (asserted integer vs documented number was wrongly decisive); regression test `b4ContraIntegerVsNumberFiresNotDecisive`.
 
 ### 2026-12-13 (afternoon) — Podman/nocodb base URLs in the extractor (E127); Z's guide issued
 

@@ -1,6 +1,7 @@
 # Design: SC rules (protocol §4.5) and the authored-assertion loader — §4.6 part 2
 
-Status: **PROPOSED, revision 3** (13 Dec 2026, after the owner's reviews at 22:00 and 22:15 IST). Owner approval needed before any
+Status: **APPROVED, revision 3** (owner 13 Dec 2026, 22:23 IST), with the SC-B6 wording correction of 14 Dec 2026, 15:36 IST
+(option A: the contradictory "range/default → EVIDENCE" phrase removed; the trigger column and frozen §4.5 decide). Owner approval needed before any
 code. Development data only.
 Frozen texts not touched: `PROTOCOL.md`, guide v2, the main experiment (`freeze-v1`).
 
@@ -110,7 +111,7 @@ condition and the §4.4 entailment all hold.
 | SC-B5 CONTRA | op compares the field with expected value(s) (`equals`, `in`, `contains`, `matches`, `gt`… — not `isType`, length ops, presence ops); field has `enum`; every expected value's text matches no enum text; actual inside enum | CONTRA | P1–P4; §4.3 text condition; entailment: no enum value would pass the assertion (runner semantics, `AssertionEvaluator.apply`) → A3 |
 | SC-B5 DEVIATES | field has `enum`; actual outside enum | DEVIATES | never |
 | SC-B6 status | anchor `responseSchema` fails only because the status is undocumented | EVIDENCE (as SC-S2) | never |
-| SC-B6 DEVIATES | `responseSchema` fails on an explicitly documented 2xx with a JSON schema; issues from `StaticValidator.schemaIssues`, classified per issue path | DEVIATES | level-1, P3, P4 and ≥ 1 type mismatch or missing required field on a composition-free path, not null, not integer-float → S1. Only enum, composition, null or integer-float issues, or a range/default-documented status → EVIDENCE |
+| SC-B6 DEVIATES | `responseSchema` fails on an explicitly documented 2xx with a JSON schema; issues from `StaticValidator.schemaIssues`, classified per issue path | DEVIATES | level-1, P3, P4 and ≥ 1 type mismatch or missing required field on a composition-free path, not null, not integer-float → S1. Only enum, composition, null or integer-float issues → not decisive (evidence only). A status documented only by range or `default` gives no SC-B6 finding (owner, 14 Dec 2026: option A; D78 #10) |
 
 Header and compare anchors: no SC rule (response headers are SILENT, §4.3); PV only. SETUP_ERROR: S2/S3 and P1–P4
 only. Descriptions are never read (§4.5). No unique operation (unmatched or tie): only SC-S3 can fire (D78 #12).
@@ -172,9 +173,10 @@ path are walked instead of SILENT; PV now covers status codes and the expected o
 | 7 | Composition on the path: allOf merged, oneOf/anyOf walked by branch; verdicts fire, never decisive. SILENT only for §4.3 SILENT cases | §4.2, §4.3, P2 |
 | 8 | References in expected values resolved as the runner does; unresolvable → rule not evaluated | runner `Refs` [V] |
 | 9 | B4 "=" / "≠" are type-name comparisons; decisiveness by entailment (type compatibility, nullable) | §4.5 B4; §4.4 entailment |
-| 10 | B6: decisive only on the listed issue kinds; enum issues as B5 DEVIATES (evidence only); range/default status not "explicitly documented" | §4.5 B5, B6 |
+| 10 | B6: fires only for an explicitly documented 2xx (a range- or `default`-only status gives no SC-B6 finding); decisive only on the listed issue kinds; enum issues as B5 DEVIATES (evidence only) | §4.5 B5, B6; owner 14 Dec (option A) |
 | 11 | PV covers every expected literal (incl. status codes, `compare` right operand); `isType` type names are not literals | §4.5 PV |
 | 12 | No unique operation (no candidate, or a tie identical up to parameter names): SC-S3 still evaluated from the actual status; SC-S2 and every other operation-dependent rule SILENT; P1–P3 not evaluable; PV without the spec source; the unmatched route is metadata, never evidence about the status | see "Check against the frozen text" below |
+| 13 | Reporting only: when SC-S3 fires, P1–P3 are reported as null ("specification not consulted"), as for no unique operation; no rule, trigger or decisiveness changes | §4.5 SC-S3; owner 14 Dec |
 
 **Check against the frozen text (D78 #12).** (a) §4.5 SC-S3 "any 5xx → spec not consulted" needs no specification,
 so it is evaluable without an operation. (b) SC-S2 "actual status undocumented" and SC-B6 "status undocumented" are
