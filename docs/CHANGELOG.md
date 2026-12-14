@@ -20,6 +20,13 @@ All notable changes to project documentation, decisions, design and code. Newest
 **Fixed (before commit)**
 - SC-B4 CONTRA entailment used type subsumption instead of overlap (asserted integer vs documented number was wrongly decisive); regression test `b4ContraIntegerVsNumberFiresNotDecisive`.
 
+**Docs (stage 3)**
+- `followup/protocol/DEVIATIONS.md`: DEV-3 (SC-B2 decisive for `exists` only), text as approved.
+- `docs/DECISIONS.md`: D78 (SC-rule clarifications #1–#13, B1–B3) and D79 (identical `{item, authored}` input for all seven methods), both FINAL; status-history rows.
+- `followup/protocol/SEPARATION_AUDIT.md`: item 6 (diagnosis-input loader; fingerprint and canary evidence; real-data run pending).
+- `docs/RESEARCH_LOG.md`: E128. `docs/ARCHITECTURE.md`: follow-up diagnosis components. `docs/PROJECT_STATUS.md`: current stage and next task.
+- Unchanged: `followup/protocol/PROTOCOL.md`, guide v2, the main experiment (`freeze-v1`), `README.md` (no setup or usage change).
+
 ### 2026-12-13 (afternoon) — Podman/nocodb base URLs in the extractor (E127); Z's guide issued
 
 **Added**

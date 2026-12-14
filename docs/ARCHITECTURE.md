@@ -35,6 +35,19 @@
 > - `restdd.prompt.PromptBuilder` + `resources/prompts/system.txt` (T4/T6, draft until the freeze): one system prompt for all arms (format, rules, one worked example on a fictional books API, D35, ~1,000 tokens); user prompt = operation slice + **related operations** (method, path, summary ≤ 80 characters of the other operations sharing the first two static path segments, at most 20, deterministic and defect-independent, so tests can create and read back resources) + exploration shapes + fixture names + the arm's task section (Arm A text from final methodology §4.2).
 > - **Compaction rule measured (E42, D41):** description cap 200, drop examples, drop schema-internal descriptions, 2xx response schemas to depth 2; applied to every operation of every project for all arms. To be confirmed at G1.
 
+## Follow-up study: diagnosis input and SC rules (branch `followup-diagnosis`, 14 Dec 2026)
+
+Design: `docs/proposals/2026-12-13_SC_rules_design.md` (rev. 3, owner-approved; D78, D79, DEV-3). Not wired to any method yet (Day 4).
+
+| Part | Where | Does |
+|---|---|---|
+| Diagnosis input (Python, researcher side) | `followup/analysis/authored_assertions.py` | `load_calls` reads `calls.jsonl` (only `callId` as join key, `project` as development-only guard, `response`), keeps only `tests[i].steps[j].assertions[k]` fields `type, op, path, name, value, left, right`; `authored_for` joins to the executed test (count and type/op checks), redacts identifiers, stops on harness-only patterns; `diagnosis_input` = `{item: evidence.method_item, authored}`, identical for all seven methods (D79) |
+| Input whitelist (Java) | `restdd.diagnose.ScInput` | Rejects any key outside the item/authored whitelists |
+| Route matching | `restdd.diagnose.RouteMatcher` | Executed request → operation by the protocol-§7 rule; `MATCHED` / `UNMATCHED` / `AMBIGUOUS` (metadata only) |
+| Schema path walk | `restdd.diagnose.SchemaPath` | Assertion path over the normalised response schema: documented / required / types / enum / composition; SILENT for map values, recursion, depth > 12; §7 L1 check |
+| SC rules + PV | `restdd.diagnose.ScEngine`, `ScResult` | SC-S1–S3, SC-B1–B6 on the anchor, P1–P4, provenance tags; label only on decisive verdicts (A1, A2, A3, S1) |
+| Delegation helpers | `restdd.dsl.ContractChecks`, `restdd.exec.AssertionSemantics` | Public access to `StaticValidator.checkValue`/`scalarProblem` and `AssertionEvaluator.apply`; no behaviour of their own |
+
 ## Design principles
 
 **FINAL — D0.3–D0.6:**

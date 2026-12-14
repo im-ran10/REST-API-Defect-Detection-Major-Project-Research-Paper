@@ -39,3 +39,20 @@ Protocol Rev. 9.1 (frozen 7 Dec 2026, tag `followup-protocol-v1`) says: "Any lat
 | Change | None to code or rules. The [V] statement is corrected to: "vendor `x-*` dropped; `x-nullable: true` survives as `nullable: true` through swagger-parser's conversion (Podman spec has 2)". |
 | Effect | For the two Podman fields marked `x-nullable`, a `null` value raises no issue (consistent with the specification's intent), instead of the "null on a field not marked nullable" evidence-only case of §4.3. No hypothesis, estimand or rule changes. |
 | Status | Approved by the owner, 13 Dec 2026, 11:47 IST. `PROTOCOL.md` is unchanged; this entry is the correction. |
+
+## DEV-3 — SC-B2 decisive for `exists` only (protocol §4.5)
+
+| Field | Record |
+|---|---|
+| Protocol text affected | §4.5, SC-B2: "documented required field absent → DEVIATES; decisive only for exists/isNotEmpty on a composition-free path" |
+| Change | Decisive only for `exists` (with P1–P4 and a composition-free path). `isNotEmpty` on a documented required absent field gives DEVIATES, not decisive (passed to the LLM as evidence) |
+| Reason | §4.4 entailment: a compliant response can carry the required field as `""`, `[]`, `{}` (or null if nullable) and still fail `isNotEmpty`, so a compliant response does not necessarily pass the anchor. The owner chose the conservative reading over a type-conditional one |
+| Decided | 13 Dec 2026, 22:00 IST, by the owner |
+| Decided on | The frozen protocol text and synthetic reasoning only; no development output of the SC engine exists, no held-out data read |
+| Timing | Before any SC implementation, the system freeze, the held-out draw and any held-out sheet |
+| Effect | Fewer decisive verdicts (more items go to the LLM); no change to RQs, H1/H2, estimands, sample sizes, taxonomy, guide v2 or the whitelist |
+
+**Implementation.** `system/src/main/java/restdd/diagnose/ScEngine.java` (`bodyRules`: decisive only when the op is `exists`); tests `b2PositiveExistsDecisive`, `b2IsNotEmptyNeverDecisiveDev3` in `system/src/test/java/restdd/diagnose/ScEngineTest.java`. Design: `docs/proposals/2026-12-13_SC_rules_design.md` (revision 3, section 6).
+
+**Status.** Approved by the owner exactly as written, 13 Dec 2026, 22:23 IST (design revision 3). `PROTOCOL.md` is unchanged; this entry is the deviation.
+

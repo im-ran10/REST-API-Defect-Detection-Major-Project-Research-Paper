@@ -1,10 +1,12 @@
 # Project Status
 
-**Last updated:** 13 Dec 2026, afternoon (Z's guide issued 11:55 IST; Podman/nocodb base-URL normalisation done (E127)).
+**Last updated:** 14 Dec 2026, afternoon (§4.6 part 2 done: authored-assertion loader and SC rules, E128; D78, D79, DEV-3).
 
 ## Current stage
 
-**13 Dec 2026, afternoon:** Z received the frozen guide v2 only (sent 11:55 IST by WhatsApp, opened 12:00 IST; no earlier version). The extractor now maps the Podman and nocodb base URLs to `http://api.local` (E127); development builds unchanged. No freeze, held-out draw, sheet or method run.
+**14 Dec 2026:** §4.6 part 2 is done (E128). Design rev. 3 approved by the owner (13 Dec, 22:23 IST; SC-B6 wording corrected 14 Dec, 15:36 IST, option A). Python: whitelist-only authored-assertion loader and `diagnosis_input` (identical for all seven methods, D79), 21 tests incl. a canary record; suite 92 OK, FDR 14 OK. Java: `restdd.diagnose` (SC-S1–S3, SC-B1–B6, PV, P1–P4) with 69 synthetic tests; `mvn -o test` 152 OK. DEV-3 recorded (SC-B2 decisive for `exists` only); D78 (clarifications) and D79 FINAL; separation-audit item 6 done on synthetic evidence. Not done: the loader has not run on real development data; the engine is not wired to any method. No freeze, held-out draw, sheet or method run; `PROTOCOL.md`, guide v2 and the main experiment unchanged.
+
+*[Historical entry. Superseded by the 14 Dec entry above on §4.6 part 2.]* **13 Dec 2026, afternoon:** Z received the frozen guide v2 only (sent 11:55 IST by WhatsApp, opened 12:00 IST; no earlier version). The extractor now maps the Podman and nocodb base URLs to `http://api.local` (E127); development builds unchanged. No freeze, held-out draw, sheet or method run.
 
 *[Historical entry. Superseded on the base-URL item only: the Podman/nocodb base-URL normalisation is done (E127).]* **13 Dec 2026, 11:47 IST:** owner approved **D73 B+** (FINAL for held-out), DEV-1, DEV-2 and D77. The owner found a parity gap in the first D73 patch (development method inputs unmasked); fixed with `evidence.method_item` plus regression and guard tests, then applied. **13 Dec 2026 (earlier):** D73 B+ patch and DEV-1 prepared. **FDR §5 verification PASS** on development (E125; r2b untested on real data). **§4.6 part 1** done (14 Java tests; suite 83 OK); it found protocol §4.2 wrong about `x-nullable` (DEV-2, approved; E126). Test counts reconciled (E124). **Open for Day-5 readiness:** §4.6 part 2 (SC rules + fixtures, input join), Podman/nocodb base-URL redaction in the extractor (it knows only Dolibarr URLs). Schedule unchanged; progress review on 15 Dec.
 
@@ -229,7 +231,9 @@ Paper sections (introduction, related work, approach, design, threats) are draft
 
 ## Next task
 
-**13 Dec 2026, afternoon — next.** **Claude:** §4.6 part 2: SC rules (§4.5) with one positive and one negative synthetic fixture each, and a whitelist-only loader (no arm, strategy or prompt in any method input); design first (Opus 5.5, high). Then Day 4 (LLM component, operating point, H2 comparator, development run). Progress review on 15 Dec; schedule unchanged.
+**14 Dec 2026 — next.** **Owner:** (1) push the bundle of commits `58247fb`, `99d47cb` and the stage-3 docs commit from WSL; (2) optional but recommended before Day 4: in WSL, run the loader once over the development `calls.jsonl` and the 745 development units (join checks on real data; it refuses non-Dolibarr records) and run `mvn test`. **Claude:** Day 4: LLM component, operating point, H2 comparator, development run of all 7 methods, every input via `authored_assertions.diagnosis_input` (D79); wire `restdd.diagnose.ScEngine` into the hybrid. Model: Opus 5.5, high. Progress review on 15 Dec; schedule unchanged.
+
+*[Historical entry. Superseded: §4.6 part 2 is done (E128).]* **13 Dec 2026, afternoon — next.** **Claude:** §4.6 part 2: SC rules (§4.5) with one positive and one negative synthetic fixture each, and a whitelist-only loader (no arm, strategy or prompt in any method input); design first (Opus 5.5, high). Then Day 4 (LLM component, operating point, H2 comparator, development run). Progress review on 15 Dec; schedule unchanged.
 
 *[Historical entry. Superseded: the push is done (`f722457`), Z received guide v2 on 13 Dec, 11:55 IST, and item (1), the Podman/nocodb base-URL normalisation, is done (E127).]* **13 Dec 2026 — next.** **Owner:** push the 13-Dec bundle from WSL; send Z `restdd-repo\followup\z-guide-v2\ANNOTATION_GUIDE_v2.md` (that file only, SHA-256 `6d5b0637…f065`) and give the date, time and channel. **Claude (before any held-out sheet):** (1) Podman/nocodb base-URL normalisation in the extractor, with tests; (2) §4.6 part 2: SC rules + positive/negative fixtures, whitelist-only loader (no arm, strategy or prompt in any method input); then Day 4 (LLM component, operating point, H2 comparator, development run). Progress review on 15 Dec; schedule unchanged.
 
