@@ -4,6 +4,12 @@ All notable changes to project documentation, decisions, design and code. Newest
 
 ## [Unreleased]
 
+### 2026-12-14 (evening) — one-off real-data check of the authored-assertion loader (before Day 4)
+
+**Added**
+- `followup/analysis/check_authored_dev.py`: runs `authored_assertions.load_calls` on the development `calls.jsonl` and `diagnosis_input` on all first episodes of the development run (745-unit frame) and on the development items given by key files (40 + 20). Prints aggregate counts and hashes only (failures by message class with numbers removed, anchor-field coverage by assertion type, guard violations, input-set SHA-256, input file SHA-256s); refuses non-Dolibarr data; exit 1 on any join failure, leak stop or guard violation. Run by the owner in WSL (separation-audit item 6, real-data part).
+- `followup/analysis/test_check_authored_dev.py` (6 synthetic tests, including a no-content-printed test). Python `followup/analysis` 98 OK, `followup/fdr` 14 OK.
+
 ### 2026-12-13 (night) — §4.6 part 2: authored-assertion loader and SC rules (design rev. 3, owner-approved 22:23 IST)
 
 **Added**
