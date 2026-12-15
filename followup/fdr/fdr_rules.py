@@ -213,3 +213,10 @@ def fdr_diagnose(test, ops, base_path='', fields_by_op=None):
     r = ErrorAnalyzer().analyze(response, request, graph)
     return {'index': r['index'], 'category': r['category'], 'label': FDR_TO_LABEL[r['index']],
             'producer_edge_unsatisfied': r['evidence']['producer_edge_unsatisfied'], **info}
+
+
+def fdr_diagnose_item(item, ops, fields_by_op=None):
+    """D80 (4): the same prediction from a diagnosis-method input item (D79) instead of the raw record. The item's
+    steps carry the same request/response fields; URLs already use the neutral base http://api.local, so the base path
+    is ''. Parity with fdr_diagnose on all development frame units is checked by fdr_parity.py before use."""
+    return fdr_diagnose({'run': {'steps': item.get('steps') or []}}, ops, '', fields_by_op)

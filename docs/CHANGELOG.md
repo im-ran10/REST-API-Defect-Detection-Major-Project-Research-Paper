@@ -4,6 +4,14 @@ All notable changes to project documentation, decisions, design and code. Newest
 
 ## [Unreleased]
 
+### 2026-12-15 — Day 4, stage 1: diagnosis-input file and FDR item adapter (D79, D80)
+
+**Added**
+- `followup/analysis/build_diag_inputs.py`: writes `diag_inputs.jsonl` (`{"id", "input": diagnosis_input(...)}` for every development frame unit; sheet IDs from the private `id_key.csv` files for the 60 items, `F####` in SHA-256(key) order for the rest; no unit key or call ID) and `dev_ids.txt`; prints counts and input-set hashes (same definition as E129). Development data only.
+- `followup/fdr/fdr_rules.py`: `fdr_diagnose_item` (FDR rules fed from the method input item, base path `''`); the raw-record adapter and the vendored analyzer are unchanged.
+- `followup/fdr/fdr_parity.py`: item adapter vs raw adapter on every development frame unit (category, operation, route flags, r2b flag); counts only; exit 1 on any difference.
+- Tests: `test_build_diag_inputs.py` (4), `test_fdr_parity.py` (3). Python `followup/analysis` 102 OK, `followup/fdr` 17 OK.
+
 ### 2026-12-15 (morning) — D80 FINAL; loader real-data evidence (E129); Day-4 design note
 
 **Added**
