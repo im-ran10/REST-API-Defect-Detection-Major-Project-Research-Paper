@@ -4,6 +4,18 @@ All notable changes to project documentation, decisions, design and code. Newest
 
 ## [Unreleased]
 
+### 2026-12-15 — Verdict-block problem analysis (E135): pre-registered diagnostic and scope-qualified rendering proposal
+
+**Added**
+- `followup/analysis/verdict_block_diag.py` + `test_verdict_block_diag.py` (2 synthetic tests): development-only, aggregate diagnostic of the SC/PV verdict block; hypothesis H-PV and predictions P1–P4 in the docstring, fixed before the first run.
+- `docs/proposals/2026-12-15_verdict_block_evidence_rendering.md` (PROPOSED): answers to the owner's four questions; rendering defect found by code reading (UNGROUNDED gloss names a spec search made only for body anchors); scope-qualified evidence correction with a decision rule fixed in advance; original hybrid kept as exploratory hybrid-v0.
+- `docs/RESEARCH_LOG.md`: E135.
+
+**Changed**
+- `docs/PROJECT_STATUS.md`: next task.
+
+No system code changed. DECISIONS, DEVIATIONS, `PROTOCOL.md`, guide v2 unchanged.
+
 ### 2026-12-15 — A2 candidate run, development evaluation and H2 comparator (E133, E134); DEV-4 complete; freeze-readiness note
 
 **Added**
