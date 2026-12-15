@@ -4,6 +4,17 @@ All notable changes to project documentation, decisions, design and code. Newest
 
 ## [Unreleased]
 
+### 2026-12-15 (morning) — D80 FINAL; loader real-data evidence (E129); Day-4 design note
+
+**Added**
+- `docs/DECISIONS.md`: D80 (follow-up method definitions, sampling and invalid-sample rules, forced label f(S), hybrid routing with no fall-through from the decisive branch, H2 tie order, development operating-point procedure; majority class labelled an in-sample development baseline), FINAL (owner, 15 Dec 2026, 09:57 IST), with its full wording and a status-history row.
+- `docs/RESEARCH_LOG.md`: E129 (authored-assertion loader on real development data: 745/745 and 60/60, 0 failures; input-set hashes).
+- `docs/proposals/2026-12-14_day4_methods_design.md` (approved Day-4 design: data flow, components, run sequence, tests).
+
+**Changed**
+- `followup/protocol/SEPARATION_AUDIT.md`: item 6 complete (real data, E129).
+- `docs/PROJECT_STATUS.md`: current stage and next task.
+
 ### 2026-12-14 (evening) — one-off real-data check of the authored-assertion loader (before Day 4)
 
 **Added**
