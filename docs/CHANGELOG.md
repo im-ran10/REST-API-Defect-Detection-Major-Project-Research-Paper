@@ -4,6 +4,18 @@ All notable changes to project documentation, decisions, design and code. Newest
 
 ## [Unreleased]
 
+### 2026-12-15 — A2 candidate run, development evaluation and H2 comparator (E133, E134); DEV-4 complete; freeze-readiness note
+
+**Added**
+- `docs/RESEARCH_LOG.md`: E133 (A2 candidate run: C1 = 56/60 = C0, not adopted, default 3/3 stays, coverage check not met; push of `4b76b55` verified), E134 (development evaluation of the seven methods; H2 comparator LLM only; hybrid below LLM only on development, exploratory).
+- `docs/proposals/2026-12-15_system_freeze_readiness.md` (PROPOSED): freeze conditions, what the freeze would pin, and the owner's decision before the freeze (A freeze as is / B diagnose the verdict block first).
+
+**Changed**
+- `followup/protocol/DEVIATIONS.md`: DEV-4 completed (outcome, record hash; owner to confirm the text).
+- `docs/PROJECT_STATUS.md`: current stage, next task.
+
+No code changed. DECISIONS unchanged (D80 applied as written; the H2 comparator is fixed by D80 (5) and is frozen only in the system freeze commit). ARCHITECTURE, README and EXPERIMENT_PROTOCOL (main experiment) need no update.
+
 ### 2026-12-15 — Day 4 development run checked: evidence E130–E132, operating-point candidate A2 (DEV-4 opened)
 
 **Added**
