@@ -13,6 +13,7 @@ All notable changes to project documentation, decisions, design and code. Newest
 
 **Changed**
 - `README.md`: Day-4 command sequence.
+- `restdd.cli.Diagnose` now has its own `main` (`java -cp target/restdd.jar restdd.cli.Diagnose ...`) and `restdd.cli.Main` is restored byte for byte to `ec72611`, so no existing class differs from the protocol-freeze state of the branch.
 
 ### 2026-12-15 — Day 4, stage 2: Java diagnosis methods and `diagnose` command (D80)
 
@@ -21,7 +22,7 @@ All notable changes to project documentation, decisions, design and code. Newest
 - Tests (synthetic, fake sampler): `StatusHeuristicTest`, `ForcedLabelTest` (every row of the D80 table), `RoutingTest` (no fall-through, decisive order, A1, A2), `DiagnosisPromptTest`, `SamplerTest`, `DiagnoserTest`, `cli.DiagnoseTest` (SC-only end to end; unknown input keys refused). `mvn -o test` 185 OK (152 + 33).
 
 **Changed**
-- `restdd.cli.Main`: `diagnose` command. No existing class's behaviour changed.
+- No existing class changed (the command has its own `main`; see the stage-3 entry).
 - `docs/ARCHITECTURE.md`: Day-4 components.
 
 ### 2026-12-15 — Day 4, stage 1: diagnosis-input file and FDR item adapter (D79, D80)

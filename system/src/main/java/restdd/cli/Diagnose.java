@@ -35,9 +35,10 @@ import java.util.Set;
 import java.util.TreeMap;
 
 /**
- * Follow-up Day 4 (D79, D80): diagnosis methods on the method-input file.
+ * Follow-up Day 4 (D79, D80): diagnosis methods on the method-input file. Own entry point, so that no existing class
+ * (including {@link Main}) changes: {@code java -cp target/restdd.jar restdd.cli.Diagnose ...}
  * <pre>
- *   diagnose --inputs diag_inputs.jsonl --spec SPEC --target TARGET.json --out DIR
+ *   restdd.cli.Diagnose --inputs diag_inputs.jsonl --spec SPEC --target TARGET.json --out DIR
  *            [--guide followup/guide/ANNOTATION_GUIDE_v2.md] [--ids FILE] [--sc-only] [--adjust none|A1|A2]
  *            [--model NAME] [--ollama URL] [--num-ctx 16384] [--num-predict 512]
  * </pre>
@@ -52,6 +53,16 @@ public final class Diagnose {
     private static final ObjectMapper JSON = new ObjectMapper();
 
     private Diagnose() {}
+
+    public static void main(String[] args) throws Exception {
+        Map<String, String> a = new java.util.HashMap<>();
+        for (int i = 0; i < args.length; i++) {
+            if (args[i].startsWith("--")) {
+                a.put(args[i].substring(2), i + 1 < args.length && !args[i + 1].startsWith("--") ? args[++i] : "true");
+            }
+        }
+        run(a);
+    }
 
     public static void run(Map<String, String> a) throws Exception {
         Path inputs = Path.of(Main.need(a, "inputs"));

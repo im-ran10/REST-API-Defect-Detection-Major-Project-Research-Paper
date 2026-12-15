@@ -58,7 +58,7 @@ Design: `docs/proposals/2026-12-13_SC_rules_design.md` (rev. 3, owner-approved; 
 | Samples, forced label | `restdd.diagnose.Sample`, `Sampler`, `OllamaSampler`, `ForcedLabel` | Validity (truncated, thinking, json, schema, label); f(S) rules (a)-(c); 3/3, two-of-three, 5/5 answer rules |
 | Routing | `restdd.diagnose.Routing` | Rules only, LLM only, hybrid without checks, hybrid (decisive branch: forced L, answers iff ≥ 2 plain samples equal L, never falls through); `Adjust` NONE / A1 / A2 |
 | Prompts | `restdd.diagnose.DiagnosisPrompt` | Guide v2 §3-5, §8 verbatim (hash-checked); item with prompt-only caps; spec extract of executed operations; SC/PV block for verdict samples only (empty block → identical prompt) |
-| Per-item run, command | `restdd.diagnose.Diagnoser`, `restdd.cli.Diagnose` (`diagnose`) | SC engine + heuristic + samples + routing per item; `predictions.jsonl` / `sc-only.jsonl` and manifest with hashes and D80 (7) counts |
+| Per-item run, command | `restdd.diagnose.Diagnoser`, `restdd.cli.Diagnose` (own `main`; `java -cp target/restdd.jar restdd.cli.Diagnose`) | SC engine + heuristic + samples + routing per item; `predictions.jsonl` / `sc-only.jsonl` and manifest with hashes and D80 (7) counts |
 
 ## Design principles
 

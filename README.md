@@ -187,11 +187,11 @@ Development (Dolibarr) data only; the sequence and its checks are in `docs/propo
 ```bash
 cd followup/analysis && python3 build_diag_inputs.py <exec-day5.jsonl> <calls.jsonl> --catalogues ../../system/src/main/resources/catalogues --id-key <id_key.csv files> --out <dir>
 cd ../fdr && python3 fdr_parity.py <exec-day5.jsonl> <calls.jsonl> <spec.json> --catalogues ../../system/src/main/resources/catalogues
-cd ../../system && java -jar target/restdd.jar diagnose --inputs <dir>/diag_inputs.jsonl --spec <spec.json> --target <target.json> --out <run dir> [--sc-only] [--ids <dir>/dev_ids.txt] [--adjust none|A1|A2]
+cd ../../system && java -cp target/restdd.jar restdd.cli.Diagnose --inputs <dir>/diag_inputs.jsonl --spec <spec.json> --target <target.json> --out <run dir> [--sc-only] [--ids <dir>/dev_ids.txt] [--adjust none|A1|A2]
 cd ../followup/analysis && python3 op_point.py <run dir> --ids <dir>/dev_ids.txt --out <op_point.json> [--candidate-run <dir>]
 python3 dev_eval.py <adopted run dir> --op-point <op_point.json> --consensus ../labels/dev-consensus-v2/consensus_dev60.csv --inputs <dir>/diag_inputs.jsonl --spec <spec.json> --out <dir>
 ```
-The target file is read for fixture names/values and the auth header name only; no key is needed. `diagnose` needs Ollama with the D55 model; `--sc-only` does not.
+The target file is read for fixture names/values and the auth header name only; no key is needed. `restdd.cli.Diagnose` needs Ollama with the D55 model; `--sc-only` does not.
 
 ## Documentation
 
