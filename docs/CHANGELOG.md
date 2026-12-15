@@ -4,6 +4,16 @@ All notable changes to project documentation, decisions, design and code. Newest
 
 ## [Unreleased]
 
+### 2026-12-15 — Day 4, stage 3: operating-point check and development evaluation (D80)
+
+**Added**
+- `followup/analysis/op_point.py`: D80 (6) on predictions and manifests only (no labels): coverage over all development items, exact d(C), candidate naming (none / A1 / A2), one candidate run checked for identical inputs, model, guide and forced labels, adoption iff d(C1) = 0 or strictly smaller; the record names the adopted predictions by SHA-256.
+- `followup/analysis/dev_eval.py`: refuses to run without that record or on any other predictions file; five-group and fine forced-label macro-F1 and accuracy (consensus U excluded; class set = reference classes), FDR space (hybrid vs FDR rules from the method items; descriptive), H2 selection with the D80 (5) tie order (exact arithmetic, half-up rounding), coverage and selective accuracy, abstention on U, decisive breakdown (exploratory), majority class labelled in-sample, D80 (7) counts, cost per item; writes `dev_eval.json` and a per-item CSV.
+- `followup/analysis/test_day4_eval.py` (12 tests). Python `followup/analysis` 114 OK, `followup/fdr` 17 OK; Java 185 OK (unchanged).
+
+**Changed**
+- `README.md`: Day-4 command sequence.
+
 ### 2026-12-15 — Day 4, stage 2: Java diagnosis methods and `diagnose` command (D80)
 
 **Added**
