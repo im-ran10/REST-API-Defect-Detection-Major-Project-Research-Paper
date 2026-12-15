@@ -56,3 +56,18 @@ Protocol Rev. 9.1 (frozen 7 Dec 2026, tag `followup-protocol-v1`) says: "Any lat
 
 **Status.** Approved by the owner exactly as written, 13 Dec 2026, 22:23 IST (design revision 3). `PROTOCOL.md` is unchanged; this entry is the deviation.
 
+## DEV-4 — Operating-point adjustment under D80 (6): candidate A2 named (OPEN)
+
+| Field | Record |
+|---|---|
+| Protocol text affected | §7, abstention: "with no decisive rule, answer if 3/3 LLM samples agree; else abstain … Dolibarr check only that coverage ∈ [30%, 90%] (one logged adjustment allowed before freeze); never changed after held-out results." |
+| Procedure | D80 (6) (FINAL, owner, 15 Dec 2026, 09:57 IST), fixed before the development run: one label-free candidate, evaluated once, adopted only if d(C1) = 0 or d(C1) < d(C0) strictly; the outcome is recorded here before the system freeze whether or not the candidate is adopted. |
+| Default run (C0) | Hybrid answered 56 of 60 development items: C0 = 56/60 = 0.9333, d(C0) = 1/30 (the upper bound is 54 items). Split by branch: decisive 0 items, non-decisive 56 answered of 60. Hybrid without checks 59/60. Predictions SHA-256 `5ba8ecb4c29134abffc3f4db418b0634e55be83b146677ea1f234fa24bd74f92`, manifest `e487f5ea71ee7fbfac6b9625dd8d1801e9c739ed337bda0fab7a7b9fc5147bdf` (E132). Computed by `op_point.py`, which reads no labels. |
+| Candidate | **A2** (because C0 > 0.90): in the non-decisive branch the hybrid answers only if seeds 1–5 are all valid and identical (seeds 4 and 5 added); the same rule for hybrid without checks on its plain samples. Forced labels stay f(S) on seeds 1–3; the decisive branch does not change. |
+| Candidate run (C1) | **TBD.** One run of `restdd.cli.Diagnose --adjust A2` into a new directory, with the default run's sample cache copied in, so that seeds 1–3 are the same cached samples (design note §5: "cached samples reused; A2 adds seeds 4 and 5"); `op_point.py --candidate-run` refuses it unless inputs, spec, model and digest, guide, system prompt and schema hashes are identical and every forced label equals the default run's. |
+| Adoption arithmetic | Adopted iff 17 ≤ answered ≤ 55 (d(C1) < 1/30); the range is met iff 18 ≤ answered ≤ 54. If the candidate is not adopted, the default (3/3) stays and the check is reported as not met, with C0, C1 and the split by branch. No further adjustment is allowed. |
+| Decided on | Predictions and manifests of the development run only; no development label read for the hybrid; no held-out record, sheet or count. |
+| Timing | Before the system freeze, the held-out draw and any held-out sheet |
+| Does not change | RQs, H1/H2, estimands, sample sizes, the decisive branch, any forced label, the H2 comparator rule, guide v2, the whitelist, `PROTOCOL.md` |
+
+**Status.** OPEN (15 Dec 2026): candidate A2 named by `op_point.py`; candidate run, C1, adoption result and the final `op_point.json` SHA-256 to be added here before the system freeze, and the completed text confirmed by the owner.

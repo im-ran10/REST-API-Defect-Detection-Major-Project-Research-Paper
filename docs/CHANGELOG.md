@@ -4,6 +4,17 @@ All notable changes to project documentation, decisions, design and code. Newest
 
 ## [Unreleased]
 
+### 2026-12-15 — Day 4 development run checked: evidence E130–E132, operating-point candidate A2 (DEV-4 opened)
+
+**Added**
+- `docs/RESEARCH_LOG.md`: E130 (build, inputs reproduce E129, ID keys match, FDR parity PASS over 745), E131 (SC engine over the 745 development frame units: 23 decisive SC-S1, rules only = status heuristic explained), E132 (methods on the 60 development items, default rule: hybrid 56/60, hybrid without checks 59/60, D80 (7) counts; C0 = 56/60, candidate A2; `dev_eval.py` refused as designed; H2 comparator TBD).
+- `followup/protocol/DEVIATIONS.md`: DEV-4 (OPEN) — operating-point candidate A2 named under D80 (6); candidate run, C1 and adoption TBD.
+
+**Changed**
+- `docs/PROJECT_STATUS.md`: current stage, next task (one A2 candidate run, then `op_point.py --candidate-run` and `dev_eval.py`; push `followup-diagnosis`, which GitHub still has at `ec72611`).
+
+No code changed. DECISIONS (no decision made or changed; D80 applied as written), ARCHITECTURE, README and EXPERIMENT_PROTOCOL (main experiment) need no update.
+
 ### 2026-12-15 — Day 4, stage 3: operating-point check and development evaluation (D80)
 
 **Added**
