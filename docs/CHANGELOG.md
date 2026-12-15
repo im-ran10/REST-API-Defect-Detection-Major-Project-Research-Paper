@@ -4,6 +4,25 @@ All notable changes to project documentation, decisions, design and code. Newest
 
 ## [Unreleased]
 
+### 2026-12-15 — Option G: scope-correct UNGROUNDED provenance wording (D81, DEV-5, E137)
+
+**Changed**
+- `ScResult.Pv`: adds `scope` (TEXT / REFERENCE / NULL_LITERAL) and `searched` (source categories searched); tag (`sources`) computed exactly as before; constructor refuses a found source that was not searched.
+- `ScEngine.provenance`: records scope and searched sources (spec enum/example/default only for body anchors with a resolved field schema).
+- `DiagnosisPrompt`: `PvRendering` V0 (original gloss, byte-identical) / SCOPED (only the sources searched); the rendering must be stated.
+- `restdd.cli.Diagnose`: `--pv-rendering scoped|v0` required for LLM runs (refused with `--sc-only`); manifest field `pvRendering`.
+- This changes the prompt the LLM receives (verdict samples with an UNGROUNDED literal); it is not a documentation-only change.
+
+**Added**
+- `followup/analysis/revised_dev_eval.py` + `test_revised_dev_eval.py` (6 tests): the one D81 development evaluation, side by side with E134, with run-identity and unchanged-component checks.
+- Tests: `ScEngineTest` (5: scope for status, compare, body matched/unmatched/5xx, reference and null literals, invariant), `DiagnosisPromptTest` (3: V0 byte-identical, SCOPED wording, only UNGROUNDED lines differ), `DiagnoseTest` (`--pv-rendering` required / refused with `--sc-only`).
+- `docs/DECISIONS.md` D81 (FINAL, owner); `followup/protocol/DEVIATIONS.md` DEV-5; `docs/RESEARCH_LOG.md` E137.
+
+**Changed (docs)**
+- `docs/PROJECT_STATUS.md`, `docs/ARCHITECTURE.md`, `README.md` (`--pv-rendering`, `revised_dev_eval.py`), proposal 2026-12-15 status line.
+
+Not changed: PV tags and computation, routing, other methods, guide v2, `PROTOCOL.md`, `freeze-v1`, E134 and all earlier runs and records.
+
 ### 2026-12-15 — Verdict-block diagnostic result (E136): H-PV not confirmed
 
 **Added**

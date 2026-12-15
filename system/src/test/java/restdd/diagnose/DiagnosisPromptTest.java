@@ -25,7 +25,11 @@ class DiagnosisPromptTest {
     }
 
     static DiagnosisPrompt prompt() throws Exception {
-        return new DiagnosisPrompt(guide());
+        return new DiagnosisPrompt(guide(), DiagnosisPrompt.PvRendering.SCOPED);
+    }
+
+    static DiagnosisPrompt promptV0() throws Exception {
+        return new DiagnosisPrompt(guide(), DiagnosisPrompt.PvRendering.V0);
     }
 
     @Test
@@ -48,7 +52,8 @@ class DiagnosisPromptTest {
     void anyOtherGuideRefused() throws Exception {
         byte[] g = guide();
         byte[] changed = (new String(g, StandardCharsets.UTF_8) + " ").getBytes(StandardCharsets.UTF_8);
-        assertThrows(IllegalArgumentException.class, () -> new DiagnosisPrompt(changed));
+        assertThrows(IllegalArgumentException.class, () -> new DiagnosisPrompt(changed, DiagnosisPrompt.PvRendering.V0));
+        assertThrows(IllegalArgumentException.class, () -> new DiagnosisPrompt(g, null));
     }
 
     static ScInput input(String failingBody, String otherBody, String reqBody) {
@@ -128,12 +133,81 @@ class DiagnosisPromptTest {
         assertFalse(same.verdictBlock());
         ScResult filled = new ScResult("GET /orders/{id}", RouteMatcher.Route.MATCHED, true, true, true, true,
                 List.of(new ScResult.Finding("SC-B1", ScResult.Verdict.UNSUPPORTED, false, null, "field x undocumented and absent")),
-                List.of(new ScResult.Pv("value", "made-up", Set.of())));
+                List.of(new ScResult.Pv("value", "made-up", Set.of(), ScResult.Scope.TEXT,
+                        Set.of(ScResult.Source.OWN_REQUEST, ScResult.Source.EARLIER_RESPONSE_OR_EXTRACTION, ScResult.Source.FIXTURE_CONFIG))));
         DiagnosisPrompt.Built v = p.user(in, spec(10, 10), filled);
         assertTrue(v.verdictBlock());
         assertTrue(v.user().contains("- SC-B1 UNSUPPORTED: field x undocumented and absent"));
         assertTrue(v.user().contains("made-up (value): UNGROUNDED"));
         assertTrue(v.user().startsWith(plain.user().substring(0, plain.user().indexOf("\nWhich label"))));
+    }
+
+    // ---- D81: provenance rendering -------------------------------------------------------------------------
+    static final String V0_LINE = "UNGROUNDED (not found in the test's own requests, earlier responses or extractions, "
+            + "the specification's enum/example/default values, or the fixture configuration)";
+
+    static ScResult withPv(ScResult.Pv... pv) {
+        return new ScResult("GET /orders/{id}", RouteMatcher.Route.MATCHED, true, true, true, true, List.of(), List.of(pv));
+    }
+
+    @Test
+    void v0RenderingIsTheOriginalGlossForEveryUngroundedLiteral() throws Exception {
+        ScInput in = input("{}", null, null);
+        ScResult status = ScEngineTest.a("{\"type\":\"status\",\"op\":\"equals\",\"value\":204}").run();
+        String u = promptV0().user(in, spec(10, 10), status).user();
+        assertTrue(u.contains("- provenance of expected literal 204 (value): " + V0_LINE + "\n"), u);
+        ScResult.Pv ref = new ScResult.Pv("value", "${x}", Set.of(), ScResult.Scope.REFERENCE,
+                Set.of(ScResult.Source.EARLIER_RESPONSE_OR_EXTRACTION, ScResult.Source.FIXTURE_CONFIG));
+        ScResult.Pv nul = new ScResult.Pv("value", "null", Set.of(), ScResult.Scope.NULL_LITERAL, Set.of());
+        assertEquals(V0_LINE, DiagnosisPrompt.ungrounded(ref, DiagnosisPrompt.PvRendering.V0));
+        assertEquals(V0_LINE, DiagnosisPrompt.ungrounded(nul, DiagnosisPrompt.PvRendering.V0));
+    }
+
+    @Test
+    void scopedRenderingNamesOnlyTheSourcesSearched() throws Exception {
+        ScInput in = input("{}", null, null);
+        ScResult status = ScEngineTest.a("{\"type\":\"status\",\"op\":\"equals\",\"value\":204}").run();
+        String u = prompt().user(in, spec(10, 10), status).user();
+        String line = u.lines().filter(l -> l.startsWith("- provenance of expected literal 204")).findFirst().orElseThrow();
+        assertEquals("- provenance of expected literal 204 (value): UNGROUNDED (not found in the sources searched for this "
+                + "literal: the failing step's request (path segments, query values, header values, body values); the bodies "
+                + "of earlier responses and the values extracted in earlier steps; the fixture values of the target "
+                + "configuration)", line);
+        assertFalse(line.contains("specification"), "no specification search is claimed for a status literal");
+        ScResult.Pv body = ScEngineTest.a("{\"type\":\"body\",\"op\":\"equals\",\"path\":\"$.note\",\"value\":\"made-up\"}").run()
+                .provenance().get(0);
+        assertTrue(DiagnosisPrompt.ungrounded(body, DiagnosisPrompt.PvRendering.SCOPED)
+                .contains("; the specification's enum/example/default values for the asserted field; "));
+        ScResult.Pv ref = new ScResult.Pv("value", "${x}", Set.of(), ScResult.Scope.REFERENCE,
+                Set.of(ScResult.Source.EARLIER_RESPONSE_OR_EXTRACTION, ScResult.Source.FIXTURE_CONFIG));
+        String r = DiagnosisPrompt.ungrounded(ref, DiagnosisPrompt.PvRendering.SCOPED);
+        assertTrue(r.startsWith("UNGROUNDED (the literal contains a ${...} reference;") && !r.contains("specification"), r);
+        assertEquals("UNGROUNDED (null literal; no source was searched)", DiagnosisPrompt.ungrounded(
+                new ScResult.Pv("value", "null", Set.of(), ScResult.Scope.NULL_LITERAL, Set.of()), DiagnosisPrompt.PvRendering.SCOPED));
+    }
+
+    @Test
+    void renderingChangesOnlyUngroundedLines() throws Exception {
+        ScInput in = input("{}", null, null);
+        DiagnosisPrompt v0 = promptV0();
+        DiagnosisPrompt sc = prompt();
+        assertEquals(v0.system(), sc.system());
+        assertEquals(v0.user(in, spec(10, 10), null).user(), sc.user(in, spec(10, 10), null).user());
+        ScResult grounded = withPv(new ScResult.Pv("value", "Q1", Set.of(ScResult.Source.OWN_REQUEST), ScResult.Scope.TEXT,
+                Set.of(ScResult.Source.OWN_REQUEST, ScResult.Source.EARLIER_RESPONSE_OR_EXTRACTION, ScResult.Source.FIXTURE_CONFIG)));
+        assertEquals(v0.user(in, spec(10, 10), grounded).user(), sc.user(in, spec(10, 10), grounded).user());
+        ScResult status = ScEngineTest.a("{\"type\":\"status\",\"op\":\"equals\",\"value\":204}").run();
+        List<String> a = v0.user(in, spec(10, 10), status).user().lines().toList();
+        List<String> b = sc.user(in, spec(10, 10), status).user().lines().toList();
+        assertEquals(a.size(), b.size());
+        int diff = 0;
+        for (int i = 0; i < a.size(); i++) {
+            if (!a.get(i).equals(b.get(i))) {
+                diff++;
+                assertTrue(a.get(i).startsWith("- provenance of expected literal ") && a.get(i).contains(": UNGROUNDED ("));
+            }
+        }
+        assertEquals(1, diff);
     }
 
     @Test

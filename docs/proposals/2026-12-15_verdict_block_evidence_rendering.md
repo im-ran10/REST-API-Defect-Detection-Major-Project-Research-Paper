@@ -1,6 +1,6 @@
 # The hybrid's verdict block: problem analysis and a scope-qualified evidence correction (15 Dec 2026)
 
-**Status: PROPOSED; section 4.2 NOT adopted by the pre-fixed rule (E136: H-PV not confirmed). Open owner decision: section 7.** Prepared by Claude (Opus 5.5) from code reading (`ScEngine`, `DiagnosisPrompt`), protocol §4.5, D78, guide v2 and the development aggregates of E132–E134. Development data only; no held-out record, sheet or count read. Answers the owner's four questions of 15 Dec 2026 and refines option B of `2026-12-15_system_freeze_readiness.md` §3. **The original hybrid, its E134 results and the negative finding are kept unchanged and reported** (section 6).
+**Status: section 4.2 NOT adopted by the pre-fixed rule (E136: H-PV not confirmed). Owner chose Option G (15 Dec 2026, 18:42 IST): only the false wording is corrected (D81, DEV-5, E137); no documented-status-code line.** Prepared by Claude (Opus 5.5) from code reading (`ScEngine`, `DiagnosisPrompt`), protocol §4.5, D78, guide v2 and the development aggregates of E132–E134. Development data only; no held-out record, sheet or count read. Answers the owner's four questions of 15 Dec 2026 and refines option B of `2026-12-15_system_freeze_readiness.md` §3. **The original hybrid, its E134 results and the negative finding are kept unchanged and reported** (section 6).
 
 ## 1. The observation (E134, exploratory)
 

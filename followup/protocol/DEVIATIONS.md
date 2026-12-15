@@ -72,3 +72,19 @@ Protocol Rev. 9.1 (frozen 7 Dec 2026, tag `followup-protocol-v1`) says: "Any lat
 | Does not change | RQs, H1/H2, estimands, sample sizes, the decisive branch, any forced label, the H2 comparator rule, guide v2, the whitelist, `PROTOCOL.md` |
 
 **Status.** Outcome recorded 15 Dec 2026 (candidate named and evaluated before any development label was read for the hybrid; `dev_eval.py` ran only after this record existed). Text to be confirmed by the owner before the system freeze.
+
+## DEV-5 — Provenance wording corrected after the development evaluation (D81, Option G)
+
+| Field | Record |
+|---|---|
+| Protocol text affected | None. §4.5 (PV sources and the UNGROUNDED category) and D78 #11 are unchanged; the change is to how the hybrid's verdict prompt words an UNGROUNDED tag (D80 (1), prompts). Recorded here because it changes the LLM's input after the development evaluation. |
+| Defect | The fixed gloss "UNGROUNDED (not found in the test's own requests, earlier responses or extractions, the specification's enum/example/default values, or the fixture configuration)" names a specification search that is made only for body anchors with a resolved field schema. For status, header and compare literals, and on an unmatched route or a 5xx response, the prompt stated a search that was not made (31 of 60 development prompts, E136). |
+| Change | Each UNGROUNDED line names only the source categories searched for that literal (E137 has the exact wording). Tags, their computation, the findings lines, grounded lines, system prompt and plain prompt are unchanged. The original wording is kept as `--pv-rendering v0` (hybrid-v0). |
+| Not adopted | The documented-status-code line of proposal §4.2 (H-PV not confirmed, E136, rule fixed in E135); any other change. |
+| Decided | 15 Dec 2026, 18:42 IST, by the owner (Option G). |
+| Decided on | Code reading (E135) and development aggregates (E132, E134, E136); no held-out record, sheet or count. |
+| Timing | After the development evaluation (E134); before the system freeze, the held-out draw and any held-out sheet. |
+| Consequences | The revised hybrid's development numbers are not an unbiased estimate (the defect was found on the same 60 items after their evaluation); only held-out results count. Hybrid-v0 runs on held-out as an exploratory method outside the Holm family; H2 (revised hybrid vs LLM only) is unchanged in form. One development run of the revised verdict prompt; no further revision on these items whatever it shows. |
+| Does not change | RQs, H1/H2, estimands, sample sizes, taxonomy, guide v2, the H2 comparator (LLM only), the operating point (default 3/3), any other method, `PROTOCOL.md`, `freeze-v1`. |
+
+**Status.** Code and tests committed (E137); the development run and its record are pending. Text to be confirmed by the owner before the system freeze.

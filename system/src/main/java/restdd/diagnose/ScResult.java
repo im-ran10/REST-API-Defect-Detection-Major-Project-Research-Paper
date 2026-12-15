@@ -18,8 +18,25 @@ public record ScResult(String operation, RouteMatcher.Route route, Boolean p1, B
     /** label is set only for a decisive verdict (A1, A2, A3 or S1). */
     public record Finding(String rule, Verdict verdict, boolean decisive, String label, String reason) {}
 
-    /** Provenance of one expected literal; empty sources = UNGROUNDED. Always evidence only. */
-    public record Pv(String operand, String literal, Set<Source> sources) {
+    /**
+     * How a literal was searched (rendering only; D81). TEXT: its text was compared with the sources in
+     * {@code searched}; REFERENCE: it holds a ${name} reference, and only the names were looked up (fixture names and
+     * earlier extractions), its text was not compared; NULL_LITERAL: null, nothing was searched.
+     */
+    public enum Scope { TEXT, REFERENCE, NULL_LITERAL }
+
+    /**
+     * Provenance of one expected literal; empty sources = UNGROUNDED. Always evidence only. {@code scope} and
+     * {@code searched} record which source categories were actually searched for this literal (D81); they do not
+     * change the tag ({@code sources}), which is computed exactly as before (protocol 4.5, D78 #11).
+     */
+    public record Pv(String operand, String literal, Set<Source> sources, Scope scope, Set<Source> searched) {
+        public Pv {
+            if (!searched.containsAll(sources)) {
+                throw new IllegalArgumentException("a source was found that was not searched: " + sources + " / " + searched);
+            }
+        }
+
         public boolean ungrounded() {
             return sources.isEmpty();
         }

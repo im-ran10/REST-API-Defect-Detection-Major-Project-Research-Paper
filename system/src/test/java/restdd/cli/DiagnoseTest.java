@@ -90,6 +90,11 @@ class DiagnoseTest {
         Files.writeString(in, line("S0001", 200, "204").replaceFirst("\\{\"id\"", "{\"unitKey\":\"x\",\"id\"") + "\n");
         assertThrows(IllegalArgumentException.class, () -> Diagnose.run(Map.of("inputs", in.toString(), "spec", spec.toString(),
                 "target", target.toString(), "out", out.toString(), "sc-only", "true")));
+        Files.writeString(in, line("S0001", 200, "204") + "\n");
+        assertThrows(IllegalArgumentException.class, () -> Diagnose.run(Map.of("inputs", in.toString(), "spec", spec.toString(),
+                "target", target.toString(), "out", out.toString(), "sc-only", "true", "pv-rendering", "scoped")));
+        assertThrows(IllegalArgumentException.class, () -> Diagnose.run(Map.of("inputs", in.toString(), "spec", spec.toString(),
+                "target", target.toString(), "out", out.toString())), "D81: --pv-rendering is required for an LLM run");
         Files.writeString(in, line("S0001", 200, "204").replace("\"reason\":\"r\",", "\"reason\":\"r\",\"arm\":\"B\",") + "\n");
         assertThrows(IllegalArgumentException.class, () -> Diagnose.run(Map.of("inputs", in.toString(), "spec", spec.toString(),
                 "target", target.toString(), "out", out.toString(), "sc-only", "true")));

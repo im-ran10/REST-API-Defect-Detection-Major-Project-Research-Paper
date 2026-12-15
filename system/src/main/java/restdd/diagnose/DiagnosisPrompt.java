@@ -22,6 +22,12 @@ import java.util.Set;
  * prompt-only size limits, the authored assertions, the normalised specification of every executed operation (failing
  * step first), and, for verdict samples only, the SC findings and provenance. An empty SC block is omitted, so the
  * verdict prompt then equals the plain prompt byte for byte. The item's opaque id never enters a prompt.
+ *
+ * <p>Provenance rendering (D81): {@link PvRendering#V0} is the original rendering (one fixed gloss for every UNGROUNDED
+ * literal, which names a specification enum/example/default search even where none was made; kept unchanged for the
+ * exploratory method hybrid-v0). {@link PvRendering#SCOPED} renders each UNGROUNDED literal with the source
+ * categories actually searched for it ({@link ScResult.Pv#scope()}, {@link ScResult.Pv#searched()}). Tag values, the
+ * findings lines, grounded lines, the system prompt and the plain prompt are identical under both.
  */
 public final class DiagnosisPrompt {
 
@@ -54,18 +60,29 @@ public final class DiagnosisPrompt {
             characters) states the decisive evidence in your own words.
             """;
 
+    /** D81: how UNGROUNDED provenance lines are worded. Every other byte of every prompt is the same for both. */
+    public enum PvRendering { V0, SCOPED }
+
+    static final String V0_UNGROUNDED = "UNGROUNDED (not found in the test's own requests, earlier responses or extractions, "
+            + "the specification's enum/example/default values, or the fixture configuration)";
+
     public record Built(String system, String user, boolean verdictBlock, List<String> capsApplied, int specOperations,
                         int specOperationsOmitted, boolean failingOperationMatched) {}
 
     private final String system;
     private final String guideSha256;
+    private final PvRendering rendering;
 
-    /** Production: the guide must be the frozen guide v2. */
-    public DiagnosisPrompt(byte[] guide) {
-        this(guide, true);
+    /** Production: the guide must be the frozen guide v2; the rendering is always stated (no default). */
+    public DiagnosisPrompt(byte[] guide, PvRendering rendering) {
+        this(guide, true, rendering);
     }
 
-    DiagnosisPrompt(byte[] guide, boolean checkHash) {
+    DiagnosisPrompt(byte[] guide, boolean checkHash, PvRendering rendering) {
+        if (rendering == null) {
+            throw new IllegalArgumentException("provenance rendering must be stated");
+        }
+        this.rendering = rendering;
         this.guideSha256 = sha256(guide);
         if (checkHash && !GUIDE_V2_SHA256.equals(guideSha256)) {
             throw new IllegalArgumentException("guide file is not the frozen guide v2 (SHA-256 " + guideSha256 + ")");
@@ -82,6 +99,10 @@ public final class DiagnosisPrompt {
 
     public String guideSha256() {
         return guideSha256;
+    }
+
+    public PvRendering rendering() {
+        return rendering;
     }
 
     /** JSON schema of the answer; "reason" comes before "label" so the model states the evidence first. */
@@ -139,13 +160,45 @@ public final class DiagnosisPrompt {
             }
             for (ScResult.Pv p : sc.provenance()) {
                 u.append("- provenance of expected literal ").append(p.literal()).append(" (").append(p.operand()).append("): ")
-                        .append(p.ungrounded() ? "UNGROUNDED (not found in the test's own requests, earlier responses or extractions, the specification's enum/example/default values, or the fixture configuration)"
+                        .append(p.ungrounded() ? ungrounded(p, rendering)
                                 : String.join(", ", p.sources().stream().map(Enum::name).sorted().toList()))
                         .append('\n');
             }
         }
         u.append("\nWhich label does the evidence best support?\n");
         return new Built(system, u.toString(), block, List.copyOf(caps), specCounts[0], specCounts[1], matched);
+    }
+
+    /**
+     * D81. V0: the original fixed gloss. SCOPED: only the source categories actually searched for this literal, in
+     * the order of protocol 4.5 (own request, earlier response or extraction, specification, fixture configuration).
+     */
+    static String ungrounded(ScResult.Pv p, PvRendering r) {
+        if (r == PvRendering.V0) {
+            return V0_UNGROUNDED;
+        }
+        return switch (p.scope()) {
+            case NULL_LITERAL -> "UNGROUNDED (null literal; no source was searched)";
+            case REFERENCE -> "UNGROUNDED (the literal contains a ${...} reference; only its reference names were looked up, "
+                    + "and none names a fixture value or a value extracted in an earlier step; the literal's text was not "
+                    + "compared with any other source)";
+            case TEXT -> {
+                List<String> s = new ArrayList<>();
+                if (p.searched().contains(ScResult.Source.OWN_REQUEST)) {
+                    s.add("the failing step's request (path segments, query values, header values, body values)");
+                }
+                if (p.searched().contains(ScResult.Source.EARLIER_RESPONSE_OR_EXTRACTION)) {
+                    s.add("the bodies of earlier responses and the values extracted in earlier steps");
+                }
+                if (p.searched().contains(ScResult.Source.SPEC_ENUM_EXAMPLE_DEFAULT)) {
+                    s.add("the specification's enum/example/default values for the asserted field");
+                }
+                if (p.searched().contains(ScResult.Source.FIXTURE_CONFIG)) {
+                    s.add("the fixture values of the target configuration");
+                }
+                yield "UNGROUNDED (not found in the sources searched for this literal: " + String.join("; ", s) + ")";
+            }
+        };
     }
 
     private static JsonNode capItem(JsonNode item, List<String> caps) {

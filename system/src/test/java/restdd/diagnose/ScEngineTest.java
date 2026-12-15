@@ -607,6 +607,53 @@ class ScEngineTest {
             assertEquals(Set.of(Source.EARLIER_RESPONSE_OR_EXTRACTION), c.provenance().get(0).sources());
             assertTrue(a("{\"type\":\"body\",\"op\":\"isType\",\"path\":\"$.id\",\"value\":\"string\"}").run().provenance().isEmpty());
         }
+
+        // ---- D81: the sources searched are recorded (rendering only; tags as above) ------------------------
+        @Test
+        void pvScopeStatusLiteralNoSpecSearch() {
+            ScResult.Pv p = a("{\"type\":\"status\",\"op\":\"equals\",\"value\":204}").run().provenance().get(0);
+            assertTrue(p.ungrounded());
+            assertEquals(ScResult.Scope.TEXT, p.scope());
+            assertEquals(Set.of(Source.OWN_REQUEST, Source.EARLIER_RESPONSE_OR_EXTRACTION, Source.FIXTURE_CONFIG), p.searched());
+        }
+
+        @Test
+        void pvScopeCompareRightLiteralNoSpecSearch() {
+            ScResult.Pv p = a("{\"type\":\"compare\",\"op\":\"equals\",\"left\":\"${a}\",\"right\":5}").run().provenance().get(0);
+            assertEquals(ScResult.Scope.TEXT, p.scope());
+            assertFalse(p.searched().contains(Source.SPEC_ENUM_EXAMPLE_DEFAULT));
+        }
+
+        @Test
+        void pvScopeBodyLiteralSpecSearchedOnlyOnAMatchedOperation() {
+            ScResult.Pv m = a("{\"type\":\"body\",\"op\":\"equals\",\"path\":\"$.note\",\"value\":\"made-up\"}").run().provenance().get(0);
+            assertTrue(m.ungrounded());
+            assertEquals(Set.of(Source.values()), m.searched());
+            ScResult.Pv u = a("{\"type\":\"body\",\"op\":\"equals\",\"path\":\"$.status\",\"value\":\"open\"}").at("GET", "/nope/open", 200)
+                    .run().provenance().get(0);
+            assertFalse(u.searched().contains(Source.SPEC_ENUM_EXAMPLE_DEFAULT));
+            ScResult.Pv s5 = a("{\"type\":\"body\",\"op\":\"equals\",\"path\":\"$.status\",\"value\":\"zzz\"}").at("GET", "/orders/1", 503)
+                    .run().provenance().get(0);
+            assertFalse(s5.searched().contains(Source.SPEC_ENUM_EXAMPLE_DEFAULT), "spec not consulted for 5xx");
+        }
+
+        @Test
+        void pvScopeReferenceAndNull() {
+            ScResult.Pv r = a("{\"type\":\"body\",\"op\":\"equals\",\"path\":\"$.note\",\"value\":\"${nope}\"}").run().provenance().get(0);
+            assertTrue(r.ungrounded());
+            assertEquals(ScResult.Scope.REFERENCE, r.scope());
+            assertEquals(Set.of(Source.EARLIER_RESPONSE_OR_EXTRACTION, Source.FIXTURE_CONFIG), r.searched());
+            ScResult.Pv n = a("{\"type\":\"body\",\"op\":\"equals\",\"path\":\"$.note\",\"value\":null}").run().provenance().get(0);
+            assertTrue(n.ungrounded());
+            assertEquals(ScResult.Scope.NULL_LITERAL, n.scope());
+            assertTrue(n.searched().isEmpty());
+        }
+
+        @Test
+        void pvFoundSourceMustHaveBeenSearched() {
+            assertThrows(IllegalArgumentException.class, () -> new ScResult.Pv("value", "x", Set.of(Source.SPEC_ENUM_EXAMPLE_DEFAULT),
+                    ScResult.Scope.TEXT, Set.of(Source.OWN_REQUEST)));
+        }
     }
 
     // =================================================================================================

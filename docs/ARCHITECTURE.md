@@ -45,7 +45,7 @@ Design: `docs/proposals/2026-12-13_SC_rules_design.md` (rev. 3, owner-approved; 
 | Input whitelist (Java) | `restdd.diagnose.ScInput` | Rejects any key outside the item/authored whitelists |
 | Route matching | `restdd.diagnose.RouteMatcher` | Executed request → operation by the protocol-§7 rule; `MATCHED` / `UNMATCHED` / `AMBIGUOUS` (metadata only) |
 | Schema path walk | `restdd.diagnose.SchemaPath` | Assertion path over the normalised response schema: documented / required / types / enum / composition; SILENT for map values, recursion, depth > 12; §7 L1 check |
-| SC rules + PV | `restdd.diagnose.ScEngine`, `ScResult` | SC-S1–S3, SC-B1–B6 on the anchor, P1–P4, provenance tags; label only on decisive verdicts (A1, A2, A3, S1) |
+| SC rules + PV | `restdd.diagnose.ScEngine`, `ScResult` | SC-S1–S3, SC-B1–B6 on the anchor, P1–P4, provenance tags; label only on decisive verdicts (A1, A2, A3, S1). Each PV tag also records its search scope (TEXT / REFERENCE / NULL_LITERAL) and the source categories searched (D81; rendering only, tag unchanged) |
 | Delegation helpers | `restdd.dsl.ContractChecks`, `restdd.exec.AssertionSemantics` | Public access to `StaticValidator.checkValue`/`scalarProblem` and `AssertionEvaluator.apply`; no behaviour of their own |
 
 ### Day 4: diagnosis methods (D80, 15 Dec 2026)
@@ -57,8 +57,8 @@ Design: `docs/proposals/2026-12-13_SC_rules_design.md` (rev. 3, owner-approved; 
 | Labels, status-code heuristic | `restdd.diagnose.Labels`, `StatusHeuristic` | 12 fine labels and five groups; D80 (4) status mapping from the item only |
 | Samples, forced label | `restdd.diagnose.Sample`, `Sampler`, `OllamaSampler`, `ForcedLabel` | Validity (truncated, thinking, json, schema, label); f(S) rules (a)-(c); 3/3, two-of-three, 5/5 answer rules |
 | Routing | `restdd.diagnose.Routing` | Rules only, LLM only, hybrid without checks, hybrid (decisive branch: forced L, answers iff ≥ 2 plain samples equal L, never falls through); `Adjust` NONE / A1 / A2 |
-| Prompts | `restdd.diagnose.DiagnosisPrompt` | Guide v2 §3-5, §8 verbatim (hash-checked); item with prompt-only caps; spec extract of executed operations; SC/PV block for verdict samples only (empty block → identical prompt) |
-| Per-item run, command | `restdd.diagnose.Diagnoser`, `restdd.cli.Diagnose` (own `main`; `java -cp target/restdd.jar restdd.cli.Diagnose`) | SC engine + heuristic + samples + routing per item; `predictions.jsonl` / `sc-only.jsonl` and manifest with hashes and D80 (7) counts |
+| Prompts | `restdd.diagnose.DiagnosisPrompt` | Guide v2 §3-5, §8 verbatim (hash-checked); item with prompt-only caps; spec extract of executed operations; SC/PV block for verdict samples only (empty block → identical prompt). `PvRendering` (D81): SCOPED = each UNGROUNDED line names only the sources searched; V0 = original fixed gloss (hybrid-v0); every other byte identical |
+| Per-item run, command | `restdd.diagnose.Diagnoser`, `restdd.cli.Diagnose` (own `main`; `java -cp target/restdd.jar restdd.cli.Diagnose`) | SC engine + heuristic + samples + routing per item; `predictions.jsonl` / `sc-only.jsonl` and manifest with hashes and D80 (7) counts; `--pv-rendering scoped\|v0` required for LLM runs, recorded as `pvRendering` |
 
 ## Design principles
 

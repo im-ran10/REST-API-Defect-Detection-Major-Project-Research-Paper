@@ -40,6 +40,7 @@ import java.util.TreeMap;
  * <pre>
  *   restdd.cli.Diagnose --inputs diag_inputs.jsonl --spec SPEC --target TARGET.json --out DIR
  *            [--guide followup/guide/ANNOTATION_GUIDE_v2.md] [--ids FILE] [--sc-only] [--adjust none|A1|A2]
+ *            --pv-rendering scoped|v0  (required unless --sc-only; D81: v0 = original gloss, hybrid-v0)
  *            [--model NAME] [--ollama URL] [--num-ctx 16384] [--num-predict 512]
  * </pre>
  * Reads only the {@code input} object of each line (through {@link ScInput#parse}), the specification, the fixture
@@ -74,6 +75,9 @@ public final class Diagnose {
         if (scOnly && adjust != Routing.Adjust.NONE) {
             throw new IllegalArgumentException("--adjust has no meaning with --sc-only");
         }
+        if (scOnly && a.containsKey("pv-rendering")) {
+            throw new IllegalArgumentException("--pv-rendering has no meaning with --sc-only");
+        }
 
         SpecNormaliser.NormalisedSpec spec = SpecNormaliser.normalise(specFile);
         ScEngine engine = new ScEngine(spec, targetConfig(Path.of(Main.need(a, "target"))));
@@ -96,8 +100,13 @@ public final class Diagnose {
         if (scOnly) {
             diagnoser = new Diagnoser(spec, engine, null, null, Routing.Adjust.NONE);
         } else {
+            if (!a.containsKey("pv-rendering")) {
+                throw new IllegalArgumentException("--pv-rendering scoped|v0 is required (D81)");
+            }
+            DiagnosisPrompt.PvRendering rendering = DiagnosisPrompt.PvRendering.valueOf(a.get("pv-rendering").toUpperCase());
             DiagnosisPrompt prompt = new DiagnosisPrompt(Files.readAllBytes(Path.of(a.getOrDefault("guide",
-                    "../followup/guide/ANNOTATION_GUIDE_v2.md"))));
+                    "../followup/guide/ANNOTATION_GUIDE_v2.md"))), rendering);
+            manifest.put("pvRendering", rendering.name());
             String model = a.getOrDefault("model", "qwen3:4b-instruct-2507-q4_K_M");
             ModelDefaults d = ModelDefaults.forModel(model);                         // D48, D52
             GenerationOptions o = new GenerationOptions(model, Integer.parseInt(a.getOrDefault("num-ctx", "16384")),

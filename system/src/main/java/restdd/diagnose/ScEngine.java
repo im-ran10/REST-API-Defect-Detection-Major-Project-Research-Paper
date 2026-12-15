@@ -566,6 +566,7 @@ public final class ScEngine {
             leaves(s.get("extracted"), earlier);
         }
         Set<String> specTexts = new LinkedHashSet<>();
+        boolean specSearched = type.equals("body") && !specLeaves.isEmpty();   // D81: recorded for rendering only
         if (type.equals("body")) {
             for (JsonNode n : specLeaves) {
                 leaves(n.get("enum"), specTexts);
@@ -595,7 +596,25 @@ public final class ScEngine {
                 if (earlier.contains(t)) src.add(Source.EARLIER_RESPONSE_OR_EXTRACTION);
                 if (specTexts.contains(t)) src.add(Source.SPEC_ENUM_EXAMPLE_DEFAULT);
             }
-            out.add(new Pv(lit.getKey(), t, Set.copyOf(src)));
+            // D81: record what was searched (rendering only; the tag above is unchanged)
+            ScResult.Scope scope;
+            Set<Source> searched = EnumSet.noneOf(Source.class);
+            if (hasRef) {
+                scope = ScResult.Scope.REFERENCE;
+                searched.add(Source.FIXTURE_CONFIG);
+                searched.add(Source.EARLIER_RESPONSE_OR_EXTRACTION);
+            } else if (v.isNull()) {
+                scope = ScResult.Scope.NULL_LITERAL;
+            } else {
+                scope = ScResult.Scope.TEXT;
+                searched.add(Source.OWN_REQUEST);
+                searched.add(Source.EARLIER_RESPONSE_OR_EXTRACTION);
+                searched.add(Source.FIXTURE_CONFIG);
+                if (specSearched) {
+                    searched.add(Source.SPEC_ENUM_EXAMPLE_DEFAULT);
+                }
+            }
+            out.add(new Pv(lit.getKey(), t, Set.copyOf(src), scope, Set.copyOf(searched)));
         }
         return out;
     }
