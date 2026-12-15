@@ -38,6 +38,7 @@ import java.util.Set;
  *   generate --project P --spec F --target F --work DIR [--cap N] [--seeds 1,2] [--list-only]   T6: generation run (see Generate)
  *   run-suites --work DIR --target F --spec F [--label L] [--snapshot]    run the generated suites against a deployment
  *   model-test-report --work DIR1,DIR2 [--label L]                          G2 gate: Gate 0, T1-T4
+ *   diagnose --inputs F --spec F --target F --out DIR [--sc-only] [--adjust none|A1|A2]   follow-up Day 4 (D80; see Diagnose)
  *   probe ...                             the Phase 1 probe (unchanged)
  * </pre>
  */
@@ -62,6 +63,7 @@ public final class Main {
             case "model-test-report" -> ModelTestReport.run(a);
             case "select-report" -> SelectReport.run(a);
             case "verdicts" -> Verdicts.run(a);
+            case "diagnose" -> Diagnose.run(a);
             case "probe" -> ProbeMain.main(Arrays.copyOfRange(args, 1, args.length));
             default -> {
                 System.err.println("unknown command " + cmd);

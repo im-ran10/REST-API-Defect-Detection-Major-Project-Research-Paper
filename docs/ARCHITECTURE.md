@@ -37,7 +37,7 @@
 
 ## Follow-up study: diagnosis input and SC rules (branch `followup-diagnosis`, 14 Dec 2026)
 
-Design: `docs/proposals/2026-12-13_SC_rules_design.md` (rev. 3, owner-approved; D78, D79, DEV-3). Not wired to any method yet (Day 4).
+Design: `docs/proposals/2026-12-13_SC_rules_design.md` (rev. 3, owner-approved; D78, D79, DEV-3). Wired into the hybrid on 15 Dec 2026 (Day 4, D80; design `docs/proposals/2026-12-14_day4_methods_design.md`; table below).
 
 | Part | Where | Does |
 |---|---|---|
@@ -47,6 +47,18 @@ Design: `docs/proposals/2026-12-13_SC_rules_design.md` (rev. 3, owner-approved; 
 | Schema path walk | `restdd.diagnose.SchemaPath` | Assertion path over the normalised response schema: documented / required / types / enum / composition; SILENT for map values, recursion, depth > 12; §7 L1 check |
 | SC rules + PV | `restdd.diagnose.ScEngine`, `ScResult` | SC-S1–S3, SC-B1–B6 on the anchor, P1–P4, provenance tags; label only on decisive verdicts (A1, A2, A3, S1) |
 | Delegation helpers | `restdd.dsl.ContractChecks`, `restdd.exec.AssertionSemantics` | Public access to `StaticValidator.checkValue`/`scalarProblem` and `AssertionEvaluator.apply`; no behaviour of their own |
+
+### Day 4: diagnosis methods (D80, 15 Dec 2026)
+
+| Part | Where | Does |
+|---|---|---|
+| Method-input file (Python) | `followup/analysis/build_diag_inputs.py` | `{"id", "input": diagnosis_input(...)}` per development frame unit; sheet IDs / `F####`; no unit key or call ID |
+| FDR item adapter (Python) | `followup/fdr/fdr_rules.fdr_diagnose_item`, `fdr_parity.py` | FDR rules fed from the method item; parity with the raw-record adapter required on all 745 units |
+| Labels, status-code heuristic | `restdd.diagnose.Labels`, `StatusHeuristic` | 12 fine labels and five groups; D80 (4) status mapping from the item only |
+| Samples, forced label | `restdd.diagnose.Sample`, `Sampler`, `OllamaSampler`, `ForcedLabel` | Validity (truncated, thinking, json, schema, label); f(S) rules (a)-(c); 3/3, two-of-three, 5/5 answer rules |
+| Routing | `restdd.diagnose.Routing` | Rules only, LLM only, hybrid without checks, hybrid (decisive branch: forced L, answers iff ≥ 2 plain samples equal L, never falls through); `Adjust` NONE / A1 / A2 |
+| Prompts | `restdd.diagnose.DiagnosisPrompt` | Guide v2 §3-5, §8 verbatim (hash-checked); item with prompt-only caps; spec extract of executed operations; SC/PV block for verdict samples only (empty block → identical prompt) |
+| Per-item run, command | `restdd.diagnose.Diagnoser`, `restdd.cli.Diagnose` (`diagnose`) | SC engine + heuristic + samples + routing per item; `predictions.jsonl` / `sc-only.jsonl` and manifest with hashes and D80 (7) counts |
 
 ## Design principles
 

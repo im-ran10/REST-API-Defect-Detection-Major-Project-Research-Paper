@@ -4,6 +4,16 @@ All notable changes to project documentation, decisions, design and code. Newest
 
 ## [Unreleased]
 
+### 2026-12-15 — Day 4, stage 2: Java diagnosis methods and `diagnose` command (D80)
+
+**Added**
+- `restdd.diagnose`: `Labels`, `StatusHeuristic`, `Sample`, `Sampler` (+ `OllamaSampler`), `ForcedLabel`, `Routing`, `DiagnosisPrompt`, `Diagnoser`; `restdd.cli.Diagnose` (`diagnose --inputs --spec --target --out [--sc-only] [--adjust none|A1|A2] [--ids] [--guide]`). Defaults: Qwen3 4B Instruct-2507 (D55), D48/D52 decoding, `num_ctx` 16384, `num_predict` 512; the guide must be the frozen guide v2 (SHA-256 checked); the target file is read for fixture names/values and the auth header name only (no secret, no environment variable).
+- Tests (synthetic, fake sampler): `StatusHeuristicTest`, `ForcedLabelTest` (every row of the D80 table), `RoutingTest` (no fall-through, decisive order, A1, A2), `DiagnosisPromptTest`, `SamplerTest`, `DiagnoserTest`, `cli.DiagnoseTest` (SC-only end to end; unknown input keys refused). `mvn -o test` 185 OK (152 + 33).
+
+**Changed**
+- `restdd.cli.Main`: `diagnose` command. No existing class's behaviour changed.
+- `docs/ARCHITECTURE.md`: Day-4 components.
+
 ### 2026-12-15 — Day 4, stage 1: diagnosis-input file and FDR item adapter (D79, D80)
 
 **Added**
