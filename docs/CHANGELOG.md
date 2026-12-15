@@ -4,6 +4,17 @@ All notable changes to project documentation, decisions, design and code. Newest
 
 ## [Unreleased]
 
+### 2026-12-15 — Verdict-block diagnostic result (E136): H-PV not confirmed
+
+**Added**
+- `docs/RESEARCH_LOG.md`: E136.
+- Proposal `2026-12-15_verdict_block_evidence_rendering.md` §7 (result; section 4.2 not adopted under the pre-fixed rule; owner decision G/F).
+
+**Changed**
+- `docs/PROJECT_STATUS.md`: next task.
+
+No code changed.
+
 ### 2026-12-15 — Verdict-block problem analysis (E135): pre-registered diagnostic and scope-qualified rendering proposal
 
 **Added**

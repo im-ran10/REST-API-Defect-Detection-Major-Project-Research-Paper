@@ -1,6 +1,6 @@
 # The hybrid's verdict block: problem analysis and a scope-qualified evidence correction (15 Dec 2026)
 
-**Status: PROPOSED (owner decision; friend review recommended — it changes the system that H1/H2 test).** Prepared by Claude (Opus 5.5) from code reading (`ScEngine`, `DiagnosisPrompt`), protocol §4.5, D78, guide v2 and the development aggregates of E132–E134. Development data only; no held-out record, sheet or count read. Answers the owner's four questions of 15 Dec 2026 and refines option B of `2026-12-15_system_freeze_readiness.md` §3. **The original hybrid, its E134 results and the negative finding are kept unchanged and reported** (section 6).
+**Status: PROPOSED; section 4.2 NOT adopted by the pre-fixed rule (E136: H-PV not confirmed). Open owner decision: section 7.** Prepared by Claude (Opus 5.5) from code reading (`ScEngine`, `DiagnosisPrompt`), protocol §4.5, D78, guide v2 and the development aggregates of E132–E134. Development data only; no held-out record, sheet or count read. Answers the owner's four questions of 15 Dec 2026 and refines option B of `2026-12-15_system_freeze_readiness.md` §3. **The original hybrid, its E134 results and the negative finding are kept unchanged and reported** (section 6).
 
 ## 1. The observation (E134, exploratory)
 
@@ -77,3 +77,20 @@ Script `followup/analysis/verdict_block_diag.py` (2 synthetic tests). Its docstr
 - **Disclosed:** the correction was identified on the development set *after* the development evaluation. So the corrected hybrid's development numbers are not an unbiased estimate, and only held-out results count as evidence of improvement. The status-literal concern itself was flagged before any development label was read (HANDOFF_day4d).
 - **Cost:** one development run of the corrected verdict prompt (53 items × 3 samples ≈ 159 calls, ≈ 20 min; plain samples reused from cache), and on held-out one extra verdict-prompt run for hybrid-v0 (≈ 240 × 3 calls).
 - **Unaffected:** separation audit, guide v2, annotator material (annotators never see PV), `PROTOCOL.md`, `freeze-v1`.
+
+## 7. Result of the diagnostic (E136) and what follows
+
+- **P2 confirmed:** 9 of the 10 label-group changes are wrong against the consensus, and 9 of 10 go into Assertion.
+- **P1 weak:** changes occur at similar rates in UNGROUNDED-status items (7/30) and in other block items (3/23).
+- **P3 refuted:** no moved item's reasons cite the provenance line (1 of 159 verdict samples overall).
+- **P4 partial:** about half of the UNGROUNDED status literals are fully documented.
+
+H-PV is therefore **not confirmed**. The block harms, but the evidence does not show that the PV status line is the channel. By the rule in section 5, the performance-motivated correction (section 4.2, documented-code line) is **not adopted**, and no further revision is designed on these 60 items.
+
+The false gloss remains a correctness defect (31 of 60 prompts) whatever its effect.
+
+**Owner decision:**
+- **(G) recommended:** fix the gloss only, so that it names the sources actually searched; one development run of the verdict prompt (≈159 calls), reported as measured; then freeze, with the original hybrid kept as exploratory hybrid-v0 on held-out.
+- **(F):** freeze as is and disclose the defect.
+
+Either way, the development shift (exploratory) is reported, with its cause not identified.
